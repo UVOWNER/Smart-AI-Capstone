@@ -1,0 +1,28 @@
+# Core Web & API Service
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+requests
+
+# Computer Vision & Optical Quality Sensor
+opencv-python-headless
+pillow
+numpy
+
+# Hybrid STEM RAG (Dense + BM25 + Cross-Encoder) & PDF Parsing
+pymupdf
+sentence-transformers
+rank_bm25
+
+# Local GPU Arabic OCR Specialist (Qari-OCR-v0.3-VL-2B)
+transformers
+qwen-vl-utils
+
+# Reproducible Evaluation & Charting
+jiwer
+datasets
+matplotlib
+pandas
+easyocr
+pytesseract
