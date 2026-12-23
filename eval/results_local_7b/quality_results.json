@@ -1,0 +1,15 @@
+{
+  "n": 45,
+  "accuracy_pct": 100.0,
+  "sharp_real_pass": "15/15",
+  "blurred_caught": "15/15",
+  "blank_caught": "15/15",
+  "confusion_matrix": {
+    "tp_bad_caught": 30,
+    "tn_good_passed": 15,
+    "fp_false_alarm": 0,
+    "fn_missed_bad": 0
+  },
+  "avg_latency_ms": 11.33,
+  "std_latency_ms": 5.19
+}

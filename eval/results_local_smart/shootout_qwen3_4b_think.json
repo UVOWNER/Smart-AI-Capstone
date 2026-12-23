@@ -1,0 +1,27 @@
+{
+  "gemini_model": "qwen3:4b",
+  "seed": 42,
+  "english_mcq": {
+    "n": 20,
+    "closed_book_correct": 14,
+    "closed_book_accuracy_pct": 70.0,
+    "rag_correct": 1,
+    "rag_accuracy_pct": 5.0,
+    "subject_retrieval_hit_rate_pct": 100.0,
+    "closed_avg_latency_ms": 6443.5,
+    "rag_avg_latency_ms": 4978.4,
+    "rag_std_latency_ms": 12029.2
+  },
+  "out_of_scope_abstention": {
+    "n": 20,
+    "abstained": 2,
+    "abstention_rate_pct": 10.0
+  },
+  "arabic_cross_lingual_rag": {
+    "n": 10,
+    "correct": 5,
+    "accuracy_pct": 50.0,
+    "subject_retrieval_hit_rate_pct": 80.0,
+    "avg_latency_ms": 5731.2
+  }
+}

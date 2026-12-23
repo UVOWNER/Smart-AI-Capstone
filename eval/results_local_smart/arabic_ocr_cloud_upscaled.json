@@ -1,0 +1,12 @@
+{
+  "n": 60,
+  "cer": 0.2041,
+  "wer": 0.4631,
+  "char_accuracy_pct": 79.59,
+  "word_accuracy_pct": 53.69,
+  "per_item_word_acc_mean": 56.26,
+  "per_item_word_acc_std": 30.55,
+  "per_item_char_acc_mean": 76.66,
+  "per_item_char_acc_std": 27.39,
+  "avg_latency_ms": 2745.9
+}

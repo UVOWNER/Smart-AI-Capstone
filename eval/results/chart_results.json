@@ -1,0 +1,12 @@
+{
+  "dataset": "HuggingFaceM4/ChartQA",
+  "split": "test",
+  "seed": 42,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "n": 60,
+  "correct": 48,
+  "relaxed_accuracy_pct": 80.0,
+  "tolerance": "5% numeric / exact string",
+  "avg_latency_ms": 3970.8,
+  "std_latency_ms": 8566.4
+}

@@ -1,0 +1,1504 @@
+{
+  "source": "real_user_photos",
+  "total_available": 155,
+  "seed": 42,
+  "n": 30,
+  "detected": 30,
+  "detection_rate_pct": 100.0,
+  "quad_exact": 16,
+  "avg_latency_ms": 173.2,
+  "std_latency_ms": 32.15,
+  "samples": [
+    {
+      "file": "1797716844378.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          15.399999618530273,
+          184.3000030517578
+        ],
+        [
+          2944.0,
+          15.399999618530273
+        ],
+        [
+          2918.39990234375,
+          2140.199951171875
+        ],
+        [
+          10.199999809265137,
+          2283.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2124,
+        2933
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 3211.49,
+        "ink_ratio": 0.081,
+        "mean_brightness": 162.5,
+        "warnings": [],
+        "latency_ms": 12.15
+      },
+      "latency_ms": 253.46
+    },
+    {
+      "file": "1797716844450.jpg",
+      "found": true,
+      "method": "mask_rect",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          4039.699951171875
+        ],
+        [
+          0.0,
+          4039.699951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2298,
+        4039
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 2586.04,
+        "ink_ratio": 0.04577,
+        "mean_brightness": 132.2,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 10.9
+      },
+      "latency_ms": 215.22
+    },
+    {
+      "file": "1797716844465.jpg",
+      "found": true,
+      "method": "mask_rect",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          3978.199951171875
+        ],
+        [
+          0.0,
+          3978.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2298,
+        3978
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 3595.53,
+        "ink_ratio": 0.06387,
+        "mean_brightness": 141.1,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 13.74
+      },
+      "latency_ms": 204.94
+    },
+    {
+      "file": "1797716844475.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          1029.0999755859375,
+          133.10000610351562
+        ],
+        [
+          4090.89990234375,
+          0.0
+        ],
+        [
+          4090.89990234375,
+          2298.89990234375
+        ],
+        [
+          486.3999938964844,
+          1715.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2298,
+        3651
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1058.56,
+        "ink_ratio": 0.03971,
+        "mean_brightness": 118.0,
+        "warnings": [],
+        "latency_ms": 12.53
+      },
+      "latency_ms": 246.75
+    },
+    {
+      "file": "1797716844590.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          194.60000610351562,
+          0.0
+        ],
+        [
+          3225.60009765625,
+          0.0
+        ],
+        [
+          3230.699951171875,
+          624.5999755859375
+        ],
+        [
+          302.1000061035156,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2301,
+        3373
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1053.56,
+        "ink_ratio": 0.08554,
+        "mean_brightness": 200.6,
+        "warnings": [],
+        "latency_ms": 13.27
+      },
+      "latency_ms": 217.8
+    },
+    {
+      "file": "1797716844596.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2928.60009765625,
+          0.0
+        ],
+        [
+          2841.60009765625,
+          2124.800048828125
+        ],
+        [
+          0.0,
+          2083.800048828125
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2126,
+        2928
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 877.47,
+        "ink_ratio": 0.06928,
+        "mean_brightness": 162.3,
+        "warnings": [],
+        "latency_ms": 12.78
+      },
+      "latency_ms": 188.52
+    },
+    {
+      "file": "1797716844619.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3379.199951171875,
+          0.0
+        ],
+        [
+          3276.800048828125,
+          2298.89990234375
+        ],
+        [
+          41.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2301,
+        3379
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 327.77,
+        "ink_ratio": 0.03805,
+        "mean_brightness": 144.0,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 11.34
+      },
+      "latency_ms": 158.66
+    },
+    {
+      "file": "1797716844626.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2979.800048828125,
+          0.0
+        ],
+        [
+          3174.39990234375,
+          2298.89990234375
+        ],
+        [
+          0.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        3174,
+        2307
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 868.89,
+        "ink_ratio": 0.06184,
+        "mean_brightness": 126.6,
+        "warnings": [],
+        "latency_ms": 10.95
+      },
+      "latency_ms": 142.27
+    },
+    {
+      "file": "1797716844633.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          163.8000030517578
+        ],
+        [
+          2979.800048828125,
+          0.0
+        ],
+        [
+          2990.10009765625,
+          337.8999938964844
+        ],
+        [
+          0.0,
+          2114.60009765625
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        1950,
+        3478
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 455.0,
+        "ink_ratio": 0.04963,
+        "mean_brightness": 212.6,
+        "warnings": [],
+        "latency_ms": 9.34
+      },
+      "latency_ms": 192.3
+    },
+    {
+      "file": "1797716844685.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          10.199999809265137,
+          15.399999618530273
+        ],
+        [
+          3066.89990234375,
+          10.199999809265137
+        ],
+        [
+          3097.60009765625,
+          2283.5
+        ],
+        [
+          15.399999618530273,
+          2288.60009765625
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2273,
+        3082
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1218.23,
+        "ink_ratio": 0.03134,
+        "mean_brightness": 132.6,
+        "warnings": [],
+        "latency_ms": 10.9
+      },
+      "latency_ms": 146.31
+    },
+    {
+      "file": "1797716844715.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3153.89990234375,
+          0.0
+        ],
+        [
+          3113.0,
+          2211.800048828125
+        ],
+        [
+          0.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2298,
+        3153
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2152.27,
+        "ink_ratio": 0.03908,
+        "mean_brightness": 133.6,
+        "warnings": [],
+        "latency_ms": 12.62
+      },
+      "latency_ms": 182.39
+    },
+    {
+      "file": "1797716844723.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3169.300048828125,
+          0.0
+        ],
+        [
+          3020.800048828125,
+          2298.89990234375
+        ],
+        [
+          0.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2303,
+        3169
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 704.69,
+        "ink_ratio": 0.03932,
+        "mean_brightness": 126.7,
+        "warnings": [],
+        "latency_ms": 9.91
+      },
+      "latency_ms": 157.2
+    },
+    {
+      "file": "1797716844798.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2903.0,
+          0.0
+        ],
+        [
+          2903.0,
+          2298.89990234375
+        ],
+        [
+          0.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2298,
+        2903
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1977.58,
+        "ink_ratio": 0.05684,
+        "mean_brightness": 157.0,
+        "warnings": [],
+        "latency_ms": 11.27
+      },
+      "latency_ms": 168.02
+    },
+    {
+      "file": "1797716844881.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          169.0,
+          10.199999809265137
+        ],
+        [
+          2288.60009765625,
+          15.399999618530273
+        ],
+        [
+          2283.5,
+          2979.800048828125
+        ],
+        [
+          10.199999809265137,
+          3036.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2273,
+        3030
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1650.62,
+        "ink_ratio": 0.03506,
+        "mean_brightness": 144.7,
+        "warnings": [],
+        "latency_ms": 11.42
+      },
+      "latency_ms": 140.72
+    },
+    {
+      "file": "1797716844897.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          2923.5
+        ],
+        [
+          0.0,
+          2954.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2954,
+        2299
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 2143.32,
+        "ink_ratio": 0.05171,
+        "mean_brightness": 157.5,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 13.07
+      },
+      "latency_ms": 153.02
+    },
+    {
+      "file": "1797716844915.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          199.6999969482422,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          3005.39990234375
+        ],
+        [
+          0.0,
+          3000.300048828125
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2298,
+        3006
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2280.31,
+        "ink_ratio": 0.04435,
+        "mean_brightness": 141.9,
+        "warnings": [],
+        "latency_ms": 14.05
+      },
+      "latency_ms": 156.88
+    },
+    {
+      "file": "1797716844946.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          184.3000030517578,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          2892.800048828125
+        ],
+        [
+          81.9000015258789,
+          2908.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2217,
+        2909
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1724.28,
+        "ink_ratio": 0.06151,
+        "mean_brightness": 148.3,
+        "warnings": [],
+        "latency_ms": 11.67
+      },
+      "latency_ms": 131.8
+    },
+    {
+      "file": "1797716845020.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          148.5,
+          112.5999984741211
+        ],
+        [
+          2145.300048828125,
+          66.5999984741211
+        ],
+        [
+          2298.89990234375,
+          2897.89990234375
+        ],
+        [
+          1341.4000244140625,
+          2611.199951171875
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        1997,
+        2835
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2196.59,
+        "ink_ratio": 0.05772,
+        "mean_brightness": 191.9,
+        "warnings": [],
+        "latency_ms": 10.88
+      },
+      "latency_ms": 137.33
+    },
+    {
+      "file": "1797716845236.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          41.0,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          112.5999984741211
+        ],
+        [
+          2298.89990234375,
+          3005.39990234375
+        ],
+        [
+          199.6999969482422,
+          3010.60009765625
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2260,
+        3014
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2189.33,
+        "ink_ratio": 0.04116,
+        "mean_brightness": 146.6,
+        "warnings": [],
+        "latency_ms": 12.82
+      },
+      "latency_ms": 167.86
+    },
+    {
+      "file": "1797716845266.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          230.39999389648438
+        ],
+        [
+          2124.800048828125,
+          92.19999694824219
+        ],
+        [
+          2181.10009765625,
+          2887.699951171875
+        ],
+        [
+          0.0,
+          2897.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2181,
+        2796
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1117.7,
+        "ink_ratio": 0.07156,
+        "mean_brightness": 156.0,
+        "warnings": [],
+        "latency_ms": 15.93
+      },
+      "latency_ms": 163.42
+    },
+    {
+      "file": "1797716845745.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          15.399999618530273,
+          71.69999694824219
+        ],
+        [
+          2749.39990234375,
+          97.30000305175781
+        ],
+        [
+          2703.39990234375,
+          2129.89990234375
+        ],
+        [
+          133.10000610351562,
+          2129.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2061,
+        2734
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1639.36,
+        "ink_ratio": 0.06956,
+        "mean_brightness": 151.0,
+        "warnings": [],
+        "latency_ms": 11.33
+      },
+      "latency_ms": 177.47
+    },
+    {
+      "file": "1797716846337.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          56.29999923706055,
+          189.39999389648438
+        ],
+        [
+          2851.800048828125,
+          220.1999969482422
+        ],
+        [
+          2857.0,
+          2114.60009765625
+        ],
+        [
+          122.9000015258789,
+          2114.60009765625
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        1926,
+        2795
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2369.93,
+        "ink_ratio": 0.06859,
+        "mean_brightness": 143.3,
+        "warnings": [],
+        "latency_ms": 22.74
+      },
+      "latency_ms": 217.48
+    },
+    {
+      "file": "1797716846363.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          256.0,
+          527.4000244140625
+        ],
+        [
+          2974.699951171875,
+          148.5
+        ],
+        [
+          3031.0,
+          2206.699951171875
+        ],
+        [
+          250.89999389648438,
+          2283.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2059,
+        2781
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 1790.52,
+        "ink_ratio": 0.05993,
+        "mean_brightness": 152.4,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 16.8
+      },
+      "latency_ms": 155.55
+    },
+    {
+      "file": "1797716846531.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          1121.300048828125,
+          71.69999694824219
+        ],
+        [
+          3712.0,
+          169.0
+        ],
+        [
+          4014.10009765625,
+          2288.60009765625
+        ],
+        [
+          1126.4000244140625,
+          2283.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2211,
+        2887
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 1578.66,
+        "ink_ratio": 0.0417,
+        "mean_brightness": 157.2,
+        "warnings": [],
+        "latency_ms": 14.31
+      },
+      "latency_ms": 162.37
+    },
+    {
+      "file": "1797716846760.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          10.199999809265137,
+          15.399999618530273
+        ],
+        [
+          3082.199951171875,
+          5.099999904632568
+        ],
+        [
+          2964.5,
+          2191.39990234375
+        ],
+        [
+          230.39999389648438,
+          2155.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2189,
+        3072
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 3306.76,
+        "ink_ratio": 0.0626,
+        "mean_brightness": 132.0,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 10.23
+      },
+      "latency_ms": 198.54
+    },
+    {
+      "file": "1797716846971.jpg",
+      "found": true,
+      "method": "mask_rect",
+      "corners": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3138.60009765625,
+          0.0
+        ],
+        [
+          3138.60009765625,
+          2298.89990234375
+        ],
+        [
+          0.0,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        3138,
+        2298
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": true,
+        "sharpness_laplacian": 916.83,
+        "ink_ratio": 0.01493,
+        "mean_brightness": 169.0,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended",
+          "Text lines appear sideways (90\u00b0 rotated)"
+        ],
+        "latency_ms": 11.48
+      },
+      "latency_ms": 158.72
+    },
+    {
+      "file": "1797716847108.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          169.0,
+          148.5
+        ],
+        [
+          2985.0,
+          15.399999618530273
+        ],
+        [
+          3087.39990234375,
+          2288.60009765625
+        ],
+        [
+          10.199999809265137,
+          2283.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2275,
+        3077
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 1697.96,
+        "ink_ratio": 0.10173,
+        "mean_brightness": 167.5,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 9.2
+      },
+      "latency_ms": 139.29
+    },
+    {
+      "file": "1797716847248.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          512.0
+        ],
+        [
+          2370.60009765625,
+          0.0
+        ],
+        [
+          3988.5,
+          1776.5999755859375
+        ],
+        [
+          133.10000610351562,
+          2298.89990234375
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        3890,
+        2402
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": false,
+        "is_sideways": false,
+        "sharpness_laplacian": 2001.14,
+        "ink_ratio": 0.09329,
+        "mean_brightness": 169.2,
+        "warnings": [],
+        "latency_ms": 8.41
+      },
+      "latency_ms": 148.8
+    },
+    {
+      "file": "1797716847392.jpg",
+      "found": true,
+      "method": "quad",
+      "corners": [
+        [
+          322.6000061035156,
+          240.60000610351562
+        ],
+        [
+          2959.39990234375,
+          15.399999618530273
+        ],
+        [
+          3092.5,
+          2288.60009765625
+        ],
+        [
+          302.1000061035156,
+          2283.5
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": true,
+      "input_size": [
+        4096,
+        2304
+      ],
+      "output_size": [
+        2277,
+        2790
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 663.75,
+        "ink_ratio": 0.0995,
+        "mean_brightness": 161.0,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 15.49
+      },
+      "latency_ms": 149.88
+    },
+    {
+      "file": "1797716847611.jpg",
+      "found": true,
+      "method": "mask_quad",
+      "corners": [
+        [
+          0.0,
+          829.4000244140625
+        ],
+        [
+          2140.199951171875,
+          0.0
+        ],
+        [
+          2298.89990234375,
+          3942.39990234375
+        ],
+        [
+          102.4000015258789,
+          3189.800048828125
+        ]
+      ],
+      "exif_rotated": true,
+      "auto_rotated_90": false,
+      "input_size": [
+        2304,
+        4096
+      ],
+      "output_size": [
+        2321,
+        3945
+      ],
+      "enhanced": false,
+      "quality": {
+        "ok": true,
+        "is_blurry": false,
+        "is_blank": false,
+        "is_too_dark": false,
+        "is_too_bright": false,
+        "has_harsh_shadow": true,
+        "is_sideways": false,
+        "sharpness_laplacian": 2731.5,
+        "ink_ratio": 0.06763,
+        "mean_brightness": 128.2,
+        "warnings": [
+          "Strong shadow detected \u2014 shadow removal recommended"
+        ],
+        "latency_ms": 8.74
+      },
+      "latency_ms": 163.08
+    }
+  ]
+}

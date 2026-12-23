@@ -1,0 +1,92 @@
+{
+  "gemini_model": "qwen2.5:7b",
+  "normalization": {
+    "en": "lowercase, strip punctuation, collapse whitespace",
+    "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace"
+  },
+  "en": {
+    "dataset": "Teklia/IAM-line",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 0.0395,
+        "wer": 0.0825,
+        "char_accuracy_pct": 96.05,
+        "word_accuracy_pct": 91.75,
+        "per_item_word_acc_mean": 88.17,
+        "per_item_word_acc_std": 25.3,
+        "per_item_char_acc_mean": 93.62,
+        "per_item_char_acc_std": 17.77,
+        "avg_latency_ms": 2191.7
+      },
+      "tesseract": {
+        "skipped": true,
+        "reason": "Tesseract binary not installed"
+      }
+    }
+  },
+  "ar": {
+    "dataset": "johnlockejrr/KHATT_v1.0_dataset",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 0.3584,
+        "wer": 0.7007,
+        "char_accuracy_pct": 64.16,
+        "word_accuracy_pct": 29.93,
+        "per_item_word_acc_mean": 44.55,
+        "per_item_word_acc_std": 30.91,
+        "per_item_char_acc_mean": 67.72,
+        "per_item_char_acc_std": 27.08,
+        "avg_latency_ms": 2688.4
+      },
+      "tesseract": {
+        "n": 60,
+        "cer": 0.5899,
+        "wer": 1.004,
+        "char_accuracy_pct": 41.01,
+        "word_accuracy_pct": 0.0,
+        "per_item_word_acc_mean": 2.77,
+        "per_item_word_acc_std": 5.8,
+        "per_item_char_acc_mean": 38.32,
+        "per_item_char_acc_std": 23.67,
+        "avg_latency_ms": 366.9
+      },
+      "gemini_strict": {
+        "n": 60,
+        "cer": 0.2792,
+        "wer": 0.5289,
+        "char_accuracy_pct": 72.08,
+        "word_accuracy_pct": 47.11,
+        "per_item_word_acc_mean": 49.56,
+        "per_item_word_acc_std": 29.73,
+        "per_item_char_acc_mean": 70.52,
+        "per_item_char_acc_std": 25.63,
+        "median_word_acc_pct": 56.94,
+        "median_char_acc_pct": 80.64,
+        "rows_char_acc_ge_80": 31,
+        "rows_word_acc_ge_80": 8,
+        "avg_latency_ms": 1853.4,
+        "prompt": "strict_anti_hallucination"
+      },
+      "easyocr": {
+        "n": 60,
+        "cer": 0.4455,
+        "wer": 0.9463,
+        "char_accuracy_pct": 55.45,
+        "word_accuracy_pct": 5.37,
+        "per_item_word_acc_mean": 8.19,
+        "per_item_word_acc_std": 10.94,
+        "per_item_char_acc_mean": 51.41,
+        "per_item_char_acc_std": 21.63,
+        "avg_latency_ms": 8632.6
+      }
+    }
+  }
+}

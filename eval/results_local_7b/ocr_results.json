@@ -1,0 +1,55 @@
+{
+  "gemini_model": "qwen2.5vl:7b",
+  "normalization": {
+    "en": "lowercase, strip punctuation, collapse whitespace",
+    "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace"
+  },
+  "en": {
+    "dataset": "Teklia/IAM-line",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 0.0184,
+        "wer": 0.0365,
+        "char_accuracy_pct": 98.16,
+        "word_accuracy_pct": 96.35,
+        "per_item_word_acc_mean": 93.05,
+        "per_item_word_acc_std": 19.22,
+        "per_item_char_acc_mean": 96.74,
+        "per_item_char_acc_std": 9.86,
+        "avg_latency_ms": 4024.9
+      },
+      "tesseract": {
+        "skipped": true,
+        "reason": "Tesseract binary not installed"
+      }
+    }
+  },
+  "ar": {
+    "dataset": "johnlockejrr/KHATT_v1.0_dataset",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 1.0212,
+        "wer": 1.196,
+        "char_accuracy_pct": 0.0,
+        "word_accuracy_pct": 0.0,
+        "per_item_word_acc_mean": 13.36,
+        "per_item_word_acc_std": 16.72,
+        "per_item_char_acc_mean": 41.62,
+        "per_item_char_acc_std": 22.32,
+        "avg_latency_ms": 8159.0
+      },
+      "tesseract": {
+        "skipped": true,
+        "reason": "Tesseract binary not installed"
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "gemini_model": "gemini-3.5-flash-lite",
+  "normalization": {
+    "en": "lowercase, strip punctuation, collapse whitespace",
+    "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace"
+  },
+  "en": {
+    "dataset": "Teklia/IAM-line",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 0.0173,
+        "wer": 0.0365,
+        "char_accuracy_pct": 98.27,
+        "word_accuracy_pct": 96.35,
+        "per_item_word_acc_mean": 94.61,
+        "per_item_word_acc_std": 17.39,
+        "per_item_char_acc_mean": 98.1,
+        "per_item_char_acc_std": 5.09,
+        "avg_latency_ms": 2341.7
+      },
+      "tesseract": {
+        "n": 60,
+        "cer": 0.3709,
+        "wer": 0.7946,
+        "char_accuracy_pct": 62.91,
+        "word_accuracy_pct": 20.54,
+        "per_item_word_acc_mean": 20.17,
+        "per_item_word_acc_std": 25.72,
+        "per_item_char_acc_mean": 60.0,
+        "per_item_char_acc_std": 22.18,
+        "avg_latency_ms": 979.5
+      },
+      "easyocr": {
+        "n": 60,
+        "cer": 0.406,
+        "wer": 1.0096,
+        "char_accuracy_pct": 59.4,
+        "word_accuracy_pct": 0.0,
+        "per_item_word_acc_mean": 7.7,
+        "per_item_word_acc_std": 14.05,
+        "per_item_char_acc_mean": 58.22,
+        "per_item_char_acc_std": 15.81,
+        "avg_latency_ms": 4278.9
+      }
+    }
+  },
+  "ar": {
+    "dataset": "johnlockejrr/KHATT_v1.0_dataset",
+    "split": "test",
+    "seed": 42,
+    "requested_n": 60,
+    "systems": {
+      "gemini": {
+        "n": 60,
+        "cer": 0.3584,
+        "wer": 0.7007,
+        "char_accuracy_pct": 64.16,
+        "word_accuracy_pct": 29.93,
+        "per_item_word_acc_mean": 44.55,
+        "per_item_word_acc_std": 30.91,
+        "per_item_char_acc_mean": 67.72,
+        "per_item_char_acc_std": 27.08,
+        "avg_latency_ms": 2688.4
+      },
+      "tesseract": {
+        "n": 60,
+        "cer": 0.5899,
+        "wer": 1.004,
+        "char_accuracy_pct": 41.01,
+        "word_accuracy_pct": 0.0,
+        "per_item_word_acc_mean": 2.77,
+        "per_item_word_acc_std": 5.8,
+        "per_item_char_acc_mean": 38.32,
+        "per_item_char_acc_std": 23.67,
+        "avg_latency_ms": 366.9
+      },
+      "gemini_strict": {
+        "n": 60,
+        "cer": 0.1977,
+        "wer": 0.4215,
+        "char_accuracy_pct": 80.23,
+        "word_accuracy_pct": 57.85,
+        "per_item_word_acc_mean": 55.48,
+        "per_item_word_acc_std": 31.47,
+        "per_item_char_acc_mean": 76.04,
+        "per_item_char_acc_std": 26.03,
+        "avg_latency_ms": 2794.2
+      },
+      "easyocr": {
+        "n": 60,
+        "cer": 0.4455,
+        "wer": 0.9463,
+        "char_accuracy_pct": 55.45,
+        "word_accuracy_pct": 5.37,
+        "per_item_word_acc_mean": 8.19,
+        "per_item_word_acc_std": 10.94,
+        "per_item_char_acc_mean": 51.41,
+        "per_item_char_acc_std": 21.63,
+        "avg_latency_ms": 8632.6
+      },
+      "qari_local_2b": {
+        "n": 60,
+        "cer": 0.3482,
+        "wer": 0.7933,
+        "char_accuracy_pct": 65.18,
+        "word_accuracy_pct": 20.67,
+        "per_item_word_acc_mean": 19.4,
+        "per_item_word_acc_std": 18.06,
+        "per_item_char_acc_mean": 61.75,
+        "per_item_char_acc_std": 18.56,
+        "avg_latency_ms": 2213.4
+      }
+    }
+  }
+}

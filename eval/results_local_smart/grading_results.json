@@ -1,0 +1,39 @@
+{
+  "gemini_model": "qwen2.5:7b",
+  "seed": 42,
+  "dataset_note": "Synthetic student answers built from held-out Test Bank MCQ options (50% correct, 50% wrong)",
+  "conditions": {
+    "with_reference": {
+      "condition": "with_reference",
+      "n": 60,
+      "threshold": ">= 6 / 10 counts as correct",
+      "accuracy_pct": 96.67,
+      "precision_pct": 96.67,
+      "recall_pct": 96.67,
+      "f1_pct": 96.67,
+      "confusion_matrix": {
+        "tp": 29,
+        "tn": 29,
+        "fp": 1,
+        "fn": 1
+      },
+      "avg_latency_ms": 7880.8
+    },
+    "no_reference": {
+      "condition": "no_reference",
+      "n": 60,
+      "threshold": ">= 6 / 10 counts as correct",
+      "accuracy_pct": 61.67,
+      "precision_pct": 73.33,
+      "recall_pct": 36.67,
+      "f1_pct": 48.89,
+      "confusion_matrix": {
+        "tp": 11,
+        "tn": 26,
+        "fp": 4,
+        "fn": 19
+      },
+      "avg_latency_ms": 9053.1
+    }
+  }
+}
