@@ -1,0 +1,610 @@
+{
+  "model": "qwen3.5:4b",
+  "mode": "deep_thinking",
+  "n": 60,
+  "correct": 47,
+  "relaxed_accuracy_pct": 78.33,
+  "avg_latency_ms": 9614.3,
+  "items": [
+    {
+      "idx": 0,
+      "query": "What's the average of last three values in green graph (round to one decimal)?",
+      "labels": [
+        "28.6"
+      ],
+      "pred": "28.7",
+      "ok": true,
+      "ms": 19759.0
+    },
+    {
+      "idx": 1,
+      "query": "Total population in Africa, North America and South America is more than Europe. Is this statement correct?",
+      "labels": [
+        "No"
+      ],
+      "pred": "No",
+      "ok": true,
+      "ms": 10172.8
+    },
+    {
+      "idx": 2,
+      "query": "How many more people felt inspired frequently than depressed frequently?",
+      "labels": [
+        "0.03"
+      ],
+      "pred": "3",
+      "ok": false,
+      "ms": 7193.1
+    },
+    {
+      "idx": 3,
+      "query": "What is the ratio between good and bad in Total ?",
+      "labels": [
+        "0.484375"
+      ],
+      "pred": "0.484375",
+      "ok": true,
+      "ms": 10863.5
+    },
+    {
+      "idx": 4,
+      "query": "For how many years was the viewership of MSNBC more than 12?",
+      "labels": [
+        "2"
+      ],
+      "pred": "2",
+      "ok": true,
+      "ms": 14249.4
+    },
+    {
+      "idx": 5,
+      "query": "What is the average of last two bar?",
+      "labels": [
+        "36"
+      ],
+      "pred": "{\"average\": \"36\", \"unit\": \"millions of people\"}",
+      "ok": true,
+      "ms": 7551.7
+    },
+    {
+      "idx": 6,
+      "query": "What is the difference in the value of High blood sugar and High Blood pressure?",
+      "labels": [
+        "203"
+      ],
+      "pred": "{\"difference\": \"203\", \"unit\": \"cases per 1,000 population\"}",
+      "ok": true,
+      "ms": 10315.7
+    },
+    {
+      "idx": 7,
+      "query": "What's the peak value of dark brown graph?",
+      "labels": [
+        "83"
+      ],
+      "pred": "83",
+      "ok": true,
+      "ms": 6097.0
+    },
+    {
+      "idx": 8,
+      "query": "What's the average value of smallest two bar and longest two bar?",
+      "labels": [
+        "0.475"
+      ],
+      "pred": "{\"average\": \"0.475\", \"unit\": \"t\"}",
+      "ok": true,
+      "ms": 11890.0
+    },
+    {
+      "idx": 9,
+      "query": "In which year the value of Satisfied is 20?",
+      "labels": [
+        "2009"
+      ],
+      "pred": "2009",
+      "ok": true,
+      "ms": 12710.1
+    },
+    {
+      "idx": 10,
+      "query": "What is the value of \"Increase\"?",
+      "labels": [
+        "30"
+      ],
+      "pred": "30%",
+      "ok": true,
+      "ms": 8887.8
+    },
+    {
+      "idx": 11,
+      "query": "What is the largest value of navy blue bar?",
+      "labels": [
+        "60"
+      ],
+      "pred": "60",
+      "ok": true,
+      "ms": 7395.3
+    },
+    {
+      "idx": 12,
+      "query": "What is the difference between the highest percentage and lowest percentage??",
+      "labels": [
+        "61"
+      ],
+      "pred": "53",
+      "ok": false,
+      "ms": 9645.1
+    },
+    {
+      "idx": 13,
+      "query": "Which country does the Dark green represent?",
+      "labels": [
+        "U.S."
+      ],
+      "pred": "U.S.",
+      "ok": true,
+      "ms": 9029.6
+    },
+    {
+      "idx": 14,
+      "query": "What is the difference of value in the yield of South America and India?",
+      "labels": [
+        "0.77"
+      ],
+      "pred": "0.77",
+      "ok": true,
+      "ms": 11310.2
+    },
+    {
+      "idx": 15,
+      "query": "When does the ratings of EU reach the peak?",
+      "labels": [
+        "2013"
+      ],
+      "pred": "2013",
+      "ok": true,
+      "ms": 7064.9
+    },
+    {
+      "idx": 16,
+      "query": "When does the gap between data about boys and girls reach become largest?",
+      "labels": [
+        "2008"
+      ],
+      "pred": "2008",
+      "ok": true,
+      "ms": 11502.2
+    },
+    {
+      "idx": 17,
+      "query": "How many types of plastic had the production lower than 30 million tonnes?",
+      "labels": [
+        "3"
+      ],
+      "pred": "{\"count\":3}",
+      "ok": true,
+      "ms": 12119.6
+    },
+    {
+      "idx": 18,
+      "query": "What's the percentage of US adults choosing never?",
+      "labels": [
+        "16"
+      ],
+      "pred": "16",
+      "ok": true,
+      "ms": 9242.5
+    },
+    {
+      "idx": 19,
+      "query": "Which country has the highest installed geothermal energy capacity according to the given graph?",
+      "labels": [
+        "North America"
+      ],
+      "pred": "North America",
+      "ok": true,
+      "ms": 9920.1
+    },
+    {
+      "idx": 20,
+      "query": "What is the lowest sum value of India and Taliban?",
+      "labels": [
+        "57"
+      ],
+      "pred": "71",
+      "ok": false,
+      "ms": 11432.5
+    },
+    {
+      "idx": 21,
+      "query": "What is the value for 'Providing treatment' in the graph?",
+      "labels": [
+        "67"
+      ],
+      "pred": "0.67",
+      "ok": false,
+      "ms": 4127.7
+    },
+    {
+      "idx": 22,
+      "query": "Find missing value- 2.9, 2.9, 3.5, 4.5, 5.6, 6.6, 6.8?",
+      "labels": [
+        "4.1"
+      ],
+      "pred": "4.1",
+      "ok": true,
+      "ms": 15406.8
+    },
+    {
+      "idx": 23,
+      "query": "What type of plastic was most produced?",
+      "labels": [
+        "PP"
+      ],
+      "pred": "PP",
+      "ok": true,
+      "ms": 10568.0
+    },
+    {
+      "idx": 24,
+      "query": "Work out the ratio of absolute change of unfavorable sentiment to that of favorable one from 2006 to 2016?",
+      "labels": [
+        "0.9375"
+      ],
+      "pred": "{\"ratio\": \"0.9375\", \"explanation\": \"The absolute change in unfavorable sentiment is |86 - 71| = 15. The absolute change in favorable sentiment is |11 - 27| = 16. The ratio of the two changes (unfavorable to favorable) is 15 / 16, which equals 0.9375.\"}",
+      "ok": true,
+      "ms": 12262.0
+    },
+    {
+      "idx": 25,
+      "query": "How many products are shown in the bar graph?",
+      "labels": [
+        "16"
+      ],
+      "pred": "16",
+      "ok": true,
+      "ms": 10787.8
+    },
+    {
+      "idx": 26,
+      "query": "Find the category from the chart, whose value is 82 and 15?",
+      "labels": [
+        "Rep/Lean Rep"
+      ],
+      "pred": "Rep/Lean Rep",
+      "ok": true,
+      "ms": 8594.0
+    },
+    {
+      "idx": 27,
+      "query": "Which country has longest bar?",
+      "labels": [
+        "Lithuania"
+      ],
+      "pred": "Lithuania",
+      "ok": true,
+      "ms": 9294.1
+    },
+    {
+      "idx": 28,
+      "query": "What color does China represent?",
+      "labels": [
+        "Pink"
+      ],
+      "pred": "pink",
+      "ok": true,
+      "ms": 4296.5
+    },
+    {
+      "idx": 29,
+      "query": "What's the average value of all orange bars in the chart?",
+      "labels": [
+        "21"
+      ],
+      "pred": "{\"value\": \"69\", \"unit\": \"%\"}",
+      "ok": false,
+      "ms": 8869.5
+    },
+    {
+      "idx": 30,
+      "query": "Is there a value 30 in the dark blue line?",
+      "labels": [
+        "Yes"
+      ],
+      "pred": "Yes",
+      "ok": true,
+      "ms": 9240.7
+    },
+    {
+      "idx": 31,
+      "query": "What's the sum of median value of blue and green graph?",
+      "labels": [
+        "87.5"
+      ],
+      "pred": "84",
+      "ok": true,
+      "ms": 12857.3
+    },
+    {
+      "idx": 32,
+      "query": "What is the average of the smallest gray bar and largest light blue bar?",
+      "labels": [
+        "21.5"
+      ],
+      "pred": "20.5",
+      "ok": true,
+      "ms": 13583.8
+    },
+    {
+      "idx": 33,
+      "query": "What is the total add up value of all the three bars?",
+      "labels": [
+        "0.02"
+      ],
+      "pred": "0",
+      "ok": false,
+      "ms": 9880.3
+    },
+    {
+      "idx": 34,
+      "query": "What's the lefmost value of bar in China?",
+      "labels": [
+        "17"
+      ],
+      "pred": "17",
+      "ok": true,
+      "ms": 4290.2
+    },
+    {
+      "idx": 35,
+      "query": "What is the percentage difference between the adverts and agencies?",
+      "labels": [
+        "5.4"
+      ],
+      "pred": "5.4",
+      "ok": true,
+      "ms": 9459.0
+    },
+    {
+      "idx": 36,
+      "query": "How many color bars are there in the graph?",
+      "labels": [
+        "4"
+      ],
+      "pred": "4",
+      "ok": true,
+      "ms": 5844.3
+    },
+    {
+      "idx": 37,
+      "query": "What's the difference in value of biggest and smallest segment?",
+      "labels": [
+        "77"
+      ],
+      "pred": "77",
+      "ok": true,
+      "ms": 9404.3
+    },
+    {
+      "idx": 38,
+      "query": "Is the sum of Georgia and Western Asia more then Finland?",
+      "labels": [
+        "No"
+      ],
+      "pred": "No",
+      "ok": true,
+      "ms": 9899.5
+    },
+    {
+      "idx": 39,
+      "query": "What's the median value of light blue bar?",
+      "labels": [
+        "37"
+      ],
+      "pred": "36",
+      "ok": true,
+      "ms": 9427.3
+    },
+    {
+      "idx": 40,
+      "query": "Is the green graph represent Satisfied?",
+      "labels": [
+        "Yes"
+      ],
+      "pred": "Yes",
+      "ok": true,
+      "ms": 9598.5
+    },
+    {
+      "idx": 41,
+      "query": "What is the value of Slovenia in the graph?",
+      "labels": [
+        "1"
+      ],
+      "pred": "1",
+      "ok": true,
+      "ms": 4565.7
+    },
+    {
+      "idx": 42,
+      "query": "What represents by smallest bar?",
+      "labels": [
+        "Low bone mineral density"
+      ],
+      "pred": "Low bone mineral density",
+      "ok": true,
+      "ms": 6871.1
+    },
+    {
+      "idx": 43,
+      "query": "How many years are represented on this graph?",
+      "labels": [
+        "13"
+      ],
+      "pred": "13",
+      "ok": true,
+      "ms": 12185.0
+    },
+    {
+      "idx": 44,
+      "query": "What's the percentage of people choosing approve in Sep 2015?",
+      "labels": [
+        "21"
+      ],
+      "pred": "21%",
+      "ok": true,
+      "ms": 7132.7
+    },
+    {
+      "idx": 45,
+      "query": "What is colombia data?",
+      "labels": [
+        "0.1"
+      ],
+      "pred": "0.1%",
+      "ok": true,
+      "ms": 9545.8
+    },
+    {
+      "idx": 46,
+      "query": "How many more Hispanics younger than 18 tend to be Mexican than Spanish?",
+      "labels": [
+        "65"
+      ],
+      "pred": "{\"value\": \"6\", \"unit\": \"%\"}",
+      "ok": false,
+      "ms": 9387.8
+    },
+    {
+      "idx": 47,
+      "query": "What's the ratio(A:B) of yellow bar and blue bar for Ages 18-29?",
+      "labels": [
+        "1.684722222"
+      ],
+      "pred": "1.54",
+      "ok": false,
+      "ms": 11583.3
+    },
+    {
+      "idx": 48,
+      "query": "What's the value of the lowest bar?",
+      "labels": [
+        "23"
+      ],
+      "pred": "23",
+      "ok": true,
+      "ms": 10247.6
+    },
+    {
+      "idx": 49,
+      "query": "What's the most popular option?",
+      "labels": [
+        "Important, but lower priority"
+      ],
+      "pred": "Important, but lower priority",
+      "ok": true,
+      "ms": 9202.9
+    },
+    {
+      "idx": 50,
+      "query": "What is the value of the largest grey bar?",
+      "labels": [
+        "0.3"
+      ],
+      "pred": "{\"value\": \"30\", \"unit\": \"%\"}",
+      "ok": false,
+      "ms": 9936.4
+    },
+    {
+      "idx": 51,
+      "query": "Does the light blue bar have smallest value which is 22?",
+      "labels": [
+        "Yes"
+      ],
+      "pred": "No",
+      "ok": false,
+      "ms": 10544.3
+    },
+    {
+      "idx": 52,
+      "query": "What is the difference between the highest and the lowest green bar??",
+      "labels": [
+        "6"
+      ],
+      "pred": "6%",
+      "ok": true,
+      "ms": 9382.4
+    },
+    {
+      "idx": 53,
+      "query": "What is the color of the pie represented \"More\"?",
+      "labels": [
+        "gray"
+      ],
+      "pred": "light beige",
+      "ok": false,
+      "ms": 9556.6
+    },
+    {
+      "idx": 54,
+      "query": "What's the least value of blue graph?",
+      "labels": [
+        "28"
+      ],
+      "pred": "28",
+      "ok": true,
+      "ms": 6260.4
+    },
+    {
+      "idx": 55,
+      "query": "Is the sum value of Madagascar more then Fiji?",
+      "labels": [
+        "No"
+      ],
+      "pred": "No",
+      "ok": true,
+      "ms": 9128.6
+    },
+    {
+      "idx": 56,
+      "query": "Two segments have the same percentage value, what's that value?",
+      "labels": [
+        "2"
+      ],
+      "pred": "0.02",
+      "ok": false,
+      "ms": 7136.6
+    },
+    {
+      "idx": 57,
+      "query": "Is the value of light green bar 35 in 1989?",
+      "labels": [
+        "Yes"
+      ],
+      "pred": "yes",
+      "ok": true,
+      "ms": 6563.8
+    },
+    {
+      "idx": 58,
+      "query": "How many more people were very worried than very enthusiastic?",
+      "labels": [
+        "0.07"
+      ],
+      "pred": "7",
+      "ok": false,
+      "ms": 7705.7
+    },
+    {
+      "idx": 59,
+      "query": "Which year shows the tiniest difference in values between China and US being seen as leading economic power across all the years?",
+      "labels": [
+        "2010"
+      ],
+      "pred": "2010",
+      "ok": true,
+      "ms": 13880.2
+    }
+  ]
+}

@@ -17,9 +17,21 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("HF_HOME", str(ROOT / "cache" / "hf"))
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
+import math
 from PIL import Image
 
-from rag.ai_engine import get_model, image_part, parse_json_safe, run_inference as call_ai_engine
+from rag.ai_engine import DEFAULT_CHART_MODEL, get_model, image_part, parse_json_safe, run_inference as call_ai_engine, set_engine_profile
+
+
+def wilson_ci95(k: int, n: int) -> tuple[float, float]:
+    if n <= 0:
+        return 0.0, 0.0
+    z = 1.96
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = (z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n)) / denom
+    return round(max(0.0, center - half) * 100.0, 2), round(min(1.0, center + half) * 100.0, 2)
 
 RESULTS_DIR = ROOT / "eval" / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -57,7 +69,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--edge", action="store_true", help="Run 100% offline Edge GPU production pipeline (qwen3.5:4b)")
     args = ap.parse_args()
+
+    if args.edge:
+        set_engine_profile("edge_only")
 
     out_dir = ROOT / "datasets" / "chartqa"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -121,7 +137,13 @@ def main() -> None:
             f"Answer the question with ONLY the final short value or word in the `answer` field (no sentence, no units unless asked).\nQuestion: {it['query']}"
         )
         try:
-            raw, ms, cached = call_ai_engine([image_part(b, "image/png"), {"text": prompt}], schema)
+            raw, ms, cached = call_ai_engine(
+                [image_part(b, "image/png"), {"text": prompt}],
+                schema,
+                model=DEFAULT_CHART_MODEL if args.edge else None,
+                use_cache=not args.edge,
+                think=False,
+            )
             parsed = parse_json_safe(raw)
             ans = str(parsed.get("answer", "")).strip()
             ctype = str(parsed.get("chart_type", ""))
@@ -143,24 +165,30 @@ def main() -> None:
             print(f"  [ChartQA] {done}/{len(items)} running_acc={100*correct/done:.1f}% ({'cache' if cached else f'{ms:.0f}ms'})", flush=True)
 
     acc = (100.0 * correct / done) if done else 0.0
+    ci_lo, ci_hi = wilson_ci95(correct, done)
     res = {
         "dataset": "HuggingFaceM4/ChartQA",
         "split": "test",
         "seed": args.seed,
-        "gemini_model": get_model(),
+        "model_id": DEFAULT_CHART_MODEL if args.edge else get_model(),
+        "production_function": "rag.ai_engine.run_inference(model=qwen3.5:4b, think=False)" if args.edge else "cloud",
         "n": done,
         "correct": correct,
         "relaxed_accuracy_pct": round(acc, 2),
+        "ci95_low_pct": ci_lo,
+        "ci95_high_pct": ci_hi,
         "tolerance": "5% numeric / exact string",
         "avg_latency_ms": round(statistics.mean(lats), 1) if lats else 0.0,
         "std_latency_ms": round(statistics.stdev(lats), 1) if len(lats) > 1 else 0.0,
     }
-    (RESULTS_DIR / "chart_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
-    with (RESULTS_DIR / "chart_samples.csv").open("w", encoding="utf-8-sig", newline="") as f:
+    out_name = "edge_chart_results.json" if args.edge else "chart_results.json"
+    (RESULTS_DIR / out_name).write_text(json.dumps(res, indent=2), encoding="utf-8")
+    csv_name = "edge_chart_samples.csv" if args.edge else "chart_samples.csv"
+    with (RESULTS_DIR / csv_name).open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["idx", "chart_type", "query", "targets", "prediction", "correct", "latency_ms"])
         w.writerows(rows)
-    print(f"\nDONE ChartQA: {res}", flush=True)
+    print(f"\nDONE ChartQA ({out_name}): {res}", flush=True)
 
 
 if __name__ == "__main__":

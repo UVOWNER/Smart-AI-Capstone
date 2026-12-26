@@ -76,10 +76,8 @@ class HybridRetriever:
         dev = os.getenv("RAG_DEVICE", "").strip()
         if dev:
             return dev
-        # Keep 6 GB GPU VRAM free for local Ollama VLM; CPU handles single-query e5+rerank in ~60 ms
-        if os.getenv("AI_PROVIDER", "").strip().lower() == "ollama":
-            return "cpu"
-        return "cuda" if self._has_cuda() else "cpu"
+        # Keep 100% of 6 GB RTX 3050 VRAM free for Edge GPU LLMs/VLMs (e5-small + MiniLM rerank takes ~60 ms on CPU)
+        return "cpu"
 
     @staticmethod
     def _has_cuda() -> bool:

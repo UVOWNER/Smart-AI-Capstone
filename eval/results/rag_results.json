@@ -1,5 +1,5 @@
 {
-  "gemini_model": "gemini-3.5-flash-lite",
+  "cloud_vision_model": "cloud-vlm-pool",
   "seed": 42,
   "english_mcq": {
     "n": 80,

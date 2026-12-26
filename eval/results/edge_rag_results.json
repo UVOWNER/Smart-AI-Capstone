@@ -1,0 +1,38 @@
+{
+  "model_id": "qwen3.5:9b-stem",
+  "mode": "edge_only_production",
+  "seed": 42,
+  "english_mcq": {
+    "n": 80,
+    "closed_book_correct": null,
+    "closed_book_accuracy_pct": null,
+    "rag_correct": 71,
+    "rag_accuracy_pct": 88.75,
+    "ci95_low_pct": 79.98,
+    "ci95_high_pct": 93.97,
+    "pal_invocations": 54,
+    "subject_retrieval_hit_rate_pct": 100.0,
+    "closed_avg_latency_ms": 0.0,
+    "rag_avg_latency_ms": 10892.7,
+    "rag_std_latency_ms": 4951.1
+  },
+  "out_of_scope_abstention": {
+    "n": 20,
+    "abstained": 20,
+    "abstention_rate_pct": 100.0,
+    "ci95_low_pct": 83.89,
+    "ci95_high_pct": 100.0
+  },
+  "arabic_cross_lingual_rag": {
+    "n": 60,
+    "correct": 44,
+    "accuracy_pct": 73.33,
+    "ci95_low_pct": 60.99,
+    "ci95_high_pct": 82.87,
+    "pal_invocations": 40,
+    "first_20_correct": 13,
+    "unseen_40_correct": 31,
+    "subject_retrieval_hit_rate_pct": 98.33,
+    "avg_latency_ms": 13227.4
+  }
+}

@@ -1,0 +1,17 @@
+# ==============================================================================
+# Smart Study AI — Text-Only Qwen3.5-9B (IQ4_XS, 4.80 GiB) Modelfile for 6 GB VRAM
+# ==============================================================================
+# Strips the 892 MB vision projector (mmproj) so the full 9B STEM reasoning &
+# Textbooks-Only grading model fits 100% inside a 6 GB Laptop GPU (with q4_0 KV cache).
+#
+# Build instructions:
+#   huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-IQ4_XS.gguf --local-dir .
+#   ollama create qwen3.5:9b-stem -f Modelfile.qwen35-9b-stem
+# ==============================================================================
+
+FROM ./Qwen3.5-9B-IQ4_XS.gguf
+
+PARAMETER temperature 0
+PARAMETER presence_penalty 0
+PARAMETER top_k 20
+PARAMETER top_p 0.95

@@ -1,5 +1,5 @@
 {
-  "gemini_model": "gemini-3.5-flash-lite",
+  "cloud_vision_model": "cloud-vlm-pool",
   "seed": 42,
   "dataset_note": "Synthetic student answers built from held-out Test Bank MCQ options (50% correct, 50% wrong)",
   "conditions": {

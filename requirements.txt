@@ -15,7 +15,8 @@ pymupdf
 sentence-transformers
 rank_bm25
 
-# Local GPU Arabic OCR Specialist (Qari-OCR-v0.3-VL-2B)
+# Local GPU Model Download & Arabic OCR Specialist Fallback
+huggingface-hub
 transformers
 qwen-vl-utils
 

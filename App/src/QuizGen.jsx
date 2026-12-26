@@ -92,6 +92,19 @@ export default function QuizGen({ role = "student" }) {
         {err && <div className="alert alert-err">{err}</div>}
       </div>
 
+      {busy && (
+        <div className="card">
+          <div className="row-between">
+            <span className="badge badge-info">Generating grounded STEM questions from indexed textbooks...</span>
+          </div>
+          <div className="skeleton-stack">
+            <div className="skeleton-line" style={{ width: "90%" }} />
+            <div className="skeleton-line" style={{ width: "72%" }} />
+            <div className="skeleton-line" style={{ width: "64%" }} />
+          </div>
+        </div>
+      )}
+
       {quiz && (
         <div>
           <div className="kpi-card row-between" style={{ marginBottom: 14 }}>

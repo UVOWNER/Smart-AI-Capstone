@@ -1,0 +1,191 @@
+{
+  "model": "qwen3.5:9b-stem",
+  "mode": "deep_thinking_clean",
+  "n": 20,
+  "correct": 14,
+  "accuracy_pct": 70.0,
+  "subject_retrieval_hit_rate_pct": 95.0,
+  "avg_latency_ms": 40906.0,
+  "items": [
+    {
+      "idx": 0,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "B",
+      "ok": true,
+      "thk_chars": 2802,
+      "ms": 57543.2
+    },
+    {
+      "idx": 1,
+      "subject": "Physics",
+      "gold": "C",
+      "pred": "C",
+      "ok": true,
+      "thk_chars": 2801,
+      "ms": 34548.0
+    },
+    {
+      "idx": 2,
+      "subject": "Physics",
+      "gold": "C",
+      "pred": "C",
+      "ok": true,
+      "thk_chars": 2803,
+      "ms": 32798.9
+    },
+    {
+      "idx": 3,
+      "subject": "Chemistry",
+      "gold": "D",
+      "pred": "D",
+      "ok": true,
+      "thk_chars": 2801,
+      "ms": 30897.3
+    },
+    {
+      "idx": 4,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "",
+      "ok": false,
+      "thk_chars": 2801,
+      "ms": 39754.2
+    },
+    {
+      "idx": 5,
+      "subject": "Physics",
+      "gold": "A",
+      "pred": "C",
+      "ok": false,
+      "thk_chars": 2804,
+      "ms": 36611.2
+    },
+    {
+      "idx": 6,
+      "subject": "Physics",
+      "gold": "D",
+      "pred": "D",
+      "ok": true,
+      "thk_chars": 2801,
+      "ms": 54419.9
+    },
+    {
+      "idx": 7,
+      "subject": "Chemistry",
+      "gold": "D",
+      "pred": "C",
+      "ok": false,
+      "thk_chars": 2800,
+      "ms": 42124.0
+    },
+    {
+      "idx": 8,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "D",
+      "ok": false,
+      "thk_chars": 2806,
+      "ms": 47409.1
+    },
+    {
+      "idx": 9,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "B",
+      "ok": true,
+      "thk_chars": 2802,
+      "ms": 33812.4
+    },
+    {
+      "idx": 10,
+      "subject": "Physics",
+      "gold": "A",
+      "pred": "A",
+      "ok": true,
+      "thk_chars": 2801,
+      "ms": 45773.1
+    },
+    {
+      "idx": 11,
+      "subject": "Chemistry",
+      "gold": "D",
+      "pred": "B",
+      "ok": false,
+      "thk_chars": 2805,
+      "ms": 36621.1
+    },
+    {
+      "idx": 12,
+      "subject": "Physics",
+      "gold": "A",
+      "pred": "A",
+      "ok": true,
+      "thk_chars": 2808,
+      "ms": 35137.5
+    },
+    {
+      "idx": 13,
+      "subject": "Physics",
+      "gold": "A",
+      "pred": "A",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 45035.3
+    },
+    {
+      "idx": 14,
+      "subject": "Physics",
+      "gold": "C",
+      "pred": "C",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 41506.5
+    },
+    {
+      "idx": 15,
+      "subject": "Chemistry",
+      "gold": "B",
+      "pred": "B",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 48998.1
+    },
+    {
+      "idx": 16,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "B",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 30878.2
+    },
+    {
+      "idx": 17,
+      "subject": "Physics",
+      "gold": "B",
+      "pred": "B",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 41406.4
+    },
+    {
+      "idx": 18,
+      "subject": "Physics",
+      "gold": "D",
+      "pred": "C",
+      "ok": false,
+      "thk_chars": 2800,
+      "ms": 37810.2
+    },
+    {
+      "idx": 19,
+      "subject": "Chemistry",
+      "gold": "D",
+      "pred": "D",
+      "ok": true,
+      "thk_chars": 2800,
+      "ms": 45036.1
+    }
+  ]
+}

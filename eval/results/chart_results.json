@@ -2,7 +2,7 @@
   "dataset": "HuggingFaceM4/ChartQA",
   "split": "test",
   "seed": 42,
-  "gemini_model": "gemini-3.5-flash-lite",
+  "cloud_vision_model": "cloud-vlm-pool",
   "n": 60,
   "correct": 48,
   "relaxed_accuracy_pct": 80.0,

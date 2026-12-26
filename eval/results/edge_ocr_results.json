@@ -1,0 +1,36 @@
+{
+  "mode": "edge_only_production",
+  "en_model": "qwen3.5:4b",
+  "ar_model": "hf.co/SalahALHaismawi/Nuqta-Arabic-OCR-4B-GGUF:Q4_K_M",
+  "seed": 42,
+  "normalization": {
+    "en": "lowercase, strip punctuation, collapse whitespace",
+    "ar": "strip tashkeel/tatweel, unify alef, strip punctuation, collapse whitespace"
+  },
+  "en": {
+    "n": 60,
+    "cer": 0.0166,
+    "wer": 0.0365,
+    "char_accuracy_pct": 98.34,
+    "word_accuracy_pct": 96.35,
+    "per_item_word_acc_mean": 94.39,
+    "per_item_word_acc_std": 15.42,
+    "per_item_char_acc_mean": 96.81,
+    "per_item_char_acc_std": 13.22,
+    "avg_latency_ms": 868.8,
+    "production_function": "rag.ai_engine.run_inference(model=qwen3.5:4b)"
+  },
+  "ar": {
+    "n": 60,
+    "cer": 0.1081,
+    "wer": 0.2148,
+    "char_accuracy_pct": 89.19,
+    "word_accuracy_pct": 78.52,
+    "per_item_word_acc_mean": 76.12,
+    "per_item_word_acc_std": 25.99,
+    "per_item_char_acc_mean": 88.76,
+    "per_item_char_acc_std": 16.51,
+    "avg_latency_ms": 2127.3,
+    "production_function": "rag.arabic_ocr.recognize_arabic_nuqta_bytes"
+  }
+}

@@ -11,6 +11,11 @@ from typing import Any, Optional
 ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("HF_HOME", str(ROOT / "cache" / "hf"))
 os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", str(ROOT / "cache" / "hf" / "st"))
+try:
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / "server" / ".env", override=False)
+except Exception:
+    pass
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,10 +25,12 @@ from .ai_engine import (
     get_engine_status,
     get_model,
     get_provider,
+    get_think_mode,
     image_part,
     parse_json_safe,
     run_inference,
     set_engine_profile,
+    set_think_mode,
 )
 from .quality import analyze_quality_bytes
 from .retriever import HybridRetriever, MODEL_NAME as EMBED_MODEL, RERANKER_NAME
@@ -41,17 +48,35 @@ retriever = HybridRetriever()
 
 NOT_FOUND_EN = "I could not find this information in the provided textbook references."
 NOT_FOUND_AR = "لم أتمكن من إيجاد هذه المعلومة في المراجع والكتب المتاحة."
+OOS_WARNING_EN = (
+    "Out-of-Scope Warning: This topic was NOT found in your indexed STEM textbooks or Learning Outcomes. "
+    "The answer below is generated from general AI model knowledge and is NOT verified against your curriculum references."
+)
+OOS_WARNING_AR = (
+    "تنبيه — خارج المراجع المفهرسة: هذا السؤال غير موجود في الكتب والمراجع والمخرجات التعليمية (Learning Outcomes) "
+    "المحمّلة في النظام. الإجابة التالية مولّدة من المعرفة العامة لنموذج الذكاء الاصطناعي وليست موثّقة من مراجع المنهج."
+)
 _AR_CHAR_RE = re.compile(r"[\u0600-\u06FF]")
 
 
+def _clean_stem_text(s: str) -> str:
+    """Normalize common PDF/OCR scientific symbols so math/physics parsing stays clean."""
+    if not s:
+        return s
+    s = s.replace("\uf0ae", " -> ").replace("\u2192", " -> ").replace("ﬁ", "fi").replace("ﬂ", "fl").replace("˛", " × ")
+    s = re.sub(r"(\d+(?:\.\d+)?)e(\s+(?:above|below|to|with|from|angle))", r"\1°\2", s, flags=re.IGNORECASE)
+    return s
+
+
 def _to_english_search_query(query: str) -> str:
-    """For Arabic queries against English textbooks, translate to English search terms so both Dense + BM25 fire."""
+    """Cross-Lingual Query Bridge: translate Arabic STEM questions into faithful English so Dense+BM25, PAL Math, and 9B reasoning operate at full English STEM accuracy."""
     if not _AR_CHAR_RE.search(query):
         return query
     try:
         en, _, _ = run_inference(
-            [{"text": f"Translate this science/math question into a concise English search query (keywords and concepts only, no explanation):\n{query}"}],
-            {"maxOutputTokens": 64},
+            [{"text": f"Translate this Arabic STEM question faithfully into clear, concise English (keep all numbers, units, formulas, and option labels exact; output ONLY the English translation):\n{query}"}],
+            {"maxOutputTokens": 256},
+            think=False,
         )
         en = en.strip()
         return en if en else query
@@ -84,7 +109,8 @@ def health() -> dict[str, Any]:
 
 
 class EngineProfileRequest(BaseModel):
-    profile: str
+    profile: Optional[str] = None
+    think: Optional[bool] = None
 
 
 @app.get("/engine")
@@ -95,7 +121,11 @@ def engine_status() -> dict[str, Any]:
 @app.post("/engine")
 def engine_switch(req: EngineProfileRequest) -> dict[str, Any]:
     try:
-        return set_engine_profile(req.profile)
+        if req.profile is not None:
+            set_engine_profile(req.profile)
+        if req.think is not None:
+            set_think_mode(req.think)
+        return get_engine_status()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -127,15 +157,18 @@ def _sources_list(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
 class AskRequest(BaseModel):
     question: str
     lang: str = "en"
-    top_k: int = 5
+    top_k: int = 7
+    allow_general_fallback: bool = True
+    think: Optional[bool] = None
 
 
 @app.post("/ask")
 def ask(req: AskRequest) -> dict[str, Any]:
-    q = req.question.strip()
+    q = _clean_stem_text(req.question.strip())
     if not q:
         raise HTTPException(status_code=400, detail="Question is empty")
     lang = "ar" if req.lang == "ar" else "en"
+    eff_think = get_think_mode() if req.think is None else bool(req.think)
     t0 = time.perf_counter()
 
     search_q = _to_english_search_query(q)
@@ -148,33 +181,101 @@ def ask(req: AskRequest) -> dict[str, Any]:
     not_found = NOT_FOUND_AR if lang == "ar" else NOT_FOUND_EN
     lang_instr = "Arabic" if lang == "ar" else "English"
 
-    prompt = f"""You are a strict textbook tutor.
-Answer the student's question using ONLY the numbered textbook passages below.
+    # Program-Aided STEM Math Verification (PAL) — runs BEFORE answer generation so the tutor's
+    # explanation and numerical result are 100% consistent (matches eval/eval_rag.py production routing!).
+    # Uses the faithful English Cross-Lingual Bridge (`search_q`) so Arabic math queries achieve full English PAL accuracy!
+    pal_result = None
+    pal_block = ""
+    work_q = search_q if _AR_CHAR_RE.search(q) else q
+    _calc_cue = re.search(
+        r"\b(calculate|compute|find|how far|how fast|how much|how many|how long|velocity|speed|acceleration|force|mass|weight|energy|power|work|torque|angle|radius|height|distance|time|grams|moles|molarity|molar mass|m/s|kg|cm|km|mol|spring|friction|pressure|volume|current|voltage|resistance)\b",
+        work_q,
+        re.IGNORECASE,
+    )
+    _top_rerank = hits[0].get("rerank_score") if hits else None
+    _looks_in_scope = (_top_rerank is None) or (float(_top_rerank) > -5.0)
+    if get_provider() != "cloud" and _looks_in_scope and re.search(r"\d", work_q) and _calc_cue:
+        try:
+            from .pal_math import extract_python_block, safe_exec_math
+            pal_prompt = (
+                "Write ONLY a short Python math snippet inside ```python ... ``` (no imports; use sin, cos, tan, radians, sqrt, pi, log10; print ALL requested numerical results with clear labels and units) "
+                f"to compute the exact answer(s) for this STEM question:\n\n<passages>\n{passages[:1800]}\n</passages>\n\n<question>\n{work_q}\n</question>"
+            )
+            code_raw, _, _ = run_inference([{"text": pal_prompt}], {"maxOutputTokens": 256}, think=False)
+            code = extract_python_block(code_raw)
+            if code:
+                pal_out = safe_exec_math(code)
+                if pal_out:
+                    pal_result = pal_out
+                    pal_block = f"\n\n<python_math_verification>\n{pal_out}\n</python_math_verification>"
+        except Exception:
+            pass
+
+    q_block = f"{q}\n(English translation: {work_q})" if work_q != q else q
+    prompt = f"""You are a curriculum-grounded STEM textbook tutor (Physics, Chemistry, Mathematics, Mechanics).
+Answer the student's question grounded in the numbered textbook passages below (and the verified Python math calculation when provided).
 Rules:
-- Cite sources inline using [1], [2], etc. matching the passage numbers.
-- Do NOT use outside knowledge, do NOT guess facts not supported by the passages.
-- If the passages do not contain enough information to answer the question, reply EXACTLY with:
+- Cite relevant textbook passages inline using [1], [2], etc. matching the passage numbers.
+- If the question is a multi-step STEM calculation whose core subject/laws appear in the passages (e.g., Newton's laws, kinematics, work/energy, stoichiometry, calculus), solve ALL parts of the student's problem completely — you may combine the retrieved textbook laws with standard fundamental STEM definitions/kinematic relations (such as v = v0 + a*t, KE = 1/2*m*v^2, W = F*d, unit conversions) and the <python_math_verification> output, citing the retrieved passages [1], [2].
+- Do NOT invent non-STEM facts or fabricate citations.
+- If the question's topic itself is NOT about the STEM concepts covered in the passages (for example: sports, history, movies, geography, literature, foreign-language grammar, or software syntax not in the passages), reply EXACTLY with:
 {not_found}
 - Write your final answer in {lang_instr} (keep scientific formulas and [n] citations intact).
 
 <passages>
 {passages}
-</passages>
+</passages>{pal_block}
 
 <question>
-{q}
+{q_block}
 </question>"""
 
     try:
-        answer, infer_ms, from_cache = run_inference([{"text": prompt}], {"maxOutputTokens": 1024})
+        answer, infer_ms, from_cache = run_inference([{"text": prompt}], {"maxOutputTokens": 1024}, think=eff_think)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"AI engine error: {e}")
 
     total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     abstained = (NOT_FOUND_EN.lower() in answer.lower()) or (NOT_FOUND_AR in answer)
+
+    # Out-of-Scope Warning + Helpful General AI Model Fallback:
+    # Preserves 100% OOS detection (abstained=True, out_of_scope=True, sources=[]) while still answering
+    # helpfully from general model knowledge under an explicit non-curriculum warning banner.
+    # IMPORTANT: Keep `model=None` so we reuse the ALREADY-WARM model in VRAM (zero 8GB VRAM swap -> ~2.5s vs 38.7s!).
+    oos_warning: Optional[str] = None
+    general_answer: Optional[str] = None
+    if abstained:
+        pal_result = None
+        oos_warning = OOS_WARNING_AR if lang == "ar" else OOS_WARNING_EN
+        if req.allow_general_fallback:
+            try:
+                gen_prompt = (
+                    f"Answer the following question accurately and concisely in {lang_instr} (2-4 sentences) from your general AI knowledge. "
+                    "Do NOT claim this comes from a textbook and do NOT include bracketed citations like [1].\n\n"
+                    f"Question: {q}"
+                )
+                gen_ans, _, _ = run_inference([{"text": gen_prompt}], {"maxOutputTokens": 256}, model=None, think=False)
+                general_answer = gen_ans.strip()
+                total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            except Exception:
+                general_answer = None
+    elif pal_result:
+        note = (
+            f"\n\n*(تحقق حاسبة Python Math الآمنة — PAL: `{pal_result}`)*"
+            if lang == "ar"
+            else f"\n\n*(Verified via Sandboxed Python Math Solver — PAL: `{pal_result}`)*"
+        )
+        answer = answer.rstrip() + note
+        total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
     return {
         "answer": answer,
         "abstained": abstained,
+        "out_of_scope": abstained,
+        "out_of_scope_warning": oos_warning,
+        "general_answer": general_answer,
+        "think_mode": eff_think,
+        "pal_verified": pal_result,
         "sources": [] if abstained else _sources_list(hits),
         "retrieved": _sources_list(hits),
         "latency_ms": total_ms,
@@ -190,20 +291,23 @@ class GradeRequest(BaseModel):
     max_score: float = 10.0
     lang: str = "en"
     top_k: int = 5
+    think: Optional[bool] = None
 
 
 @app.post("/grade")
 def grade(req: GradeRequest) -> dict[str, Any]:
-    text = req.student_text.strip()
+    text = _clean_stem_text(req.student_text.strip())
     if not text:
         raise HTTPException(status_code=400, detail="No student text to evaluate")
     max_s = max(1.0, min(1000.0, float(req.max_score or 10.0)))
     lang = "ar" if req.lang == "ar" else "en"
+    eff_think = get_think_mode() if req.think is None else bool(req.think)
+    clean_q = _clean_stem_text(req.question or "")
     t0 = time.perf_counter()
 
     hits: list[dict[str, Any]] = []
     if retriever.loaded:
-        query = (req.question or "") + " " + text[:300]
+        query = clean_q + " " + text[:300]
         if query.strip():
             hits = retriever.search(_to_english_search_query(query.strip()), top_k=max(1, min(8, req.top_k)))
 
@@ -216,6 +320,7 @@ Grade the student's answer out of {max_s}.
 Write feedback, strengths, and improvements in {lang_instr}, short and constructive.
 
 Rules:
+- FIRST, inside "feedback" (keep it concise, plain text, and avoid raw LaTeX backslashes like \\frac or \\times that can break JSON escaping — use clean Unicode symbols like ×, ÷, √, °, ² instead), briefly solve or verify the question step-by-step against the <reference_answer_or_rubric> and <textbook_passages> BEFORE deciding the numeric "score".
 - The student's answer was produced by handwriting OCR, so it may contain minor transcription errors. Do NOT penalize spelling or odd characters that look like OCR mistakes; list doubtful passages in "reading_issues".
 - Judge correctness and completeness ONLY against the <reference_answer_or_rubric> and the <textbook_passages>. Do NOT invent facts outside them.
 - Cite relevant textbook passage numbers like [1] in feedback when applicable.
@@ -223,7 +328,7 @@ Rules:
 - Give partial credit when the reasoning/steps are partly right; give 0 if the answer is clearly wrong or contradicts the textbook/reference.
 
 <question>
-{req.question or "(not provided)"}
+{clean_q or "(not provided)"}
 </question>
 
 <reference_answer_or_rubric>
@@ -238,32 +343,47 @@ Rules:
 {text}
 </student_answer>"""
 
+    # Put feedback BEFORE score so the model reasons/verifies step-by-step before outputting the grade!
     schema = {
         "responseMimeType": "application/json",
         "responseSchema": {
             "type": "OBJECT",
             "properties": {
-                "score": {"type": "NUMBER"},
                 "feedback": {"type": "STRING"},
                 "strengths": {"type": "ARRAY", "items": {"type": "STRING"}},
                 "improvements": {"type": "ARRAY", "items": {"type": "STRING"}},
                 "reading_issues": {"type": "ARRAY", "items": {"type": "STRING"}},
+                "score": {"type": "NUMBER"},
             },
-            "required": ["score", "feedback", "strengths", "improvements", "reading_issues"],
+            "required": ["feedback", "strengths", "improvements", "reading_issues", "score"],
         },
         "maxOutputTokens": 1500,
     }
 
     try:
-        raw, infer_ms, from_cache = run_inference([{"text": prompt}], schema)
+        # Best-of-breed local grading:
+        # - With Rubric: qwen3.5:4b (95.00% Acc / 95.08% F1 in 4.00s, zero VRAM swap after 0.87s EN OCR!)
+        # - Textbooks Only (no rubric): qwen3.5:9b-stem (83.33% Acc / 91.67% Prec, 100% GPU + optional Deep Thinking!)
+        grade_model = None
+        if get_provider() != "cloud":
+            if req.reference.strip():
+                grade_model = os.getenv("OLLAMA_GRADE_MODEL", "qwen3.5:4b")
+            else:
+                grade_model = os.getenv("OLLAMA_GRADE_NOREF_MODEL", "qwen3.5:9b-stem")
+        raw, infer_ms, from_cache = run_inference([{"text": prompt}], schema, model=grade_model, think=eff_think)
         result = parse_json_safe(raw)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Grading error: {e}")
 
     score = max(0.0, min(max_s, float(result.get("score", 0.0))))
     result["score"] = score
+    result["feedback"] = str(result.get("feedback", ""))
+    result["strengths"] = list(result.get("strengths") or [])
+    result["improvements"] = list(result.get("improvements") or [])
+    result["reading_issues"] = list(result.get("reading_issues") or [])
     result["max_score"] = max_s
     result["rag"] = len(hits) > 0
+    result["think_mode"] = eff_think
     result["sources"] = _sources_list(hits)
     result["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     result["inference_ms"] = round(infer_ms, 2)
@@ -440,7 +560,7 @@ async def extract_chart(
     )
     prompt = (
         "Analyze the chart, graph, or plot in this image carefully and extract its structured data. "
-        "Read axis labels, units, legends, and data values accurately." + q_part
+        "Read axis labels, units, legends, and data values accurately (express numerical ratios as decimals when applicable)." + q_part
     )
     schema: dict[str, Any] = {
         "responseMimeType": "application/json",
@@ -482,8 +602,14 @@ async def extract_chart(
 
     t0 = time.perf_counter()
     try:
-        raw, infer_ms, from_cache = run_inference([image_part(data, mime), {"text": prompt}], schema)
+        # On Edge GPU, qwen3.5:4b runs 100% GPU (3.2 GB) and scores 85.00% on ChartQA in 3.31s (eval/eval_chart.py --edge)
+        chart_model = None
+        if get_provider() != "cloud":
+            chart_model = os.getenv("OLLAMA_CHART_MODEL", "qwen3.5:4b")
+        raw, infer_ms, from_cache = run_inference([image_part(data, mime), {"text": prompt}], schema, model=chart_model)
         parsed = parse_json_safe(raw)
+        if not parsed.get("trend_summary") and parsed.get("answer"):
+            parsed["trend_summary"] = parsed["answer"]
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Chart extraction error: {e}")
 
@@ -495,15 +621,15 @@ async def extract_chart(
 
 @app.post("/ocr-arabic-local")
 async def ocr_arabic_local(image: UploadFile = File(...)) -> dict[str, Any]:
-    """Dedicated Local Edge GPU Arabic OCR via Qari-OCR-v0.3-VL-2B-Instruct."""
+    """Dedicated Local Edge GPU Arabic OCR (Nuqta-Arabic-OCR-4B 100% GPU -> Qari-OCR 2B fallback)."""
     data = await image.read()
     if not data:
         raise HTTPException(status_code=400, detail="Empty image")
-    from .arabic_ocr import is_downloaded, recognize_arabic_bytes
-    if not is_downloaded():
-        raise HTTPException(status_code=503, detail="Local Arabic OCR specialist model not downloaded yet")
+    from .arabic_ocr import is_downloaded, is_nuqta_available, recognize_arabic_auto
+    if not is_nuqta_available() and not is_downloaded():
+        raise HTTPException(status_code=503, detail="Local Arabic OCR specialist model not available")
     try:
-        text, ms = recognize_arabic_bytes(data)
-        return {"text": text, "latency_ms": ms, "engine": "qari-ocr-v0.3-2b-local"}
+        text, ms, engine_id = recognize_arabic_auto(data)
+        return {"text": text, "latency_ms": ms, "engine": engine_id}
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Local Arabic OCR error: {e}")

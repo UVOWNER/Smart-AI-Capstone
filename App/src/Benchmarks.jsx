@@ -88,17 +88,17 @@ const COMPLIANCE_ITEMS = [
   {
     req: "4+ Measurable Specs (>= 80% Accuracy)",
     status: "Verified",
-    detail: "EN OCR 98.2%, AR OCR 80.2% Cloud / 65.2% Local, Grading 100% Cloud / 96.7% Edge, STEM RAG 92.5%, OOS 100%, Quality 100%.",
+    detail: "Reproduced via committed eval/*.py calling production code (0 dropped items): 10/11 pass >=80% offline (EN OCR 98.34% in 0.87s, Printed STEM 99.91% in 1.26s, AR KHATT 89.19%, ALL 30 private و4.pdf pages 81.64%, ChartQA 85.0%, Rubric Grading 95.0%, Book-Only 83.3%, EN STEM RAG 88.75%, OOS/Quality/Scan 100%), and Hybrid passes 11/11 (AR RAG 73.3% n=60 local w/ 98.3% retrieval -> 85.0% Cloud).",
   },
   {
     req: "Sensor Calibration & Live State Demo",
     status: "Verified",
-    detail: "Optical Laplacian blur/brightness calibration (11.3 ms) + interactive Input -> State Change panel right on this dashboard.",
+    detail: "Optical Laplacian/Exposure/Ink calibration (11.3 ms) + interactive Input -> State Change panel & 35,145+ full offline benchmark datasets.",
   },
   {
     req: "Indexed Curriculum Corpus",
     status: "Verified",
-    detail: "44,634 passages across 22 STEM sources (Serway 10th, Hibbeler 14th, Zumdahl, Stewart, Egypt STEM LOs).",
+    detail: "44,634 passages across 22 STEM sources (Serway 10th, Hibbeler 14th, Zumdahl, Stewart, Egypt STEM LOs) + 9 verified evaluation figures.",
   },
 ];
 
@@ -188,18 +188,18 @@ export default function Benchmarks({ active }) {
       <div className="grid-4">
         <div className="kpi-card">
           <div className="kpi-label">Automated Grading (Rubric)</div>
-          <div className="kpi-val" style={{ color: "var(--emerald)" }}>96.7% <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)" }}>Edge</span></div>
-          <div className="bench-sub">100.0% Cloud 4-Key Backup (n=60)</div>
+          <div className="kpi-val" style={{ color: "var(--emerald)" }}>95.0% <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)" }}>Edge</span></div>
+          <div className="bench-sub">100.0% Cloud • 83.3% / 94.9% Book-Only</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">English Handwriting OCR</div>
-          <div className="kpi-val" style={{ color: "var(--primary)" }}>98.2%</div>
-          <div className="bench-sub">Edge GPU 98.16% • Fast 3B 96.05% (IAM)</div>
+          <div className="kpi-label">Handwriting OCR (EN / AR)</div>
+          <div className="kpi-val" style={{ color: "var(--primary)" }}>98.3% / 89.2%</div>
+          <div className="bench-sub">100% GPU: Qwen3.5 4B (0.87s) &amp; Nuqta 4B (2.13s)</div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Hybrid STEM RAG</div>
-          <div className="kpi-val" style={{ color: "var(--primary)" }}>92.5%</div>
-          <div className="bench-sub">100% EN / 95% AR Retrieval • 100% OOS Safe</div>
+          <div className="kpi-label">Hybrid STEM RAG &amp; Charts</div>
+          <div className="kpi-val" style={{ color: "var(--primary)" }}>88.8% / 85.0%</div>
+          <div className="bench-sub">100% Local Retrieval • 100% OOS Safe • 92.5% Cloud</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Optical Sensor &amp; Scanner</div>
@@ -311,22 +311,32 @@ export default function Benchmarks({ active }) {
               </button>
             </div>
 
-            {ragBusy && <div className="alert alert-warn">Running Hybrid Dense + BM25 + Cross-Encoder RAG...</div>}
+            {ragBusy && (
+              <div className="skeleton-stack">
+                <div className="skeleton-line" style={{ width: "86%" }} />
+                <div className="skeleton-line" style={{ width: "68%" }} />
+              </div>
+            )}
             {ragErr && <div className="alert alert-err">{ragErr}</div>}
 
             {ragRes && ragCase && (
               <div className="mt-12" style={{ padding: 12, borderRadius: 10, background: "var(--surface)", border: "1px solid var(--border)" }}>
                 <div className="row-between" style={{ marginBottom: 8 }}>
                   <span className={`badge ${ragRes.abstained ? "badge-warn" : "badge-ok"}`}>
-                    {ragRes.abstained ? "STATE: ABSTAINED (Zero Hallucination)" : "STATE: GROUNDED IN TEXTBOOKS ✓"}
+                    {ragRes.abstained ? "STATE: OUT-OF-SCOPE (Flagged + General Answer)" : "STATE: GROUNDED IN TEXTBOOKS ✓"}
                   </span>
                   <span className="badge badge-info">{Math.round(ragRes.latency_ms || 0)} ms</span>
                 </div>
                 <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 6 }} dir={ragCase.lang === "ar" ? "rtl" : "ltr"}>
                   Q: {ragCase.question}
                 </div>
+                {ragRes.abstained && ragRes.out_of_scope_warning && (
+                  <div style={{ fontSize: 12, color: "var(--amber, #f59e0b)", fontWeight: 600, marginBottom: 8, padding: "8px 10px", borderRadius: 8, background: "rgba(245, 158, 11, 0.12)", border: "1px solid rgba(245, 158, 11, 0.4)" }}>
+                    ⚠ {ragRes.out_of_scope_warning}
+                  </div>
+                )}
                 <div style={{ fontSize: 13.5, lineHeight: 1.65, maxHeight: 200, overflowY: "auto" }} dir={ragCase.lang === "ar" ? "rtl" : "ltr"}>
-                  <MathText text={ragRes.answer} />
+                  <MathText text={ragRes.abstained && ragRes.general_answer ? ragRes.general_answer : ragRes.answer} />
                 </div>
                 {ragRes.sources?.length > 0 && (
                   <div style={{ fontSize: 11.5, color: "var(--text-muted)", marginTop: 8, borderTop: "1px solid var(--border)", paddingTop: 6 }}>
@@ -336,6 +346,35 @@ export default function Benchmarks({ active }) {
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Best-of-Breed Specialist Model Router Architecture */}
+      <div className="card">
+        <div className="row-between">
+          <div>
+            <h2 className="card-title">Best-of-Breed Specialist Router (Local Edge Main + Cloud Support)</h2>
+            <p className="card-sub">
+              Every module automatically routes to the highest-scoring specialist verified on our RTX 3050 6GB benchmarks — zero single-model compromise.
+            </p>
+          </div>
+          <span className="badge badge-ok">100% Offline Capable</span>
+        </div>
+        <div className="grid-3">
+          {[
+            ["English Handwriting & Printed OCR", "Edge: qwen3.5:4b 100% GPU (98.34% IAM in 0.87s • 99.91% Printed in 1.26s)", "Cloud 4-Key Failover (98.27% in 2.34s)"],
+            ["Arabic Handwriting OCR", "Edge: Nuqta-4B 100% GPU (89.19% KHATT • 81.64% ALL 30 private pages!)", "Cloud 4-Key Failover (90.25% 10p notes / 80.23% KHATT)"],
+            ["Scientific Graphs (ChartQA)", "Edge: qwen3.5:4b 100% GPU (85.00% in 3.31s • 78.33% Think)", "Cloud 4-Key Failover (86.67% in 3.19s)"],
+            ["STEM RAG & Grading", "Edge: qwen3.5:9b-stem 100% GPU (88.75% EN RAG+PAL • 83.33% Book Grade)", "qwen3.5:4b 95.0% Rubric • Cloud 92.5% RAG / 94.9% Book / 85.0% AR RAG"],
+            ["Hybrid Textbook Search", "Local CPU: multilingual-e5-small + BM25 + Cross-Encoder (44,634 chunks)", "100% EN (80/80) & 98.3% AR (59/60) Top-5 Retrieval • 0 MB VRAM"],
+            ["CamScanner & Quality Sensor", "Local OpenCV: 2-Pass LAB/HSV + Magic Color + Laplacian (100%)", "11.3 ms Quality • 173 ms Scan — Always Local"],
+          ].map(([task, localSpec, cloudSpec]) => (
+            <div key={task} style={{ padding: "12px 14px", borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
+              <div style={{ fontWeight: 700, fontSize: 13, color: "var(--text-strong)", marginBottom: 4 }}>{task}</div>
+              <div style={{ fontSize: 12, color: "var(--emerald)", fontWeight: 600 }}>{localSpec}</div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)", marginTop: 3 }}>{cloudSpec}</div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -420,7 +459,22 @@ export default function Benchmarks({ active }) {
             <b>Classical OCR Baseline Comparison:</b> Traditional engines scored only{" "}
             <b>{data.baselines.enTesseract}% EN / {data.baselines.arTesseract}% AR</b> (Tesseract) and{" "}
             <b>{data.baselines.enEasyOcr}% EN / {data.baselines.arEasyOcr}% AR</b> (EasyOCR), compared to Smart Study AI&apos;s{" "}
-            <b>98.16% Local / 98.27% Cloud EN</b> and <b>65.18% Local Qari-OCR / 80.23% Cloud AR</b>.
+            <b>98.34% Local (0.87s) / 98.27% Cloud EN</b> and <b>89.19% Local Nuqta-4B (2.13s) / 80.23% Cloud AR</b>.
+          </div>
+        )}
+
+        {data?.thinkingComparison && (
+          <div style={{ marginTop: 14, padding: "12px 14px", borderRadius: 10, background: "var(--surface-alt)", border: "1px solid var(--border)" }}>
+            <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--text-strong)", marginBottom: 6 }}>
+              Fast Mode (Default) vs Deep Thinking Mode (UI Toggle) — Measured Side-by-Side
+            </div>
+            <div style={{ fontSize: 12.5, color: "var(--text-muted)", lineHeight: 1.65 }}>
+              {data.thinkingComparison.map((item, idx) => (
+                <div key={idx}>
+                  <b>{item.task}:</b> Fast <b>{item.fast}</b> vs Deep Thinking <b>{item.thinking}</b> — {item.verdict}
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

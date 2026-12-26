@@ -21,6 +21,7 @@ indexes/
 datasets/
 extra_refs/
 *.pdf
+*.gguf
 
 # Temporary Evaluation Cropped Image Dumps
 scan_samples/

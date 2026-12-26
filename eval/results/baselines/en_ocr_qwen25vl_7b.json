@@ -1,5 +1,5 @@
 {
-  "gemini_model": "qwen2.5vl:7b",
+  "cloud_vision_model": "qwen2.5vl:7b",
   "normalization": {
     "en": "lowercase, strip punctuation, collapse whitespace",
     "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace"
@@ -10,7 +10,7 @@
     "seed": 42,
     "requested_n": 60,
     "systems": {
-      "gemini": {
+      "cloud_vision": {
         "n": 60,
         "cer": 0.0184,
         "wer": 0.0365,
@@ -34,7 +34,7 @@
     "seed": 42,
     "requested_n": 60,
     "systems": {
-      "gemini": {
+      "cloud_vision": {
         "n": 60,
         "cer": 1.0212,
         "wer": 1.196,

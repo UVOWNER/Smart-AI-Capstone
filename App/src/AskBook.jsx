@@ -14,6 +14,7 @@ export default function AskBook({ active, incoming }) {
   const [lang, setLang] = useState("en");
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [err, setErr] = useState("");
   const [health, setHealth] = useState(null);
 
@@ -116,23 +117,104 @@ export default function AskBook({ active, incoming }) {
         {err && <div className="alert alert-err">{err}</div>}
       </div>
 
+      {busy && (
+        <div className="card">
+          <div className="row-between">
+            <span className="badge badge-info">Hybrid Dense + BM25 + Cross-Encoder Retrieval...</span>
+            <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Searching 44,634 STEM passages</span>
+          </div>
+          <div className="skeleton-stack">
+            <div className="skeleton-line" style={{ width: "88%" }} />
+            <div className="skeleton-line" style={{ width: "74%" }} />
+            <div className="skeleton-line" style={{ width: "62%" }} />
+          </div>
+        </div>
+      )}
+
       {res && (
         <div className="card">
           <div className="row-between" style={{ marginBottom: 10 }}>
-            <span className={`badge ${res.abstained ? "badge-warn" : "badge-ok"}`}>
-              {res.abstained ? "Out-of-Scope — Safely Abstained (Zero Hallucination)" : "Grounded in STEM Textbooks ✓"}
-            </span>
-            <span className="badge badge-info">
-              {Math.round(res.latency_ms)} ms{res.from_cache ? " (cached)" : ""}
-            </span>
+            <div className="row-wrap">
+              <span className={`badge ${res.abstained ? "badge-warn" : "badge-ok"}`}>
+                {res.abstained ? "Out-of-Scope — Not in Indexed References" : "Grounded in STEM Textbooks ✓"}
+              </span>
+              {res.think_mode && <span className="badge badge-info">Deep Thinking</span>}
+              {res.pal_verified && <span className="badge badge-ok">PAL Math Verified</span>}
+            </div>
+            <div className="row-wrap">
+              <span className="badge badge-info">
+                {Math.round(res.latency_ms)} ms{res.from_cache ? " (cached)" : ""}
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  const txt = res.abstained && res.general_answer
+                    ? `${res.out_of_scope_warning || ""}\n\n${res.general_answer}`
+                    : (res.answer || "");
+                  navigator.clipboard?.writeText(txt).catch(() => {});
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1600);
+                }}
+              >
+                {copied ? "Copied ✓" : "Copy"}
+              </button>
+            </div>
           </div>
 
-          <div
-            dir={lang === "ar" ? "rtl" : "ltr"}
-            style={{ lineHeight: 1.78, fontSize: 15.5, color: "var(--text-strong)" }}
-          >
-            <MathText text={res.answer} />
-          </div>
+          {res.abstained ? (
+            <div>
+              <div
+                dir={lang === "ar" ? "rtl" : "ltr"}
+                style={{
+                  padding: "12px 14px",
+                  borderRadius: 10,
+                  background: "rgba(245, 158, 11, 0.12)",
+                  border: "1px solid rgba(245, 158, 11, 0.45)",
+                  color: "var(--amber, #f59e0b)",
+                  fontWeight: 600,
+                  fontSize: 13.5,
+                  lineHeight: 1.6,
+                  marginBottom: 14,
+                }}
+              >
+                ⚠ {res.out_of_scope_warning || (lang === "ar"
+                  ? "تنبيه: هذا السؤال خارج المراجع والكتب المفهرسة في النظام. الإجابة التالية من المعرفة العامة للنموذج فقط وليست موثّقة من المنهج."
+                  : "Warning: This question is outside your indexed STEM textbooks & Learning Outcomes. The answer below comes from general AI model knowledge, NOT from your curriculum references.")}
+              </div>
+
+              {res.general_answer ? (
+                <div
+                  dir={lang === "ar" ? "rtl" : "ltr"}
+                  style={{
+                    padding: "14px 16px",
+                    borderRadius: 10,
+                    background: "var(--surface-alt)",
+                    border: "1px solid var(--border)",
+                    lineHeight: 1.78,
+                    fontSize: 15.5,
+                    color: "var(--text-strong)",
+                  }}
+                >
+                  <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-muted)", marginBottom: 8 }}>
+                    {lang === "ar" ? "إجابة النموذج العامة (غير موثّقة من المراجع)" : "General AI Model Answer (Unverified / Outside References)"}
+                  </div>
+                  <MathText text={res.general_answer} />
+                </div>
+              ) : (
+                <div dir={lang === "ar" ? "rtl" : "ltr"} style={{ lineHeight: 1.78, fontSize: 15.5, color: "var(--text-strong)" }}>
+                  <MathText text={res.answer} />
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              dir={lang === "ar" ? "rtl" : "ltr"}
+              style={{ lineHeight: 1.78, fontSize: 15.5, color: "var(--text-strong)" }}
+            >
+              <MathText text={res.answer} />
+            </div>
+          )}
 
           {res.sources?.length > 0 && (
             <div style={{ marginTop: 16, borderTop: "1px solid var(--border)", paddingTop: 12 }}>

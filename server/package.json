@@ -1,16 +1,16 @@
 {
-  "name": "Api",
+  "name": "smart-study-ai-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "module",
+  "description": "Smart Study AI Node.js Express Gateway & Edge-First Hybrid Router",
+  "main": "ser2.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node --env-file=.env ser2.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["smart-study-ai", "stem", "edge-ai", "iot"],
+  "author": "Smart Study AI Team",
+  "license": "MIT",
   "dependencies": {
-    "@google/genai": "^2.26.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "multer": "^2.4.0",

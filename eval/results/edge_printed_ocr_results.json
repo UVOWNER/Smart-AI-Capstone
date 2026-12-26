@@ -1,0 +1,12 @@
+{
+  "dataset": "Printed STEM Textbook Excerpts (200-DPI PNG, seed=42)",
+  "model_id": "qwen3.5:4b",
+  "mode": "edge_only_production",
+  "n": 15,
+  "char_accuracy_pct": 99.91,
+  "word_accuracy_pct": 99.47,
+  "cer_pct": 0.09,
+  "wer_pct": 0.53,
+  "avg_latency_ms": 1260.5,
+  "std_latency_ms": 1188.2
+}

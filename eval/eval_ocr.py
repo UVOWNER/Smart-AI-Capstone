@@ -31,7 +31,8 @@ import jiwer
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
-from rag.ai_engine import get_model, image_part, run_inference as call_ai_engine
+from rag.ai_engine import DEFAULT_VISION_MODEL, get_model, image_part, run_inference as call_ai_engine, set_engine_profile
+from rag.arabic_ocr import NUQTA_OLLAMA_MODEL, recognize_arabic_nuqta_bytes
 
 RESULTS_DIR = ROOT / "eval" / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -256,12 +257,70 @@ def main() -> None:
     ap.add_argument("--ar-text-col", default="text")
     ap.add_argument("--ar-reverse", action="store_true")
     ap.add_argument("--skip-easyocr", action="store_true")
-    ap.add_argument("--skip-gemini", action="store_true")
+    ap.add_argument("--skip-cloud", action="store_true")
+    ap.add_argument("--edge", action="store_true", help="Run 100% offline Edge GPU production pipeline (qwen3.5:4b EN + Nuqta-4B AR)")
     args = ap.parse_args()
+
+    if args.edge:
+        set_engine_profile("edge_only")
+        edge_out: dict = {
+            "mode": "edge_only_production",
+            "en_model": DEFAULT_VISION_MODEL,
+            "ar_model": NUQTA_OLLAMA_MODEL,
+            "seed": args.seed,
+            "normalization": {
+                "en": "lowercase, strip punctuation, collapse whitespace",
+                "ar": "strip tashkeel/tatweel, unify alef, strip punctuation, collapse whitespace",
+            },
+        }
+        langs = ["en", "ar"] if args.lang == "both" else [args.lang]
+        for lang in langs:
+            if lang == "en":
+                items = load_hf_samples("Teklia/IAM-line", "test", "text", args.n, args.seed, ROOT / "datasets" / "ocr_en", reverse_ar=False)
+                refs = [it["gt"] for it in items]
+                preds, lats = [], []
+                for i, it in enumerate(items):
+                    b = Path(it["image_path"]).read_bytes()
+                    txt, ms, _ = call_ai_engine(
+                        [image_part(b, "image/jpeg"), {"text": PROMPTS["en"]}],
+                        {"maxOutputTokens": 256},
+                        model=DEFAULT_VISION_MODEL,
+                        use_cache=False,
+                        think=False,
+                    )
+                    preds.append(txt.strip())
+                    lats.append(ms)
+                    if (i + 1) % 15 == 0 or i == 0:
+                        print(f"  [EDGE EN OCR] {i+1}/{len(items)} ({ms:.0f}ms)", flush=True)
+                m = compute_metrics(refs, preds, "en")
+                m["avg_latency_ms"] = round(statistics.mean(lats), 1)
+                m["production_function"] = "rag.ai_engine.run_inference(model=qwen3.5:4b)"
+                edge_out["en"] = m
+                print(f"  >> EDGE EN OCR (qwen3.5:4b): {m}", flush=True)
+            else:
+                items = load_hf_samples(args.ar_dataset, args.ar_split, args.ar_text_col, args.n, args.seed, ROOT / "datasets" / "ocr_ar", reverse_ar=True)
+                refs = [it["gt"] for it in items]
+                preds, lats = [], []
+                for i, it in enumerate(items):
+                    b = Path(it["image_path"]).read_bytes()
+                    txt, ms = recognize_arabic_nuqta_bytes(b)
+                    preds.append(txt.strip())
+                    lats.append(ms)
+                    if (i + 1) % 15 == 0 or i == 0:
+                        print(f"  [EDGE AR OCR Nuqta-4B] {i+1}/{len(items)} ({ms:.0f}ms)", flush=True)
+                m = compute_metrics(refs, preds, "ar")
+                m["avg_latency_ms"] = round(statistics.mean(lats), 1)
+                m["production_function"] = "rag.arabic_ocr.recognize_arabic_nuqta_bytes"
+                edge_out["ar"] = m
+                print(f"  >> EDGE AR OCR (Nuqta-4B): {m}", flush=True)
+        out_p = RESULTS_DIR / "edge_ocr_results.json"
+        out_p.write_text(json.dumps(edge_out, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\nDONE EDGE OCR! Saved {out_p}", flush=True)
+        return
 
     out_path = RESULTS_DIR / "ocr_results.json"
     summary = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
-    summary["gemini_model"] = get_model()
+    summary["model_id"] = get_model()
     summary["normalization"] = {
         "en": "lowercase, strip punctuation, collapse whitespace",
         "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace",
@@ -288,13 +347,13 @@ def main() -> None:
             "systems": {},
         }
 
-        if not args.skip_gemini:
+        if not args.skip_cloud:
             g_preds, g_lats = run_ai_ocr(items, lang)
             m = compute_metrics(refs[: len(g_preds)], g_preds, lang)
             m["avg_latency_ms"] = round(statistics.mean([x for x in g_lats if x > 0]), 1) if any(x > 0 for x in g_lats) else 0.0
-            lang_res["systems"]["gemini"] = m
+            lang_res["systems"]["cloud_vision"] = m
             for i, p in enumerate(g_preds):
-                csv_rows.append([lang, i, "gemini", refs[i], p, round(g_lats[i], 1)])
+                csv_rows.append([lang, i, "cloud_vision", refs[i], p, round(g_lats[i], 1)])
             print(f"  >> VisionEngine ({lang}): {m}", flush=True)
 
         if not args.skip_easyocr:

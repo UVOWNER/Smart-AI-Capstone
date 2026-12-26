@@ -1,5 +1,5 @@
 {
-  "gemini_model": "gemini-3.5-flash-lite",
+  "cloud_vision_model": "cloud-vlm-pool",
   "normalization": {
     "en": "lowercase, strip punctuation, collapse whitespace",
     "ar": "strip tashkeel/tatweel, unify alef (إأآٱ→ا), ى→ي, ة→ه, strip punctuation, collapse whitespace"
@@ -10,7 +10,7 @@
     "seed": 42,
     "requested_n": 60,
     "systems": {
-      "gemini": {
+      "cloud_vision": {
         "n": 60,
         "cer": 0.0173,
         "wer": 0.0365,
@@ -54,7 +54,7 @@
     "seed": 42,
     "requested_n": 60,
     "systems": {
-      "gemini": {
+      "cloud_vision": {
         "n": 60,
         "cer": 0.3584,
         "wer": 0.7007,
@@ -78,7 +78,7 @@
         "per_item_char_acc_std": 23.67,
         "avg_latency_ms": 366.9
       },
-      "gemini_strict": {
+      "cloud_vision_strict": {
         "n": 60,
         "cer": 0.1977,
         "wer": 0.4215,

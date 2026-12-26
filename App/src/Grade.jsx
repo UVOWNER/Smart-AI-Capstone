@@ -33,6 +33,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   const [live, setLive] = useState(false);
   const [liveUrl, setLiveUrl] = useState(null);
   const [text, setText] = useState("");
+  const [ocrEngine, setOcrEngine] = useState("");
   const [ai, setAi] = useState(null);
   const [final, setFinal] = useState({ score: 0, feedback: "" });
   const [reviewed, setReviewed] = useState(false);
@@ -372,6 +373,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
       const res = await fetch(`${API}/api/ocr`, { method: "POST", body: fd });
       const d = await res.json();
       setText(d.text || "");
+      setOcrEngine(d.engine || "");
       if (!d.text) setStatus(d.error ?? "No text detected");
     } catch (e) { setStatus(e.message); }
     finally { setBusy(""); }
@@ -690,7 +692,10 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
 
       {/* Step 3: OCR Transcription & Evaluation / Ask Textbook */}
       <div className="card">
-        <h2 className="card-title">{isStudent ? "Extracted Text & Textbook Lookup" : "3. Transcribe, Grade & Save"}</h2>
+        <div className="row-between" style={{ marginBottom: 10 }}>
+          <h2 className="card-title" style={{ margin: 0 }}>{isStudent ? "Extracted Text & Textbook Lookup" : "3. Transcribe, Grade & Save"}</h2>
+          {ocrEngine && <span className="badge badge-info">OCR: {ocrEngine}</span>}
+        </div>
         <div className="row-wrap">
           <button className="btn btn-primary" onClick={readText} disabled={!pages.length || !!busy}>
             {busy === "ocr" ? "Reading handwriting..." : "1. Read Handwriting (OCR)"}
@@ -710,6 +715,14 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
 
         {!isStudent && !ready && text && (
           <div className="alert alert-warn">Select a student and an assignment in Step 1 to run automated grading.</div>
+        )}
+
+        {(busy === "ocr" || busy === "eval") && (
+          <div className="skeleton-stack">
+            <div className="skeleton-line" style={{ width: "84%" }} />
+            <div className="skeleton-line" style={{ width: "68%" }} />
+            <div className="skeleton-line" style={{ width: "52%" }} />
+          </div>
         )}
 
         <textarea
@@ -733,6 +746,8 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
                 <span className={`badge ${ai.rag ? "badge-ok" : "badge-warn"}`}>
                   {ai.rag ? "Curriculum-Grounded (Hybrid RAG)" : "Direct Rubric Evaluation"}
                 </span>
+                {ai.think_mode && <span className="badge badge-info">Deep Thinking</span>}
+                {ai.pal_verified && <span className="badge badge-ok">PAL Verified</span>}
               </div>
               {ai.latency_ms && <span className="badge badge-info">{Math.round(ai.latency_ms)} ms</span>}
             </div>
