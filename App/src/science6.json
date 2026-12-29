@@ -1,0 +1,202 @@
+{
+  "physics6": [
+    {
+      "art":"switch", "points":[1,2,2],
+      "en":{
+        "type":"Explain", "title":"The open switch",
+        "question":"An ideal voltmeter reads 5 V across the open switch. A student says this proves that current flows through the lamp. Do you agree? Explain the reading and the state of the lamp.",
+        "data":"An ideal 5 V battery, a lamp and an open switch are in series. The ideal voltmeter is connected across the switch.",
+        "solution":"No. The open switch breaks the only conducting path. The ideal meter draws no current, so the lamp is off. With zero current the lamp has no voltage drop, so the entire 5 V appears across the switch.",
+        "rubric":["Rejects the claim and says the lamp is off.","Explains why the open circuit carries no current.","Accounts for the full 5 V across the switch using the zero drop across the lamp or equivalent reasoning."]
+      },
+      "ar":{
+        "type":"فسّر", "title":"المفتاح المفتوح",
+        "question":"يقرأ فولتميتر مثالي فرق جهد قدره ٥ فولت بين طرفي المفتاح المفتوح. قال طالب إن هذه القراءة تثبت مرور تيار في المصباح. هل توافقه؟ فسّر القراءة وحالة المصباح.",
+        "data":"بطارية مثالية جهدها ٥ فولت ومصباح ومفتاح مفتوح على التوالي، والفولتميتر المثالي موصل على التوازي مع المفتاح.",
+        "solution":"لا. يقطع المفتاح المفتوح مسار التيار، ولا يسحب الفولتميتر المثالي تيارًا، فيبقى المصباح مطفأً. وبما أن التيار يساوي صفرًا فلا يهبط الجهد عبر المصباح، ويظهر جهد البطارية كله بين طرفي المفتاح.",
+        "rubric":["رفض الاستنتاج وذكر أن المصباح مطفأ.","تفسير انعدام التيار بانقطاع مساره.","تفسير ظهور جهد البطارية كله على المفتاح بانعدام فرق الجهد على المصباح أو بما يكافئ ذلك."]
+      }
+    },
+    {
+      "art":"velocity", "points":[2,2,1],
+      "en":{
+        "type":"Read a graph", "title":"A cart on a track",
+        "question":"Use the velocity–time graph to find the acceleration in the first 2 s and the total distance travelled in 7 s. Show how you obtained each answer.",
+        "data":"The velocity graph joins (0 s, 0 m/s), (2 s, 6 m/s), (5 s, 6 m/s) and (7 s, 0 m/s) with straight lines.",
+        "solution":"Initial slope: a = (6 − 0) / (2 − 0) = 3 m/s². Velocity never becomes negative, so distance is the area of two triangles and a rectangle: ½ × 2 × 6 + 3 × 6 + ½ × 2 × 6 = 30 m.",
+        "rubric":["Uses the first slope to obtain 3 m/s².","Adds both triangular areas and the rectangular area, or uses an equivalent area method.","States the total distance as 30 m."]
+      },
+      "ar":{
+        "type":"حلّل الرسم", "title":"عربة على مسار",
+        "question":"من منحنى السرعة المتجهة والزمن، احسب عجلة العربة خلال أول ثانيتين، ثم المسافة الكلية التي قطعتها خلال ٧ ثوانٍ. وضّح طريقة حساب كل منهما.",
+        "data":"تزيد السرعة خطيًا من صفر إلى ٦ م/ث في ثانيتين، ثم تثبت حتى الثانية الخامسة، ثم تنخفض خطيًا إلى الصفر في نهاية الثانية السابعة.",
+        "solution":"ميل الجزء الأول يساوي ٦ مقسومة على ٢، فتكون العجلة ٣ أمتار لكل ثانية مربعة. السرعة غير سالبة؛ لذا نجمع مساحتي المثلثين ومساحة المستطيل: ٦ أمتار و١٨ مترًا و٦ أمتار، فتكون المسافة ٣٠ مترًا.",
+        "rubric":["حساب العجلة من الميل بقيمة ٣ أمتار لكل ثانية مربعة.","جمع مساحتي المثلثين والمستطيل أو استخدام طريقة مكافئة.","المسافة الكلية ٣٠ مترًا."]
+      }
+    },
+    {
+      "art":"lens", "manual":true, "points":[2,2,1],
+      "en":{
+        "type":"Draw", "title":"A converging lens",
+        "question":"The object is twice the focal length from a thin converging lens. Draw two principal rays from its tip and add the image arrow. State whether the image is real or virtual.",
+        "solution":"The rays meet at 2F on the right. The image is real, inverted and the same height as the object. Accept any two correct principal rays.",
+        "rubric":["One valid ray, e.g. parallel to the axis then through the far focus.","A second valid ray, e.g. straight through the optical centre.","Inverted arrow of equal size at the opposite 2F, identified as real."]
+      },
+      "ar":{
+        "type":"ارسم", "title":"عدسة محدبة",
+        "question":"وُضع جسم على بُعد يساوي ضعف البعد البؤري لعدسة رقيقة مجمِّعة. ارسم شعاعين رئيسيين من قمة الجسم، ثم ارسم سهم الصورة وحدّد هل هي حقيقية أم تقديرية.",
+        "solution":"يتقاطع الشعاعان على يمين العدسة عند ضعف البعد البؤري. الصورة حقيقية ومقلوبة ومساوية للجسم في الطول. يُقبل أي شعاعين رئيسيين صحيحين.",
+        "rubric":["شعاع صحيح، مثل شعاع موازٍ للمحور ينكسر مارًّا بالبؤرة البعيدة.","شعاع صحيح آخر، مثل شعاع يمر بالمركز البصري دون انحراف.","سهم مقلوب مساوٍ للجسم على البعد الصحيح وتحديد أن الصورة حقيقية."]
+      }
+    },
+    {
+      "art":"photo", "points":[1,2,2],
+      "en":{
+        "type":"Choose and justify", "title":"The photoelectric effect",
+        "question":"Light above the threshold frequency strikes a metal. Its intensity doubles while its frequency stays fixed. Choose the row that predicts the changes in saturation current and maximum electron kinetic energy. Explain both choices.",
+        "data":"Rows (saturation current, maximum kinetic energy): A (doubles, doubles); B (doubles, unchanged); C (unchanged, doubles); D (unchanged, unchanged). Assume constant emission efficiency.",
+        "solution":"B. Twice as many photons arrive each second. At constant emission efficiency, twice as many electrons are collected per second. The photon energy hf and work function are unchanged, so the maximum kinetic energy stays the same.",
+        "rubric":["Selects B or states both correct changes.","Connects doubled photon arrival rate to doubled saturation current.","Uses fixed photon energy and the same metal to explain unchanged maximum kinetic energy."]
+      },
+      "ar":{
+        "type":"اختر وعلّل", "title":"الظاهرة الكهروضوئية",
+        "question":"يسقط على فلز ضوء تردده أعلى من تردد العتبة. تضاعفت شدة الضوء مع ثبات التردد. اختر الصف الذي يصف التغير في تيار التشبع وأقصى طاقة حركة للإلكترونات. علّل التغير في كل منهما.",
+        "data":"الترتيب هو تيار التشبع ثم أقصى طاقة حركة. الصف A: يتضاعفان. الصف B: يتضاعف التيار وتثبت الطاقة. الصف C: يثبت التيار وتتضاعف الطاقة. الصف D: يثبتان. كفاءة الانبعاث ثابتة.",
+        "solution":"الصف الثاني. يتضاعف عدد الفوتونات الساقطة في الثانية، فيتضاعف عدد الإلكترونات المجمعة في الثانية عند ثبات الكفاءة، ومن ثم يتضاعف تيار التشبع. تثبت طاقة الفوتون ودالة الشغل فتظل أقصى طاقة حركة ثابتة.",
+        "rubric":["اختيار الصف الثاني أو ذكر التغيرين الصحيحين.","ربط تضاعف عدد الفوتونات في الثانية بتضاعف تيار التشبع.","تفسير ثبات أقصى طاقة حركة بثبات طاقة الفوتون ودالة الشغل."]
+      }
+    },
+    {
+      "art":"induction", "points":[1,2,1,1], "checks":["model","model","number","unit"], "final":"20 V",
+      "en":{
+        "type":"Calculate", "title":"Induced voltage",
+        "question":"A coil has 200 turns. The magnetic flux through each turn falls uniformly from 5 mWb to 1 mWb in 40 ms. Find the magnitude of the induced emf. Show the law and your substitution.",
+        "solution":"Faraday’s law gives |ε| = N |ΔΦ| / Δt. The flux change per turn is 0.004 Wb and the time is 0.040 s. Thus |ε| = 200 × 0.004 / 0.040 = 20 V.",
+        "rubric":["States Faraday’s law or an equivalent expression.","Substitutes 200 × (5 − 1) / 40 or equivalent using consistent units.","Positive numerical magnitude 20.","Unit: V or volts."]
+      },
+      "ar":{
+        "type":"احسب", "title":"القوة الدافعة المستحثة",
+        "question":"ملف عدد لفاته ٢٠٠ لفة. يتناقص الفيض المغناطيسي خلال كل لفة بانتظام من ٥ إلى ١ مللي ويبر في ٤٠ مللي ثانية. احسب مقدار القوة الدافعة الكهربية المستحثة، موضحًا القانون والتعويض.",
+        "solution":"طبقًا لقانون فاراداي نضرب عدد اللفات في مقدار التغير في الفيض لكل لفة ونقسم على الزمن. التغير ٠٫٠٠٤ ويبر والزمن ٠٫٠٤٠ ثانية، فتكون القوة الدافعة المستحثة ٢٠ فولت.",
+        "rubric":["ذكر قانون فاراداي أو ما يكافئه.","التعويض بعدد اللفات والتغير في الفيض والزمن بوحدات متسقة.","المقدار العددي الموجب ٢٠.","وحدة الفولت."]
+      }
+    },
+    {
+      "art":"parallel", "points":[1,2,2],
+      "en":{
+        "type":"Find the error", "title":"Two branches",
+        "question":"A student adds the resistances in the circuit and gets 9 Ω, then reports a total current of 1.33 A. Identify the error and calculate the correct current supplied by the battery.",
+        "data":"The 6 Ω and 3 Ω resistors form two separate branches across the same ideal 12 V battery.",
+        "solution":"The resistors are in parallel. Each has 12 V across it. The branch currents are 12 / 6 = 2 A and 12 / 3 = 4 A, so the total is 6 A. Alternatively, the equivalent resistance is 2 Ω and 12 / 2 = 6 A.",
+        "rubric":["Explains why adding the two resistances as a series pair is wrong.","Finds both branch currents or the equivalent resistance of 2 Ω.","Combines the results correctly to obtain 6 A."]
+      },
+      "ar":{
+        "type":"صحّح الخطأ", "title":"فرعان في دائرة",
+        "question":"جمع طالب قيمتي المقاومتين في الدائرة فحصل على ٩ أوم، ثم قال إن شدة التيار الكلي تساوي ١٫٣٣ أمبير. حدّد الخطأ واحسب شدة التيار الصحيحة التي تمد بها البطارية الدائرة.",
+        "data":"تتصل مقاومتان قيمتاهما ٦ أوم و٣ أوم في فرعين منفصلين بين طرفي بطارية مثالية جهدها ١٢ فولت.",
+        "solution":"المقاومتان على التوازي، وفرق الجهد على كل منهما ١٢ فولت. تيارا الفرعين ٢ أمبير و٤ أمبير، إذن مجموعهما ٦ أمبير. ويصح أيضًا حساب المقاومة المكافئة أولًا وهي ٢ أوم.",
+        "rubric":["توضيح أن التوصيل على التوازي فلا تُجمع المقاومتان كأنهما على التوالي.","حساب تياري الفرعين أو المقاومة المكافئة الصحيحة.","استنتاج التيار الكلي الصحيح وهو ٦ أمبير."]
+      }
+    }
+  ],
+  "chemistry6": [
+    {
+      "art":"ions", "points":[1,2,2],
+      "en":{
+        "type":"Explain", "title":"Salt and electric current",
+        "question":"One sample of pure sodium chloride is solid. The other is molten. Which sample conducts electricity well? Explain the difference in terms of the particles and their motion.",
+        "solution":"Molten sodium chloride conducts well. The ions in solid salt vibrate around fixed lattice sites and cannot carry charge through the sample. In the melt, both positive and negative ions are free to move and transport charge.",
+        "rubric":["Chooses molten sodium chloride.","Explains that ions occupy fixed sites in the solid.","Explains that mobile ions carry charge in the melt."]
+      },
+      "ar":{
+        "type":"فسّر", "title":"الملح والتيار الكهربي",
+        "question":"عينتان من كلوريد الصوديوم النقي، إحداهما صلبة والأخرى منصهرة. أيهما توصل الكهرباء جيدًا؟ فسّر الفرق من حيث نوع الجسيمات وقدرتها على الحركة.",
+        "solution":"يوصل المصهور الكهرباء جيدًا. تهتز الأيونات في البلورة الصلبة حول مواضع ثابتة فلا تنقل الشحنة عبر العينة. أما في المصهور فتتحرك الأيونات الموجبة والسالبة بحرية وتنقل الشحنة.",
+        "rubric":["اختيار كلوريد الصوديوم المنصهر.","توضيح ثبات مواضع الأيونات في البلورة الصلبة.","تفسير التوصيل بحركة الأيونات الحاملة للشحنة في المصهور."]
+      }
+    },
+    {
+      "art":"enthalpy", "points":[2,2,1],
+      "en":{
+        "type":"Read a graph", "title":"The energy barrier",
+        "question":"Use the enthalpy profile to calculate the forward activation energy and the enthalpy change of the reaction. Include the sign of the enthalpy change. Is the forward reaction endothermic or exothermic?",
+        "data":"The reactants, peak and products are at 40, 120 and 20 kJ/mol, respectively.",
+        "solution":"The barrier above the reactants is 120 − 40 = 80 kJ/mol. The enthalpy change is products minus reactants: 20 − 40 = −20 kJ/mol. The negative change means the forward reaction is exothermic.",
+        "rubric":["Forward activation energy is 80 kJ/mol.","Signed enthalpy change is −20 kJ/mol.","Classifies the forward reaction as exothermic."]
+      },
+      "ar":{
+        "type":"حلّل الرسم", "title":"حاجز الطاقة",
+        "question":"من منحنى المحتوى الحراري احسب طاقة التنشيط للتفاعل الأمامي، ثم احسب التغير في المحتوى الحراري موضحًا إشارته. هل التفاعل الأمامي ماص للحرارة أم طارد لها؟",
+        "data":"قيم المحتوى الحراري للمتفاعلات والقمة والنواتج هي ٤٠ و١٢٠ و٢٠ كيلوجول لكل مول على الترتيب.",
+        "solution":"طاقة التنشيط هي الفرق بين القمة والمتفاعلات، أي ١٢٠ ناقص ٤٠ فتساوي ٨٠ كيلوجول لكل مول. نطرح محتوى المتفاعلات من محتوى النواتج، أي ٢٠ ناقص ٤٠، فنحصل على سالب ٢٠ كيلوجول لكل مول. التفاعل طارد للحرارة.",
+        "rubric":["طاقة التنشيط الأمامية ٨٠ كيلوجول لكل مول.","التغير في المحتوى الحراري سالب ٢٠ كيلوجول لكل مول.","تحديد التفاعل بأنه طارد للحرارة."]
+      }
+    },
+    {
+      "art":"lewis", "manual":true, "points":[2,2,1],
+      "en":{
+        "type":"Draw", "title":"The Lewis structure of carbon dioxide",
+        "question":"Draw the Lewis structure of a neutral carbon dioxide molecule. Show every bond and lone pair. State its molecular shape and bond angle. Carbon has 4 valence electrons and oxygen has 6.",
+        "solution":"There are 16 valence electrons. Carbon forms a double bond to each oxygen. Each oxygen has two lone pairs and carbon has none. The two electron regions around carbon give a linear molecule with a 180° bond angle.",
+        "rubric":["Central carbon with two C=O double bonds.","Two lone pairs on each oxygen and none on carbon.","Linear geometry and a 180° angle."]
+      },
+      "ar":{
+        "type":"ارسم", "title":"تركيب لويس لثاني أكسيد الكربون",
+        "question":"ارسم تركيب لويس لجزيء ثاني أكسيد الكربون المتعادل موضحًا جميع الروابط وأزواج الإلكترونات الحرة. اذكر الشكل الهندسي وزاوية الرابطة. للكربون ٤ إلكترونات تكافؤ وللأكسجين ٦.",
+        "solution":"مجموع إلكترونات التكافؤ ١٦. ترتبط ذرة الكربون بكل ذرة أكسجين برابطة مزدوجة. على كل أكسجين زوجان حران ولا توجد أزواج حرة على الكربون. الجزيء خطي وزاوية الرابطة ١٨٠ درجة.",
+        "rubric":["ذرة كربون مركزية ورابطتان مزدوجتان مع الأكسجين.","زوجان حران على كل أكسجين ولا أزواج حرة على الكربون.","شكل خطي وزاوية مقدارها ١٨٠ درجة."]
+      }
+    },
+    {
+      "art":"ph", "points":[1,2,2],
+      "en":{
+        "type":"Choose and justify", "title":"Two acidic solutions",
+        "question":"For the two dilute solutions shown, how many times as large is the hydrogen ion concentration in X as in Y? Choose one option and explain how the pH scale gives your answer.",
+        "data":"X has pH 3 and Y has pH 5. Choices: A: 2, B: 20, C: 100, D: 1000.",
+        "solution":"C. X has the lower pH, so its hydrogen ion concentration is higher. Each pH unit corresponds to a factor of ten. A difference of two units gives a ratio of 10² = 100.",
+        "rubric":["Selects C or gives a factor of 100.","Relates the lower pH of X to its higher hydrogen ion concentration.","Uses the logarithmic scale: two steps give 10 × 10."]
+      },
+      "ar":{
+        "type":"اختر وعلّل", "title":"محلولان حمضيان",
+        "question":"في المحلولين المخففين الموضحين، كم مرة يبلغ تركيز أيونات الهيدروجين في المحلول الأول مقارنة بالمحلول الثاني؟ اختر إجابة وفسّرها باستخدام مقياس الأس الهيدروجيني.",
+        "data":"الأس الهيدروجيني للمحلول الأول ٣ وللثاني ٥. الاختيارات بالترتيب: ٢ أو ٢٠ أو ١٠٠ أو ١٠٠٠.",
+        "solution":"الاختيار الثالث. الأس الهيدروجيني للمحلول الأول أقل، لذلك تركيز أيونات الهيدروجين فيه أكبر. كل درجة تعني تغيرًا بمقدار عشرة أضعاف، ومن ثم يعادل الفرق بين درجتين مئة ضعف.",
+        "rubric":["اختيار الإجابة الثالثة أو ذكر مئة ضعف.","ربط انخفاض الأس الهيدروجيني بارتفاع تركيز أيونات الهيدروجين في المحلول الأول.","تفسير الفرق باستخدام عامل عشرة لكل درجة على المقياس اللوغاريتمي."]
+      }
+    },
+    {
+      "art":"balance", "points":[2,1,1,1], "checks":["model","model","number","unit"], "final":"0.20 mol",
+      "en":{
+        "type":"Balance and calculate", "title":"Aluminium oxide",
+        "question":"Balance the equation using the smallest whole-number coefficients. Then find the amount of aluminium oxide formed when 0.40 mol of aluminium reacts completely with excess oxygen. Show the mole ratio.",
+        "data":"Unbalanced equation: Al + O₂ → Al₂O₃.",
+        "solution":"4 Al + 3 O₂ → 2 Al₂O₃. The aluminium to aluminium oxide mole ratio is 4 : 2, or 2 : 1. The amount of aluminium oxide is 0.40 × 2 / 4 = 0.20 mol.",
+        "rubric":["Correctly balances the given species with coefficients 4, 3 and 2, in order.","Uses two moles of aluminium for each mole of aluminium oxide.","Final number is 0.20 or 0.2.","Unit: mol or moles."]
+      },
+      "ar":{
+        "type":"وازن واحسب", "title":"أكسيد الألومنيوم",
+        "question":"وازن المعادلة بأصغر معاملات صحيحة، ثم احسب عدد مولات أكسيد الألومنيوم الناتج من تفاعل ٠٫٤٠ مول من الألومنيوم تفاعلًا تامًا مع وفرة من الأكسجين. أظهر النسبة المولية.",
+        "data":"المعادلة غير الموزونة هي: Al + O₂ → Al₂O₃.",
+        "solution":"معاملات الألومنيوم والأكسجين وأكسيد الألومنيوم هي ٤ و٣ و٢ على الترتيب. ينتج من كل مولين من الألومنيوم مول واحد من الأكسيد، إذن نقسم ٠٫٤٠ على ٢ فينتج ٠٫٢٠ مول.",
+        "rubric":["وزن المعادلة بالمعاملات ٤ و٣ و٢ بالترتيب الصحيح.","استخدام نسبة مولين من الألومنيوم إلى مول واحد من الأكسيد.","الناتج العددي ٠٫٢٠ أو ٠٫٢.","الوحدة مول."]
+      }
+    },
+    {
+      "art":"compare", "points":[1,2,2],
+      "en":{
+        "type":"Evaluate evidence", "title":"Does particle size explain the result?",
+        "question":"Equal masses of marble react with the same volume and concentration of acid. A student attributes the shorter time in B entirely to smaller particles. Is that conclusion justified? Propose one extra trial and say which result to compare it with.",
+        "data":"Time to collect 20 mL of carbon dioxide: trial A, chips at 20 °C, 80 s; trial B, powder at 35 °C, 24 s.",
+        "solution":"No. Both particle size and temperature changed. The higher temperature could also speed up the reaction. Test the powder at 20 °C and compare with A, holding the remaining conditions fixed. Chips at 35 °C compared with B also work.",
+        "rubric":["Rejects the claim that particle size alone explains the result.","Identifies temperature as another variable that may affect rate.","Specifies a new trial and a matching comparison that vary only particle size."]
+      },
+      "ar":{
+        "type":"قيّم الدليل", "title":"هل حجم الحبيبات هو السبب؟",
+        "question":"تفاعلت كتلتان متساويتان من الرخام مع نفس الحجم والتركيز من الحمض. أرجع طالب قِصَر الزمن في التجربة الثانية بالكامل إلى صغر الحبيبات. هل يبرر الدليل استنتاجه؟ اقترح تجربة إضافية وحدّد النتيجة التي ستقارنها بها.",
+        "data":"زمن جمع ٢٠ مل من ثاني أكسيد الكربون: الأولى قطع رخام عند ٢٠ درجة مئوية في ٨٠ ثانية، والثانية مسحوق عند ٣٥ درجة مئوية في ٢٤ ثانية.",
+        "solution":"لا. تغيّر حجم الحبيبات ودرجة الحرارة معًا، وقد تؤدي زيادة الحرارة إلى زيادة سرعة التفاعل. نختبر المسحوق عند ٢٠ درجة مئوية ونقارنه بالتجربة الأولى مع تثبيت بقية الظروف. أو نختبر القطع عند ٣٥ درجة ونقارنها بالتجربة الثانية.",
+        "rubric":["رفض إرجاع الفرق بالكامل إلى حجم الحبيبات.","تحديد درجة الحرارة كمتغير آخر قد يؤثر في سرعة التفاعل.","اقتراح تجربة ومقارنة صحيحتين لا يتغير بينهما إلا حجم الحبيبات."]
+      }
+    }
+  ]
+}

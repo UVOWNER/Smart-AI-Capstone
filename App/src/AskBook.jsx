@@ -4,8 +4,9 @@ import MathText from "./MathText";
 
 const SAMPLE_QUESTIONS = [
   { lang: "en", q: "State Newton's second law of motion and write its vector equation." },
-  { lang: "ar", q: "ما هي معادلة طاقة الحركة وكيف تحسب؟" },
+  { lang: "ar", q: "ما طاقة حركة جسم كتلته ٢ كجم يتحرك بسرعة ٣ م/ث؟" },
   { lang: "en", q: "How does a buffer solution resist changes in pH?" },
+  { lang: "en", q: "How do guard cells control the opening and closing of stomata?" },
   { lang: "en", q: "Who won the 2022 FIFA World Cup?" }, // Out-of-scope demo!
 ];
 
@@ -20,10 +21,13 @@ export default function AskBook({ active, incoming }) {
 
   useEffect(() => {
     if (!active) return;
-    fetch(`${API}/api/rag/health`)
+    const controller=new AbortController();
+    const refresh=()=>fetch(`${API}/api/rag/health`,{signal:controller.signal})
       .then(r => r.json())
       .then(setHealth)
-      .catch(() => setHealth({ ok: false, rag_loaded: false }));
+      .catch(() => {if(!controller.signal.aborted)setHealth({ ok: false, rag_loaded: false });});
+    refresh();const id=setInterval(refresh,6000);
+    return ()=>{clearInterval(id);controller.abort();};
   }, [active]);
 
   const runAsk = async (qText, qLang) => {
@@ -62,15 +66,15 @@ export default function AskBook({ active, incoming }) {
       <div className="card">
         <div className="row-between">
           <div>
-            <h2 className="card-title">Ask the Textbook — Hybrid STEM Tutor</h2>
+            <h2 className="card-title">Ask the Textbook</h2>
             <p className="card-sub">
-              Answers strictly from your indexed STEM textbooks &amp; Learning Outcomes with Dense + BM25 + Neural Cross-Encoder reranking and inline page citations.
+              Local textbook search with numbered excerpts. Check the highlighted reference numbers against each claim.
             </p>
           </div>
           {health && (
-            <span className={`badge ${health.rag_loaded ? "badge-ok" : "badge-warn"}`}>
+            <span className={`badge ${health.search_ready ? "badge-ok" : "badge-warn"}`}>
               {health.rag_loaded
-                ? `${health.num_chunks.toLocaleString()} chunks • ${(health.books || []).length} books`
+                ? (health.search_ready ? `${health.num_chunks.toLocaleString()} passages • ${(health.books || []).length} sources` : 'Search warming up…')
                 : "Index offline"}
             </span>
           )}
@@ -84,7 +88,7 @@ export default function AskBook({ active, incoming }) {
               key={idx}
               type="button"
               className="chip-btn"
-              onClick={() => { setLang(s.lang); setQuestion(s.q); runAsk(s.q, s.lang); }}
+              disabled={busy} onClick={() => { setLang(s.lang); setQuestion(s.q); runAsk(s.q, s.lang); }}
             >
               {s.q}
             </button>
@@ -94,7 +98,7 @@ export default function AskBook({ active, incoming }) {
         <form onSubmit={e => { e.preventDefault(); runAsk(question, lang); }}>
           <div className="row-between" style={{ marginBottom: 8 }}>
             <label className="field-label" style={{ margin: 0 }}>Your STEM Question</label>
-            <select className="select-compact" value={lang} onChange={e => setLang(e.target.value)}>
+            <select className="select-compact" disabled={busy} value={lang} onChange={e => {setRes(null);setLang(e.target.value);}}>
               <option value="en">Answer in English</option>
               <option value="ar">الإجابة بالعربية (Cross-Lingual)</option>
             </select>
@@ -103,13 +107,13 @@ export default function AskBook({ active, incoming }) {
             className="textarea"
             rows={3}
             dir={lang === "ar" ? "auto" : "ltr"}
-            placeholder={lang === "ar" ? "اكتب سؤالك في الفيزياء أو الكيمياء أو الرياضيات أو الميكانيكا..." : "Ask any Physics, Chemistry, Calculus, or Mechanics question..."}
+            placeholder={lang === "ar" ? "اكتب سؤالك في الأحياء أو الفيزياء أو الكيمياء أو الرياضيات أو الميكانيكا..." : "Ask a biology, physics, chemistry, calculus or mechanics question…"}
             value={question}
-            onChange={e => setQuestion(e.target.value)}
+            disabled={busy} onChange={e => {setRes(null);setQuestion(e.target.value);}}
           />
           <div className="mt-8">
             <button className="btn btn-emerald" type="submit" disabled={busy || !question.trim()}>
-              {busy ? "Searching 44,634 textbook passages..." : "Ask Textbook"}
+              {busy ? "Searching textbooks…" : "Ask Textbook"}
             </button>
           </div>
         </form>
@@ -121,7 +125,7 @@ export default function AskBook({ active, incoming }) {
         <div className="card">
           <div className="row-between">
             <span className="badge badge-info">Hybrid Dense + BM25 + Cross-Encoder Retrieval...</span>
-            <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Searching 44,634 STEM passages</span>
+            <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Searching {health?.num_chunks?.toLocaleString()} STEM passages</span>
           </div>
           <div className="skeleton-stack">
             <div className="skeleton-line" style={{ width: "88%" }} />
@@ -136,10 +140,11 @@ export default function AskBook({ active, incoming }) {
           <div className="row-between" style={{ marginBottom: 10 }}>
             <div className="row-wrap">
               <span className={`badge ${res.abstained ? "badge-warn" : "badge-ok"}`}>
-                {res.abstained ? "Out-of-Scope — Not in Indexed References" : "Grounded in STEM Textbooks ✓"}
+                {res.abstained ? "Insufficient textbook evidence" : "Textbook answer · check sources"}
               </span>
+              {res.route && <span className="badge badge-info">{res.route.model}</span>}
               {res.think_mode && <span className="badge badge-info">Deep Thinking</span>}
-              {res.pal_verified && <span className="badge badge-ok">PAL Math Verified</span>}
+              {res.pal_verified && <span className="badge badge-ok">Calculator output</span>}
             </div>
             <div className="row-wrap">
               <span className="badge badge-info">
@@ -202,9 +207,7 @@ export default function AskBook({ active, incoming }) {
                   <MathText text={res.general_answer} />
                 </div>
               ) : (
-                <div dir={lang === "ar" ? "rtl" : "ltr"} style={{ lineHeight: 1.78, fontSize: 15.5, color: "var(--text-strong)" }}>
-                  <MathText text={res.answer} />
-                </div>
+                null
               )}
             </div>
           ) : (
@@ -219,13 +222,13 @@ export default function AskBook({ active, incoming }) {
           {res.sources?.length > 0 && (
             <div style={{ marginTop: 16, borderTop: "1px solid var(--border)", paddingTop: 12 }}>
               <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--text-strong)", marginBottom: 8 }}>
-                Verified Textbook Citations ({res.sources.length})
+                Retrieved passages · cited: {res.citation_ids?.map(n=>`[${n}]`).join(" ")}
               </div>
               <div style={{ display: "grid", gap: 8 }}>
                 {res.sources.map(s => (
-                  <div key={s.ref} style={{ padding: "10px 12px", borderRadius: 10, background: "var(--surface-alt)", border: "1px solid var(--border)" }}>
+                  <div key={s.ref} style={{ padding: "10px 12px", borderRadius: 10, background: "var(--surface-alt)", border: res.citation_ids?.includes(s.ref) ? "1px solid var(--emerald)" : "1px solid var(--border)" }}>
                     <div className="row-between">
-                      <b style={{ color: "var(--text-strong)", fontSize: 13.5 }}>[{s.ref}] {s.book} — p. {s.page}</b>
+                      <b style={{ color: "var(--text-strong)", fontSize: 13.5 }}>[{s.ref}] {s.book} — PDF p. {s.page}</b>
                       <span style={{ fontSize: 11.5, color: "var(--text-muted)", fontFamily: "var(--mono)" }}>
                         dense {s.dense_score} • bm25 {s.bm25_score}{s.rerank_score != null ? ` • rerank ${s.rerank_score}` : ""}
                       </span>

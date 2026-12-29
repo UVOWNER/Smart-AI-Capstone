@@ -26,6 +26,7 @@ def main() -> None:
     sample = sorted(rng.sample(real_photos, min(15, len(real_photos))))
 
     # Build balanced 45-image test set: 15 real sharp, 15 blurred copies, 15 synthetic blank/whiteboard pages
+    rows=[]
     tp = tn = fp = fn = 0
     lats = []
     breakdown = {"sharp_real": [0, 0], "blurred": [0, 0], "blank": [0, 0]}
@@ -68,6 +69,8 @@ def main() -> None:
         else:
             fn += 1
 
+        for label, q, passed in [('sharp',q_sharp,q_sharp['ok']),('blur',q_blur,not q_blur['ok'] and q_blur['is_blurry']),('blank',q_blank,not q_blank['ok'] and q_blank['is_blank'])]:
+            rows.append({'source':p.name,'type':label,'correct':passed,'quality':q})
     total = tp + tn + fp + fn
     acc = 100.0 * (tp + tn) / max(1, total)
     res = {
@@ -80,7 +83,7 @@ def main() -> None:
         "avg_latency_ms": round(statistics.mean(lats), 2),
         "std_latency_ms": round(statistics.stdev(lats), 2) if len(lats) > 1 else 0.0,
     }
-    (RESULTS_DIR / "quality_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    (ROOT/"eval/exhibition/quality.json").write_text(json.dumps({**res,"rows":rows}, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))
 
 

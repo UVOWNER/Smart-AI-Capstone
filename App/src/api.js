@@ -1,2 +1,2 @@
-// Empty string = same origin (works on laptop AND phone over Wi-Fi via http://<laptop-ip>:3001)
+// Same origin: exhibition gateway on 127.0.0.1:3011.
 export const API = "";

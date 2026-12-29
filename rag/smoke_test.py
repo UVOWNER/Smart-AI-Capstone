@@ -5,7 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from rag.ai_engine import call_ai, get_engine_status
+import os
+os.environ.update(OLLAMA_URL="http://127.0.0.1:11435", AI_PROVIDER="edge_only")
+from rag.ai_engine import run_inference as call_ai, get_engine_status
 
 
 def main():

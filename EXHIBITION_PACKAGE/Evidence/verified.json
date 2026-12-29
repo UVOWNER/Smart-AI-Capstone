@@ -1,0 +1,231 @@
+{
+  "model_only": {
+    "n": 100,
+    "exact": 91,
+    "all4": 91,
+    "failed": 0,
+    "review": 9,
+    "retries": 24,
+    "overrides": 0,
+    "mae": 0.25,
+    "median": 2.601,
+    "p95": 50.797,
+    "mean": 12.298,
+    "groups": {
+      "Arabic wording": [
+        10,
+        10
+      ],
+      "arithmetic": [
+        8,
+        10
+      ],
+      "complete": [
+        20,
+        20
+      ],
+      "incorrect": [
+        20,
+        20
+      ],
+      "partial": [
+        19,
+        20
+      ],
+      "unfinished": [
+        10,
+        10
+      ],
+      "wrong unit": [
+        4,
+        10
+      ]
+    },
+    "languages": {
+      "en": [
+        46,
+        50
+      ],
+      "ar": [
+        45,
+        50
+      ]
+    }
+  },
+  "marking": {
+    "n": 100,
+    "exact": 100,
+    "all4": 100,
+    "failed": 0,
+    "review": 34,
+    "retries": 0,
+    "overrides": 13,
+    "mae": 0,
+    "median": 2.266,
+    "p95": 2.797,
+    "mean": 2.337,
+    "groups": {
+      "Arabic wording": [
+        10,
+        10
+      ],
+      "arithmetic": [
+        10,
+        10
+      ],
+      "complete": [
+        20,
+        20
+      ],
+      "incorrect": [
+        20,
+        20
+      ],
+      "partial": [
+        20,
+        20
+      ],
+      "unfinished": [
+        10,
+        10
+      ],
+      "wrong unit": [
+        10,
+        10
+      ]
+    },
+    "languages": {
+      "en": [
+        50,
+        50
+      ],
+      "ar": [
+        50,
+        50
+      ]
+    }
+  },
+  "transfer_summary": {
+    "n": 36,
+    "exact": 36,
+    "all4": 36,
+    "failed": 0,
+    "review": 12,
+    "retries": 0,
+    "overrides": 1,
+    "mae": 0,
+    "median": 2.313,
+    "p95": 2.688,
+    "mean": 2.365,
+    "groups": {
+      "arithmetic": [
+        6,
+        6
+      ],
+      "complete": [
+        6,
+        6
+      ],
+      "incorrect": [
+        6,
+        6
+      ],
+      "number only": [
+        6,
+        6
+      ],
+      "setup": [
+        6,
+        6
+      ],
+      "wrong unit": [
+        6,
+        6
+      ]
+    },
+    "languages": {
+      "en": [
+        18,
+        18
+      ],
+      "ar": [
+        18,
+        18
+      ]
+    }
+  },
+  "concepts": {
+    "n": 24,
+    "exact": 21,
+    "review": 7,
+    "median": 2.055,
+    "p95": 2.781,
+    "mean": 2.165,
+    "languages": {
+      "en": 11,
+      "ar": 10
+    }
+  },
+  "en": {
+    "n": 60,
+    "edits": 45,
+    "characters": 2712,
+    "unique_text": 60,
+    "exact_lines": 47,
+    "score": 98.34,
+    "median": 0.891,
+    "p95": 1.141,
+    "mean": 0.897
+  },
+  "ar": {
+    "n": 60,
+    "edits": 351,
+    "characters": 3248,
+    "unique_text": 53,
+    "exact_lines": 11,
+    "score": 89.19,
+    "median": 2.274,
+    "p95": 2.672,
+    "mean": 2.435
+  },
+  "scan": {
+    "n": 155,
+    "valid": 155,
+    "quality": 155,
+    "median": 1956.85,
+    "p95": 2636.54,
+    "mean": 1991.483
+  },
+  "quality": {
+    "sharp": {
+      "correct": 15,
+      "min": 452.97,
+      "max": 4032.16
+    },
+    "blur": {
+      "correct": 15,
+      "min": 2.11,
+      "max": 4.15
+    },
+    "blank": {
+      "correct": 15,
+      "min": 57.99,
+      "max": 61.92
+    }
+  },
+  "paper": {
+    "n": 12,
+    "exact": 12,
+    "failed": 0,
+    "median": 3.93,
+    "p95": 4.375,
+    "mean": 3.96
+  },
+  "tutor": {
+    "n": 6,
+    "abstained": 2,
+    "median": 16.462,
+    "p95": 25.64,
+    "mean": 14.864
+  }
+}

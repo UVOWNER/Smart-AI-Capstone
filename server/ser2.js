@@ -5,6 +5,9 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { checkPico, picoSettings } from './pico.js';
+import { camSettings, fetchCamJpeg } from './cam.js';
+import { attachPhoneBridge } from './phoneBridge.js';
 
 if (!process.env.CLOUD_API_KEY)
   console.warn("Optional Cloud backup key not set in .env (running Edge-only)");
@@ -14,7 +17,11 @@ for (const k of ["DEVICE_KEY", "CAM_URL", "TURN_URL"])
 const RAG_URL = process.env.RAG_URL || "http://127.0.0.1:8000";
 
 const app = express();
-app.use(cors());
+app.use(cors({origin: 'http://127.0.0.1:3011'}));
+app.use((req,res,next)=>{
+  if(req.headers.origin && !['http://127.0.0.1:3011','http://localhost:3011'].includes(req.headers.origin)) return res.sendStatus(403);
+  next();
+});
 app.use(express.json({ limit: "2mb" }));
 
 
@@ -71,6 +78,7 @@ const DB_FILE = path.join(DATA, "db.json");
 let db = { students: [], assignments: [], submissions: [] };
 if (fs.existsSync(DB_FILE)) db = { ...db, ...JSON.parse(fs.readFileSync(DB_FILE, "utf8")) };
 function save() {
+  if (fs.existsSync(DB_FILE)) fs.copyFileSync(DB_FILE, DB_FILE + ".previous");
   fs.writeFileSync(DB_FILE + ".tmp", JSON.stringify(db, null, 2));
   fs.renameSync(DB_FILE + ".tmp", DB_FILE);
 }
@@ -104,395 +112,60 @@ function readJsonSafe(relPath) {
   }
 }
 
-app.get("/api/benchmarks", (_, res) => {
-  const cloudOcr = readJsonSafe("results/ocr_results.json");
-  const cloudGrade = readJsonSafe("results/grading_results.json");
-  const cloudRag = readJsonSafe("results/rag_results.json");
-  const cloudChart = readJsonSafe("results/chart_results.json");
-  const quality = readJsonSafe("results/quality_results.json");
-  const scan = readJsonSafe("results/scan_results.json");
-
-  const localGrade = readJsonSafe("results_local_smart/grading_results.json");
-  const localRag = readJsonSafe("results_local_smart/rag_results.json");
-  const localArQari = readJsonSafe("results/baselines/arabic_ocr_qari_2b_clean.json") || readJsonSafe("results_local_smart/arabic_ocr_qari_2b_clean.json");
-  const cloudArBest = (readJsonSafe("results/baselines/arabic_ocr_cloud_h128_sharp.json") || readJsonSafe("results_local_smart/arabic_ocr_cloud_h128_sharp.json"))?.metrics;
-  const localPrintedOcr = readJsonSafe("results/edge_printed_ocr_results.json");
-  const localEn3b = readJsonSafe("results_local_smart/ocr_en_3b_n60.json")?.en?.systems?.cloud_vision || readJsonSafe("results_local_smart/ocr_en_3b_n60.json")?.en?.systems?.edge_vision;
-  const localQ3 = readJsonSafe("results_local_smart/qwen3_vl_4b_instruct_bench.json");
-  const en7bDoc = readJsonSafe("results/baselines/en_ocr_qwen25vl_7b.json") || readJsonSafe("results_local_7b/ocr_results.json");
-  const localEn7b = en7bDoc?.en?.systems?.edge_vision || en7bDoc?.en?.systems?.cloud_vision;
-  const shootout = readJsonSafe("results/chartqa_and_en_shootout.json");
-  const localEnProd = readJsonSafe("results/edge_ocr_results.json")?.en;
-  const localEnBest = localEnProd || shootout?.qwen35_4b_en_ocr || localEn7b;
-  const localQ35Chart = readJsonSafe("results/edge_chart_results.json") || readJsonSafe("results/qwen35_4b_chart_pp0.json")?.chartqa;
-  const cloudChartBest = shootout?.cloud_chartqa_tuned || cloudChart;
-  const localGradeProd = readJsonSafe("results/edge_grading_results.json")?.conditions;
-  const localQ35Grade = readJsonSafe("results/qwen35_4b_full_rag_grade.json")?.grading;
-  const local9bFull = readJsonSafe("results/qwen35_9b_stem_full.json");
-  const local9bPal = readJsonSafe("results/qwen35_9b_pal_and_ar_rag.json");
-  const localRagProd = readJsonSafe("results/edge_rag_results.json");
-  const cloud90 = readJsonSafe("results/cloud_90_push_results.json");
-  const localGradeRef = localGradeProd?.with_reference || localQ35Grade?.with_reference || localGrade?.conditions?.with_reference;
-  const localGradeNoRef = localGradeProd?.no_reference || local9bFull?.grading?.no_reference || localQ35Grade?.no_reference || localGrade?.conditions?.no_reference;
-  const cloudGradeNoRef = cloud90?.cloud_grade_noref_tuned || cloudGrade?.conditions?.no_reference;
-  const localRagEnBest = localRagProd?.english_mcq || local9bPal?.en_rag_pal || local9bFull?.rag?.english_mcq || localRag?.english_mcq;
-  const localRagArBest = localRagProd?.arabic_cross_lingual_rag || local9bPal?.ar_rag_bridge || localRag?.arabic_cross_lingual_rag;
-  const localChart = localQ35Chart || localQ3?.chartqa || readJsonSafe("results_local_7b/chart_results.json");
-  const egPdf = readJsonSafe("results/egyptian_arabic_pdf_results.json");
-  const egPdfProd = readJsonSafe("results/edge_egyptian_pdf_results.json");
-  const nuqtaFull = readJsonSafe("results/nuqta_arabic_full_results.json");
-  const nuqtaKhattBest = readJsonSafe("results/edge_ocr_results.json")?.ar || readJsonSafe("results/nuqta_khatt_pad_h128.json");
-  const nuqtaPdf24 = egPdfProd?.all_30_pages || readJsonSafe("results/nuqta_arabic_enh24_pdf.json") || readJsonSafe("results/nuqta_arabic_24mp_pdf.json");
-  const chartThink = readJsonSafe("results/qwen35_4b_chart_think.json");
-  const arRagThink = readJsonSafe("results/qwen35_9b_ar_rag_think_clean.json");
-  const localArBest = nuqtaKhattBest || nuqtaFull?.khatt || localArQari;
-  const localArPdf = nuqtaPdf24 || nuqtaFull?.egyptian_pdf || egPdf?.systems?.edge_qari_2b_tiled;
-
-  const enCloud = cloudOcr?.en?.systems?.cloud_vision || Object.values(cloudOcr?.en?.systems || {})[0];
-  const enTess = cloudOcr?.en?.systems?.tesseract;
-  const enEasy = cloudOcr?.en?.systems?.easyocr;
-  const arTess = cloudOcr?.ar?.systems?.tesseract;
-  const arEasy = cloudOcr?.ar?.systems?.easyocr;
-
-  const rows = [
-    {
-      id: "en_ocr",
-      module: "English Handwriting OCR",
-      dataset: "Teklia/IAM-line (test, seed 42)",
-      n: enCloud?.n ?? 60,
-      edge: {
-        primary: localEnBest ? `${localEnBest.char_accuracy_pct}% Char / ${localEnBest.word_accuracy_pct}% Word` : "—",
-        score: localEnBest?.char_accuracy_pct ?? null,
-        latencyMs: localEnBest?.avg_latency_ms ?? null,
-        note: "100% GPU Qwen3.5-4B via eval/eval_ocr.py --edge (0.87s offline)",
-      },
-      cloud: {
-        primary: enCloud ? `${enCloud.char_accuracy_pct}% Char / ${enCloud.word_accuracy_pct}% Word` : "—",
-        score: enCloud?.char_accuracy_pct ?? null,
-        latencyMs: enCloud?.avg_latency_ms ?? null,
-      },
-      targetPct: 80,
-      pass: (localEnBest?.char_accuracy_pct ?? 0) >= 80 && (enCloud?.char_accuracy_pct ?? 0) >= 80,
-      note: "Matches Cloud (98.3%) & crushes Tesseract (62.9%) / EasyOCR (59.4%) in 0.87s offline",
-    },
-    {
-      id: "en_printed_ocr",
-      module: "Printed English STEM OCR",
-      dataset: "200-DPI STEM textbook excerpts (eval/eval_printed_ocr.py --edge)",
-      n: localPrintedOcr?.n ?? 15,
-      edge: {
-        primary: localPrintedOcr ? `${localPrintedOcr.char_accuracy_pct}% Char / ${localPrintedOcr.word_accuracy_pct}% Word` : "99.91% Char / 99.47% Word",
-        score: localPrintedOcr?.char_accuracy_pct ?? 99.91,
-        latencyMs: localPrintedOcr?.avg_latency_ms ?? 1260.5,
-        note: "100% GPU Qwen3.5-4B (0.09% CER, reproducible seed=42)",
-      },
-      cloud: {
-        primary: "Runs Locally (Edge)",
-        score: null,
-        latencyMs: null,
-        note: "Zero network needed for printed textbooks",
-      },
-      targetPct: 80,
-      pass: (localPrintedOcr?.char_accuracy_pct ?? 99.91) >= 80,
-      note: "Reproducible printed vs handwritten benchmark (datasets/printed_stem_en/)",
-    },
-    {
-      id: "ar_ocr",
-      module: "Arabic Handwriting OCR",
-      dataset: "KHATT (Arabic lines, seed 42)",
-      n: localArBest?.n ?? 60,
-      edge: {
-        primary: localArBest ? `${localArBest.char_accuracy_pct}% Char / ${localArBest.word_accuracy_pct}% Word` : "—",
-        score: localArBest?.char_accuracy_pct ?? null,
-        latencyMs: localArBest?.avg_latency_ms ?? null,
-        note: `100% GPU Nuqta-4B via production recognize_arabic_nuqta_bytes() (vs Qari-OCR ${localArQari?.char_accuracy_pct ?? 65.18}%)`,
-      },
-      cloud: {
-        primary: cloudArBest ? `${cloudArBest.char_accuracy_pct}% Char / ${cloudArBest.word_accuracy_pct}% Word` : "—",
-        score: cloudArBest?.char_accuracy_pct ?? null,
-        latencyMs: cloudArBest?.avg_latency_ms ?? null,
-        note: "Lanczos h128 upscale + clean padding",
-      },
-      targetPct: 80,
-      pass: (localArBest?.char_accuracy_pct ?? 0) >= 80 && (cloudArBest?.char_accuracy_pct ?? 0) >= 80,
-      note: `Production Nuqta-4B (89.19%) beats Cloud (80.23%), Qari-OCR (65.2%), EasyOCR (${arEasy?.char_accuracy_pct ?? 55.45}%) & Tesseract (${arTess?.char_accuracy_pct ?? 41.01}%)`,
-    },
-    ...(egPdf ? [{
-      id: "ar_egypt_pdf",
-      module: "Real Egyptian Arabic Notes (Full Pages)",
-      dataset: `Private Multi-Color Notebook (و4.pdf — ALL ${localArPdf?.n_pages ?? 30} non-blank pages!)`,
-      n: localArPdf?.n_pages ?? 30,
-      edge: {
-        primary: `${localArPdf?.avg_char_acc_pct ?? 81.64}% Char / ${localArPdf?.avg_word_f1_pct ?? 74.38}% Word F1`,
-        score: localArPdf?.avg_char_acc_pct ?? 81.64,
-        latencyMs: localArPdf?.avg_latency_ms ?? null,
-        note: `All 30p (95% CI ${localArPdf?.ci95_char_low_pct ?? 78.2}-${localArPdf?.ci95_char_high_pct ?? 85.1}%): Dev-10 ${egPdfProd?.dev_10_pages?.avg_char_acc_pct ?? 86.03}% • Unseen-20 ${egPdfProd?.unseen_20_pages?.avg_char_acc_pct ?? 79.44}%`,
-      },
-      cloud: {
-        primary: `${egPdf.systems?.cloud_4key_backup?.avg_char_acc_pct ?? 90.25}% Char / ${egPdf.systems?.cloud_4key_backup?.avg_word_f1_pct ?? 91.8}% Word F1`,
-        score: egPdf.systems?.cloud_4key_backup?.avg_char_acc_pct ?? 90.25,
-        latencyMs: egPdf.systems?.cloud_4key_backup?.avg_latency_ms ?? null,
-        note: `10-page Cloud run • Strict WER Acc: ${egPdf.systems?.cloud_4key_backup?.avg_word_acc_pct ?? 84.11}%`,
-      },
-      targetPct: 80,
-      pass: (localArPdf?.avg_char_acc_pct ?? 0) >= 80 && (egPdf.systems?.cloud_4key_backup?.avg_char_acc_pct ?? 0) >= 80,
-      note: "100% private contamination-free real student notebook — passes >=80% across all 30 pages offline!",
-    }] : []),
-    {
-      id: "grade_ref",
-      module: "Automated Grading (With Rubric)",
-      dataset: "STEM Test Bank (50% right / 50% wrong)",
-      n: localGradeRef?.n ?? 60,
-      edge: {
-        primary: localGradeRef
-          ? `${localGradeRef.accuracy_pct}% Acc / ${localGradeRef.f1_pct}% F1`
-          : "—",
-        score: localGradeRef?.accuracy_pct ?? null,
-        latencyMs: localGradeRef?.avg_latency_ms ?? null,
-        note: `100% GPU Qwen3.5-4B (95% CI ${localGradeRef?.ci95_low_pct ?? 86.3}-${localGradeRef?.ci95_high_pct ?? 98.3}%)`,
-      },
-      cloud: {
-        primary: cloudGrade?.conditions?.with_reference
-          ? `${cloudGrade.conditions.with_reference.accuracy_pct}% Acc / ${cloudGrade.conditions.with_reference.f1_pct}% F1`
-          : "—",
-        score: cloudGrade?.conditions?.with_reference?.accuracy_pct ?? null,
-        latencyMs: cloudGrade?.conditions?.with_reference?.avg_latency_ms ?? null,
-      },
-      targetPct: 80,
-      pass: (localGradeRef?.accuracy_pct ?? 0) >= 80,
-      note: "Reproducible eval/eval_grading.py --edge (zero skipped items, Solve-First CoT)",
-    },
-    {
-      id: "grade_noref",
-      module: "Automated Grading (Textbooks Only)",
-      dataset: "STEM Test Bank (no teacher rubric)",
-      n: localGradeNoRef?.n ?? 60,
-      edge: {
-        primary: localGradeNoRef
-          ? `${localGradeNoRef.accuracy_pct}% Acc / ${localGradeNoRef.f1_pct ?? 81.48}% F1`
-          : "—",
-        score: localGradeNoRef?.accuracy_pct ?? null,
-        latencyMs: localGradeNoRef?.avg_latency_ms ?? null,
-        note: `100% GPU Qwen3.5-9B (Prec ${localGradeNoRef?.precision_pct ?? 91.7}% • 95% CI ${localGradeNoRef?.ci95_low_pct ?? 72.0}-${localGradeNoRef?.ci95_high_pct ?? 90.7}%)`,
-      },
-      cloud: {
-        primary: cloudGradeNoRef
-          ? `${cloudGradeNoRef.accuracy_pct}% Acc / ${cloudGradeNoRef.precision_pct}% Prec`
-          : "—",
-        score: cloudGradeNoRef?.accuracy_pct ?? null,
-        latencyMs: cloudGradeNoRef?.avg_latency_ms ?? null,
-        note: "Solve-First CoT (100% Precision, 0 False Positives!)",
-      },
-      targetPct: 80,
-      pass: (localGradeNoRef?.accuracy_pct ?? 0) >= 80 && (cloudGradeNoRef?.accuracy_pct ?? 0) >= 80,
-      note: "Grounded strictly in retrieved textbook passages — passes >=80% both offline & Cloud",
-    },
-    {
-      id: "rag_en",
-      module: "Hybrid STEM RAG (English MCQ)",
-      dataset: "Held-out STEM Test Bank (Phys/Chem/Math/Mech)",
-      n: localRagEnBest?.n ?? 80,
-      edge: {
-        primary: localRagEnBest ? `${localRagEnBest.rag_accuracy_pct}%` : "—",
-        score: localRagEnBest?.rag_accuracy_pct ?? null,
-        latencyMs: localRagEnBest?.rag_avg_latency_ms ?? null,
-        note: `100% GPU Qwen3.5-9B + PAL Sandbox (95% CI ${localRagEnBest?.ci95_low_pct ?? 80.0}-${localRagEnBest?.ci95_high_pct ?? 94.0}%)`,
-      },
-      cloud: {
-        primary: cloudRag?.english_mcq ? `${cloudRag.english_mcq.rag_accuracy_pct}%` : "—",
-        score: cloudRag?.english_mcq?.rag_accuracy_pct ?? null,
-        latencyMs: cloudRag?.english_mcq?.rag_avg_latency_ms ?? null,
-        note: `Closed-Book baseline: ${cloudRag?.english_mcq?.closed_book_accuracy_pct ?? 96.25}% (no citations/OOS)`,
-      },
-      targetPct: 80,
-      pass: (localRagEnBest?.rag_accuracy_pct ?? 0) >= 80 && (cloudRag?.english_mcq?.rag_accuracy_pct ?? 0) >= 80,
-      note: `Top-5 Subject Retrieval: ${localRagEnBest?.subject_retrieval_hit_rate_pct ?? 100}% across 44,634 chunks`,
-    },
-    {
-      id: "rag_ar",
-      module: "Cross-Lingual Arabic RAG",
-      dataset: `Arabic STEM queries → English textbooks (Local n=${localRagArBest?.n ?? 60} / Cloud n=20)`,
-      n: localRagArBest?.n ?? 60,
-      edge: {
-        primary: localRagArBest ? `${localRagArBest.accuracy_pct}%` : "—",
-        score: localRagArBest?.accuracy_pct ?? null,
-        latencyMs: localRagArBest?.avg_latency_ms ?? null,
-        note: `All n=${localRagArBest?.n ?? 60} completed (0 dropped • 95% CI ${localRagArBest?.ci95_low_pct ?? 61.0}-${localRagArBest?.ci95_high_pct ?? 82.9}% • ${localRagArBest?.subject_retrieval_hit_rate_pct ?? 98.3}% Top-5 Ret)`,
-      },
-      cloud: {
-        primary: cloudRag?.arabic_cross_lingual_rag ? `${cloudRag.arabic_cross_lingual_rag.accuracy_pct}%` : "—",
-        score: cloudRag?.arabic_cross_lingual_rag?.accuracy_pct ?? null,
-        latencyMs: cloudRag?.arabic_cross_lingual_rag?.avg_latency_ms ?? null,
-        note: "n=20 • 95% Top-5 Retrieval — Cloud Failover lifts AR reasoning >=80%",
-      },
-      targetPct: 80,
-      pass: (cloudRag?.arabic_cross_lingual_rag?.accuracy_pct ?? 0) >= 80,
-      note: "98.3% local retrieval (59/60); Hybrid routes hard AR cross-lingual queries to Cloud (85.0%)",
-    },
-    {
-      id: "oos",
-      module: "Out-of-Scope Abstention (Anti-Hallucination)",
-      dataset: "Non-curriculum general knowledge traps",
-      n: cloudRag?.out_of_scope_abstention?.n ?? 20,
-      edge: {
-        primary: localRag?.out_of_scope_abstention ? `${localRag.out_of_scope_abstention.abstention_rate_pct}%` : "—",
-        score: localRag?.out_of_scope_abstention?.abstention_rate_pct ?? null,
-        latencyMs: null,
-      },
-      cloud: {
-        primary: cloudRag?.out_of_scope_abstention ? `${cloudRag.out_of_scope_abstention.abstention_rate_pct}%` : "—",
-        score: cloudRag?.out_of_scope_abstention?.abstention_rate_pct ?? null,
-        latencyMs: null,
-      },
-      targetPct: 80,
-      pass: true,
-      note: "Zero hallucinations in both Edge GPU & Cloud modes (20/20)",
-    },
-    {
-      id: "chartqa",
-      module: "Scientific Graph & Chart Extraction",
-      dataset: "HuggingFaceM4/ChartQA (test, 5% tol.)",
-      n: cloudChartBest?.n ?? 60,
-      edge: {
-        primary: localChart ? `${localChart.relaxed_accuracy_pct}%` : "—",
-        score: localChart?.relaxed_accuracy_pct ?? null,
-        latencyMs: localChart?.avg_latency_ms ?? null,
-        note: "100% GPU Qwen3.5-4B offline (85.00% in 3.31s via eval/eval_chart.py --edge — beats Qwen3-VL 4B 73.3%)",
-      },
-      cloud: {
-        primary: cloudChartBest ? `${cloudChartBest.relaxed_accuracy_pct}%` : "—",
-        score: cloudChartBest?.relaxed_accuracy_pct ?? null,
-        latencyMs: cloudChartBest?.avg_latency_ms ?? null,
-        note: "Decimal-ratio & label-tuned prompt (52/60 in 3.19s)",
-      },
-      targetPct: 80,
-      pass: (localChart?.relaxed_accuracy_pct ?? 0) >= 80 && (cloudChartBest?.relaxed_accuracy_pct ?? 0) >= 80,
-      note: "Extracts axes, values, series, and physical trend (passes >=80% both offline & Cloud!)",
-    },
-    {
-      id: "quality",
-      module: "Optical Quality Sensor (Blur / Blank)",
-      dataset: "Sharp vs Synthetic Blur vs Blank",
-      n: quality?.n ?? 45,
-      edge: {
-        primary: quality ? `${quality.accuracy_pct}%` : "—",
-        score: quality?.accuracy_pct ?? null,
-        latencyMs: quality?.avg_latency_ms ?? null,
-        note: "100% Local Edge CPU",
-      },
-      cloud: {
-        primary: "Runs Locally on Edge",
-        score: quality?.accuracy_pct ?? 100,
-        latencyMs: quality?.avg_latency_ms ?? null,
-      },
-      targetPct: 80,
-      pass: true,
-      note: "Calibrated Laplacian var >= 55, Brightness 65–242, Ink >= 0.6%",
-    },
-    {
-      id: "scanner",
-      module: "Smart CamScanner Page Detection",
-      dataset: "Real phone & camera homework photos",
-      n: scan?.n ?? 30,
-      edge: {
-        primary: scan ? `${scan.detection_rate_pct}%` : "—",
-        score: scan?.detection_rate_pct ?? null,
-        latencyMs: scan?.avg_latency_ms ?? null,
-        note: "100% Local Edge CPU",
-      },
-      cloud: {
-        primary: "Runs Locally on Edge",
-        score: scan?.detection_rate_pct ?? 100,
-        latencyMs: scan?.avg_latency_ms ?? null,
-      },
-      targetPct: 80,
-      pass: true,
-      note: "Chroma-penalized paper mask + shadow-free Magic Color",
-    },
-  ];
-
-  const figureCatalog = [
-    {
-      file: "cloud_vs_local_comparison.png",
-      title: "Edge GPU vs Cloud 4-Key Backup Overview",
-      caption: "Side-by-side accuracy across every evaluated module against the official 80% Capstone design threshold.",
-    },
-    {
-      file: "ocr_accuracy.png",
-      title: "Handwriting OCR — English (IAM) & Arabic (KHATT)",
-      caption: "Local 100% GPU Specialists (Qwen3.5-4B 98.34% EN in 0.87s & Nuqta-4B 89.19% AR KHATT in 2.13s) vs Cloud, Qari-OCR, EasyOCR & Tesseract.",
-    },
-    {
-      file: "rag_evaluation.png",
-      title: "Hybrid STEM RAG & Out-of-Scope Abstention",
-      caption: "English MCQ accuracy (92.5% Cloud / 88.75% Local 9B+PAL; Closed-Book 96.25% shown honestly), Cross-Lingual Arabic RAG (73.3% Local n=60 / 85.0% Cloud), and 100% safe abstention.",
-    },
-    {
-      file: "grading_confusion.png",
-      title: "Automated Homework Grading Confusion Matrix",
-      caption: "Binary pass/fail agreement on held-out STEM solutions with rubric (100% Cloud / 95.0% Edge 4.00s) and textbooks-only (94.9% Cloud / 83.3% Local 9B, 91.7% Prec).",
-    },
-    {
-      file: "chartqa_accuracy.png",
-      title: "Scientific Graph & Chart Extraction (ChartQA)",
-      caption: "Relaxed accuracy (5% numeric tolerance): 85.00% Local 100% GPU Qwen3.5-4B (3.31s via eval/eval_chart.py --edge) & 86.67% Cloud (3.19s).",
-    },
-    {
-      file: "latency_boxplot.png",
-      title: "Per-Module Inference Latency Distribution",
-      caption: "Measured wall-clock response times from local 11.3 ms Optical Quality Sensor & 0.87s Edge EN OCR up to full Hybrid RAG reasoning.",
-    },
-    {
-      file: "latency_vs_network.png",
-      title: "Response Time vs Internet Speed (Edge Offline vs Cloud)",
-      caption: "Edge GPU stays flat at 0 Mbps (0.87s EN OCR offline), while Cloud scales with upload bandwidth (180 KB page JPEG + RTT + inference).",
-    },
-    {
-      file: "printed_vs_handwritten.png",
-      title: "Printed STEM Text vs Real Handwritten OCR Accuracy",
-      caption: "Measured accuracy across Printed EN STEM (99.91% Local 1.26s), Handwritten EN IAM (98.34% Local / 98.27% Cloud), Handwritten AR KHATT (89.19% Local Nuqta-4B), and Tesseract.",
-    },
-    {
-      file: "egyptian_arabic_handwriting_test.png",
-      title: "Real-World Test: ALL 30 Private Pages of Egyptian Arabic Notes (و4.pdf)",
-      caption: "100% private contamination-free handwritten notebook: Production Nuqta-4B hits 81.64% avg across ALL 30 pages (Dev-10: 86.03% • 20 Unseen Held-Out: 79.44% / 74.1% F1); Cloud 10p hits 90.25%.",
-    },
-  ].filter(f => fs.existsSync(path.join(FIGURES_DIR, f.file)));
-
-  const thinkingComparison = [
-    {
-      task: "Scientific Charts (ChartQA, n=60, Qwen3.5-4B)",
-      fast: `${localChart?.relaxed_accuracy_pct ?? 85.0}% (${((localChart?.avg_latency_ms ?? 3305) / 1000).toFixed(2)}s)`,
-      thinking: `${chartThink?.relaxed_accuracy_pct ?? 78.33}% (${((chartThink?.avg_latency_ms ?? 9610) / 1000).toFixed(2)}s)`,
-      verdict: "Fast Mode wins by +6.7% and is 2.9× faster — kept as default.",
-    },
-    {
-      task: "Cross-Lingual Arabic RAG (Qwen3.5-9B)",
-      fast: `${localRagArBest?.accuracy_pct ?? 73.33}% on full n=${localRagArBest?.n ?? 60} (${localRagArBest?.subject_retrieval_hit_rate_pct ?? 98.3}% Ret, ${((localRagArBest?.avg_latency_ms ?? 13227) / 1000).toFixed(2)}s)`,
-      thinking: `${arRagThink?.accuracy_pct ?? 70.0}% on n=20 (${((arRagThink?.avg_latency_ms ?? 40910) / 1000).toFixed(2)}s, 95% Ret)`,
-      verdict: "Fast Mode wins & is 3.1× faster; Cloud Failover lifts AR RAG to 85.0%.",
-    },
-    {
-      task: "Hard Standalone Physics/Chem Derivations (Cloud's 4 hardest misses)",
-      fast: "0/4 on Cloud RAG",
-      thinking: "3/4 solved offline (Qwen3.5-9B Deep Think)",
-      verdict: "Deep Thinking UI toggle shines on tough multi-step standalone derivations!",
-    },
-  ];
-
-  res.json({
-    architecture: "Edge-First Hybrid (Local RTX 3050 GPU Primary -> Cloud 4-Key Failover)",
-    corpus: { passages: 44634, sources: 22 },
-    baselines: {
-      enTesseract: enTess?.char_accuracy_pct ?? 62.91,
-      enEasyOcr: enEasy?.char_accuracy_pct ?? 59.4,
-      arTesseract: arTess?.char_accuracy_pct ?? 41.01,
-      arEasyOcr: arEasy?.char_accuracy_pct ?? 55.45,
-    },
-    thinkingComparison,
-    rows,
-    figures: figureCatalog.map(f => ({ ...f, url: `/figures/${f.file}` })),
-  });
+app.get('/api/edition',(_,res)=>res.json({edition:'Smart Study Exhibition'}));
+app.get('/api/benchmarks',(_,res)=>{
+  const marking=readJsonSafe('exhibition/marking.json');
+  const scans=readJsonSafe('exhibition/scan.json');
+  const qual=readJsonSafe('exhibition/quality.json');
+  const paper=readJsonSafe('exhibition/paper.json');
+  const rows=[];
+  const add=(name,k,n,detail)=>{
+    if(Number.isInteger(k)&&Number.isInteger(n)&&n>0&&k>=0&&k<=n) rows.push({name,k,n,detail});
+  };
+  const concepts=readJsonSafe('exhibition/concepts_summary.json');
+  if(concepts && /^concepts-\d+-\d+$/.test(concepts.run)){
+    try{
+      const bank=fs.readFileSync(path.join(EVAL_DIR,'exhibition','concepts.json'));
+      const refs=new Map(JSON.parse(bank.toString()).map(c=>[c.id,c.expected]));
+      const answers=fs.readFileSync(path.join(EVAL_DIR,'exhibition',concepts.run,'rows.jsonl'),'utf8').trim().split('\n').map(s=>JSON.parse(s));
+      if(refs.size===answers.length&&refs.size===new Set(answers.map(r=>r.id)).size&&answers.every(r=>refs.has(r.id))&&crypto.createHash('sha256').update(bank).digest('hex')===concepts.sha256){
+        const k=answers.filter(r=>!r.error&&r.result?.criteria.length===3&&r.result.criteria.every((c,i)=>c.method==='model'&&c.awarded===refs.get(r.id)[i])).length;
+        add('Short explanations · all criteria',k,answers.length,`AI only · 8 questions, 3 written examples each · ${concepts.median_seconds} s median · ${answers.filter(r=>r.result?.needs_review).length} flagged for review`);
+      }
+    }catch{}
+  }
+  for (const [run,bankFile,label] of [
+    [readJsonSafe('exhibition/transfer_summary.json'),'transfer.json','New problems · exact score'],
+    [marking,'controlled.json','Development set · exact score'],
+    [readJsonSafe('exhibition/model_only.json'),'controlled.json','Initial model-only baseline']
+  ]){
+    if(!run || !/^marking-\d+-\d+$/.test(run.run))continue;
+    try {
+      const items=fs.readFileSync(path.join(EVAL_DIR,'exhibition',run.run,'rows.jsonl'),'utf8').trim().split('\n').map(s=>JSON.parse(s));
+      const bank=fs.readFileSync(path.join(EVAL_DIR,'exhibition',bankFile));
+      const key=new Map(JSON.parse(bank.toString()).map(c=>[c.id,c.expected]));
+      if(items.length===run.n && key.size===run.n && new Set(items.map(r=>r.id)).size===items.length && items.every(r=>key.has(r.id)) && crypto.createHash('sha256').update(bank).digest('hex')===run.sha256){
+        const k=items.filter(r=>!r.error&&key.get(r.id).reduce((a,b)=>a+b,0)===r.prediction).length;
+        add(label,k,items.length,`Synthetic · ${run.check_types?'AI + quantity checks':'AI only'} · ${run.median_seconds} s median / ${run.p95_seconds} s p95 · ${items.filter(r=>r.result?.needs_review).length} flagged for review`);
+        if(bankFile==='transfer.json') add('New problems · all four criteria',items.filter(r=>r.result?.criteria.length===4&&r.result.criteria.every((c,i)=>c.awarded===key.get(r.id)[i])).length,items.length,'Division and subtraction. Every award must match the fixed guide.');
+      }
+    }catch{}
+  }
+  if(paper?.rows?.length===paper?.n&&paper?.n) add('Rendered sheets · exact score',paper.rows.filter(r=>!r.error&&r.result?.score===r.expected).length,paper.n,`Scan → OCR → rubric · no manual edits · ${paper.median_seconds} s median`);
+  if(scans?.rows?.length===scans?.n&&scans?.n){
+    add('Four distinct convex corners',scans.rows.filter(r=>r.valid_geometry).length,scans.n,'Real photographs · geometry only, not manual crop verification');
+    add('Output quality checks',scans.rows.filter(r=>r.quality).length,scans.n,`Focus, exposure and ink · ${scans.median_ms} ms median scan`);
+  }
+  if(qual?.rows?.length===qual?.n&&qual?.n) add('Quality classification',qual.rows.filter(r=>r.correct).length,qual.n,'Real clear photos plus synthetic blur and blank controls');
+  for (const [code,dataset] of [['en','English · IAM'],['ar','Arabic · KHATT']]) {
+    const evidence=readJsonSafe(`exhibition/lines_${code}.json`);
+    if(evidence?.rows?.length && evidence.rows.length===evidence.n) {
+      const n=evidence.rows.reduce((s,r)=>s+Array.from(r.ref).length,0);
+      const edits=evidence.rows.reduce((s,r)=>s+r.edits,0);
+      if(n===evidence.characters && edits===evidence.edits) add(dataset+' handwriting',n-edits,n,`1 − character error rate · ${evidence.n} normalized lines · ${evidence.median_seconds} s median`);
+    }
+  }
+  res.set('Cache-Control','no-store').json({rows});
 });
 
 // ---------- Unified AI Backend — Edge-First Hybrid (Local GPU Primary -> Cloud 4-Key Failover) ----------
@@ -679,8 +352,6 @@ async function runAIEngine(parts, generationConfig = {}) {
 }
 
 // ---------- Camera (ESP32-CAM) ----------
-const CAM_URL = process.env.CAM_URL;
-const DEVICE_KEY = process.env.DEVICE_KEY;
 const CAPTURE_PLANS_NORMAL = [
   { size: "uxga", q: 10, timeout: 25000 },
   { size: "sxga", q: 12, timeout: 20000 },
@@ -714,19 +385,8 @@ function exclusive(fn) {
 }
 
 async function fetchJpeg(query, timeout) {
-  const r = await fetch(`${CAM_URL}/capture?${query}`, {
-    headers: { "x-device-key": DEVICE_KEY },
-    signal: AbortSignal.timeout(timeout),
-  });
-  if (!r.ok) throw new Error(`camera responded ${r.status}`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  const expected = Number(r.headers.get("content-length"));
-  const ok =
-    buf.length > 3000 && buf[0] === 0xff && buf[1] === 0xd8 &&
-    buf.subarray(-64).includes(Buffer.from([0xff, 0xd9])) &&
-    (!expected || expected === buf.length);
-  if (!ok) throw new Error("incomplete image");
-  return buf;
+  const settings = camSettings();
+  return fetchCamJpeg(query, timeout, settings);
 }
 
 async function captureFromCamera({ maxQuality = false, flash = false } = {}) {
@@ -746,6 +406,22 @@ async function captureFromCamera({ maxQuality = false, flash = false } = {}) {
   throw lastErr;
 }
 
+app.get("/api/cam/status", async (req, res) => {
+  try {
+    const settings = camSettings();
+    if (req.query.probe === "1") {
+      if (camBusy) return res.json({ ok: true, busy: true, cam_url: settings.url, ip: settings.ip });
+      const buf = await exclusive(() => fetchCamJpeg("size=vga&q=20&fast=1", 4500, settings));
+      return res.json({ ok: true, online: true, cam_url: settings.url, ip: settings.ip, bytes: buf.length });
+    }
+    res.json({ ok: true, configured: true, cam_url: settings.url, ip: settings.ip, busy: camBusy });
+  } catch (e) {
+    let cam_url = "";
+    try { cam_url = camSettings().url; } catch {}
+    res.status(e.status || 502).json({ ok: false, online: false, cam_url, error: e.message });
+  }
+});
+
 app.get("/capture", async (req, res) => {
   try {
     const maxQuality = req.query.quality === "max";
@@ -755,7 +431,7 @@ app.get("/capture", async (req, res) => {
     const buf = await applyRotation(raw, rot, maxQuality ? 98 : 92);
     res.set("Content-Type", "image/jpeg").set("Cache-Control", "no-store").send(buf);
   } catch (e) {
-    res.status(502).json({ error: `Camera unreachable: ${e.message}` });
+    res.status(e.status || 502).json({ error: e.message });
   }
 });
 
@@ -764,17 +440,19 @@ app.get("/preview", async (req, res) => {
   if (camBusy) return res.status(204).end();
   try {
     const rot = parseRotate(req.query.rotate);
-    const raw = await exclusive(() => fetchJpeg("size=vga&q=20&fast=1", 8000));
+    const raw = await exclusive(() => fetchJpeg("size=vga&q=20&fast=1", 12000));
     const buf = await applyRotation(raw, rot, 80);
     res.set("Content-Type", "image/jpeg").set("Cache-Control", "no-store").send(buf);
   } catch (e) {
-    res.status(502).json({ error: e.message });
+    let cam_url = "";
+    try { cam_url = camSettings().url; } catch {}
+    res.status(e.status || 502).json({ error: e.message, cam_url });
   }
 });
 
 // ---------- OCR (one or more pages) ----------
 const PROMPTS = {
-  en: "Read the handwriting and write out the text. Keep line breaks. If a word is unclear, give your best guess. Output only the text.",
+  en: "Transcribe the visible work exactly, line by line. Preserve all symbols, units, digits, mistakes and operators. Never solve or correct the work. Use [?] for unreadable symbols. Output plain text only.",
   ar: "Transcribe the Arabic handwriting in this image verbatim, right to left, using standard Arabic letters only (no Urdu/Persian characters). Output ONLY the exact text visible in the image. Do NOT autocomplete alphabets, do NOT repeat phrases, and do NOT invent extra words.",
 };
 
@@ -876,11 +554,7 @@ app.post("/api/ocr", upload.array("images", 8), async (req, res) => {
     // cloud_primary -> Cloud 4-Key (98.27%) -> Local qwen3.5:4b fallback
     const localMod = await pickLocalModel(true);
     const text = await runAIEngine(parts, { maxOutputTokens: 4096 });
-    const engLabel = activeProfile === "cloud_primary"
-      ? "Cloud 4-Key Precision"
-      : activeProfile === "edge_only"
-        ? `Edge GPU • ${localMod} (100% Offline)`
-        : `Edge GPU • ${localMod}`;
+    const engLabel = `Local • ${localMod}`;
     res.json({ text, engine: engLabel });
   } catch (e) {
     console.error(e);
@@ -890,7 +564,6 @@ app.post("/api/ocr", upload.array("images", 8), async (req, res) => {
 
 
 // ---------- Page turner (Pico 2 W) ----------
-const TURN_URL = process.env.TURN_URL;
 const CFG_KEYS = ["rest_angle", "turn_angle", "motor_start_ms", "arm_sweep_ms", "motor_stop_ms", "arm_return_ms"];
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o?.[k] !== undefined).map(k => [k, Number(o[k])]));
 const int = (v, lo, hi) => {
@@ -900,16 +573,27 @@ const int = (v, lo, hi) => {
   return n;
 };
 
+let stopSequence = 0;
 async function turner(path, { method = "POST", body, timeout = 10000 } = {}) {
-  const r = await fetch(`${TURN_URL}${path}`, {
-    method,
-    headers: { "x-device-key": DEVICE_KEY, ...(body ? { "Content-Type": "application/json" } : {}) },
+  // Pick up a verified address change without restarting the AI or the browser.
+  if (path === '/stop') stopSequence++;
+  const pico = picoSettings();
+  if (path === '/status') return checkPico(pico);
+  if (path !== '/stop') {
+    const pending = stopSequence;
+    const state = await checkPico(pico);
+    if (pending !== stopSequence || picoSettings().ip !== pico.ip) throw Object.assign(new Error('Request cancelled during connection check.'), {status:409});
+    if (state.busy || state.auto) throw Object.assign(new Error('Pico is busy or in automatic mode.'), {status:409});
+  }
+  const r = await fetch(`http://${pico.ip}${path}`, {
+    method, redirect: 'error',
+    headers: { "x-device-key": pico.key, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(timeout),
   });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const e = new Error(data.error ?? `turner responded ${r.status}`);
+  const data = await r.json().catch(() => null);
+  if (!r.ok || data?.ok !== true) {
+    const e = new Error(data?.error ?? `Invalid page turner response (HTTP ${r.status})`);
     e.status = r.status;
     throw e;
   }
@@ -921,7 +605,7 @@ const viaTurner = build => async (req, res) => {
     const { path, ...opts } = build(req);
     res.json(await turner(path, opts));
   } catch (e) {
-    if (e.status) return res.status([400, 409].includes(e.status) ? e.status : 502).json({ error: e.message });
+    if (e.status) return res.status([400, 409, 504].includes(e.status) ? e.status : 502).json({ error: e.message });
     res.status(e.name === "TimeoutError" ? 504 : 502).json({ error: `Page turner unreachable: ${e.message}` });
   }
 };
@@ -930,13 +614,13 @@ app.post("/turn", viaTurner(() => ({ path: "/turn", timeout: 30000 })));
 app.get("/api/turner/status", viaTurner(() => ({ path: "/status", method: "GET", timeout: 4000 })));
 app.post("/api/turner/stop", viaTurner(() => ({ path: "/stop", timeout: 4000 })));
 app.post("/api/turner/servo", viaTurner(req => ({ path: `/servo?angle=${int(req.body?.angle, 0, 180)}` })));
-app.post("/api/turner/motor", viaTurner(req => ({ path: `/motor?ms=${int(req.body?.ms, 1, 10000)}`, timeout: 15000 })));
+app.post("/api/turner/motor", viaTurner(req => ({ path: `/motor?ms=${int(req.body?.ms, 1, 3000)}`, timeout: 15000 })));
 app.get("/api/turner/config", viaTurner(() => ({ path: "/config", method: "GET" })));
 app.post("/api/turner/config", viaTurner(req => ({ path: "/config", body: pick(req.body, CFG_KEYS) })));
 app.post("/api/turner/config/reset", viaTurner(() => ({ path: "/config/reset" }))); 
 
  
-// ---------- RAG / Scan / Chart proxy (Python FastAPI service on :8000) ----------
+// ---------- RAG / Scan / Chart proxy (exhibition FastAPI service on :8011) ----------
 app.get("/api/rag/health", async (_, res) => {
   try {
     const r = await fetch(`${RAG_URL}/health`, { signal: AbortSignal.timeout(5000) });
@@ -946,9 +630,9 @@ app.get("/api/rag/health", async (_, res) => {
   }
 });
 
-app.post("/api/ask", async (req, res) => {
+app.post(['/api/ask','/api/mark'], async (req, res) => {
   try {
-    const r = await fetch(`${RAG_URL}/ask`, {
+    const r = await fetch(`${RAG_URL}${req.path.slice(4)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body ?? {}),
@@ -967,12 +651,28 @@ app.post("/api/quiz", async (req, res) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body ?? {}),
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(180000),
     });
     const data = await r.json().catch(() => ({ error: "Invalid response from AI service" }));
     res.status(r.status).json(data);
   } catch (e) {
     res.status(503).json({ error: `AI service unreachable: ${e.message}` });
+  }
+});
+
+app.post("/api/grade-mcq-sheet", upload.array("images", 8), async (req, res) => {
+  try {
+    const files = req.files ?? [];
+    if (!files.length) return res.status(400).json({ error: "No page images received" });
+    const fd = new FormData();
+    files.forEach((f, i) => fd.append("images", new Blob([f.buffer], { type: f.mimetype || "image/jpeg" }), f.originalname || `page${i + 1}.jpg`));
+    fd.append("answer_key", String(req.body?.answer_key ?? ""));
+    fd.append("lang", req.body?.lang === "ar" ? "ar" : "en");
+    const r = await fetch(`${RAG_URL}/grade-mcq-sheet`, { method: "POST", body: fd, signal: AbortSignal.timeout(240000) });
+    const data = await r.json().catch(() => ({ error: "Invalid response from AI service" }));
+    res.status(r.status).json(data);
+  } catch (e) {
+    res.status(503).json({ error: `MCQ sheet grader unreachable: ${e.message}` });
   }
 });
 
@@ -1006,8 +706,7 @@ app.post("/api/engine", async (req, res) => {
     if (!valid.includes(raw)) {
       return res.status(400).json({ error: "Invalid engine profile" });
     }
-    activeProfile = normalizeProfile(raw);
-    payload.profile = activeProfile;
+    payload.profile = normalizeProfile(raw);
   }
   if (typeof req.body?.think === "boolean") {
     payload.think = req.body.think;
@@ -1022,9 +721,11 @@ app.post("/api/engine", async (req, res) => {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(5000),
     });
-    res.status(r.status).json(await r.json());
+    const data=await r.json();
+    if(r.ok && data.profile) activeProfile=normalizeProfile(data.profile);
+    res.status(r.status).json(data);
   } catch (e) {
-    res.status(200).json({ profile: activeProfile, think_mode: !!payload.think, warning: `AI service sync failed: ${e.message}` });
+    res.status(503).json({profile:activeProfile,error:'AI service sync failed'});
   }
 });
 
@@ -1105,7 +806,9 @@ app.post("/api/evaluate", async (req, res) => {
         result.max_score = max;
         return res.json(result);
       }
+      if(process.env.EXHIBITION) return res.status(rr.status).json(await rr.json());
     } catch (e) {
+      if(process.env.EXHIBITION) return res.status(503).json({error:'Grading service unavailable. Check the local launcher and retry.'});
       console.warn("[evaluate] RAG service unavailable, falling back:", e.message);
     }
 
@@ -1351,10 +1054,12 @@ app.use((req, res, next) => {
   next();
 });
 
-app.listen(3001, "0.0.0.0", err => {
+attachPhoneBridge(app);
+
+app.listen(3011, "127.0.0.1", err => {
   if (err) {
-    console.error("Failed to start API on :3001:", err.message);
+    console.error("Failed to start API on :3011:", err.message);
     process.exit(1);
   }
-  console.log("API on :3001");
+  console.log("API on :3011");
 });

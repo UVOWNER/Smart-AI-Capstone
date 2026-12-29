@@ -1,0 +1,31 @@
+﻿id,question,rendered,transcription,expected,observed,seconds,error
+01-01,A cart of mass 3 kg accelerates at 2 m/s². Find the net force.,"F = ma
+3 × 2 = 6 N","F = ma
+3 × 2 = 6 N",10,10,4.375,
+01-03,A cart of mass 7 kg accelerates at 4 m/s². Find the net force.,7 + 4 = 11 J,7 + 4 = 11 J,0,0,3.813,
+01-07,A cart of mass 15 kg accelerates at 8 m/s². Find the net force.,"F = ma
+15 × 8 = 120 J","F = ma
+15 x 8 = 120 J",8,8,4.281,
+01-08,A cart of mass 17 kg accelerates at 9 m/s². Find the net force.,"F = ma
+17 × 9 = 155 N","F = ma
+17 × 9 = 155 N",7,7,3.969,
+02-01,A resistor of 6 Ω carries 4 A. Find the voltage across it.,"V = RI
+6 × 4 = 24 V","V = RI
+6 × 4 = 24 V",10,10,3.797,
+02-03,A resistor of 10 Ω carries 6 A. Find the voltage across it.,10 + 6 = 16 A,10 + 6 = 16 A,0,0,3.969,
+02-07,A resistor of 18 Ω carries 2 A. Find the voltage across it.,"V = RI
+18 × 2 = 36 A","V = RI
+18 × 2 = 36 A",8,8,3.891,
+02-08,A resistor of 3 Ω carries 3 A. Find the voltage across it.,"V = RI
+3 × 3 = 11 V","V = RI
+3 x 3 = 11 V",7,7,4.031,
+03-01,A constant force of 9 N moves a box 6 m in the force direction. Find the work done.,"W = Fd
+9 × 6 = 54 J","W = Fd
+9 x 6 = 54 J",10,10,3.875,
+03-03,A constant force of 13 N moves a box 8 m in the force direction. Find the work done.,13 + 8 = 21 N,13 + 8 = 21 N,0,0,3.656,
+03-07,A constant force of 4 N moves a box 4 m in the force direction. Find the work done.,"W = Fd
+4 × 4 = 16 N","W = Fd
+4 × 4 = 16 N",8,8,3.828,
+03-08,A constant force of 6 N moves a box 5 m in the force direction. Find the work done.,"W = Fd
+6 × 5 = 32 J","W = Fd
+6 x 5 = 32 J",7,7,4.031,

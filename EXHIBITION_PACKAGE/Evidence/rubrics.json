@@ -1,0 +1,5920 @@
+{
+  "controlled": [
+    {
+      "id": "02-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "A resistor of 12 Ω carries 7 A. Find the voltage across it.",
+        "lang": "en",
+        "reference": "V = RI; 12 × 7 = 84 V",
+        "text": "88 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 84, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "A device draws 4 A at 19 V. Calculate its electrical power.",
+        "lang": "en",
+        "reference": "P = VI; 19 × 4 = 76 W",
+        "text": "19 + 4 = 23 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 76, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "09-05",
+      "kind": "partial",
+      "input": {
+        "question": "A heater produces 18 W for 6 seconds. Find the energy released.",
+        "lang": "en",
+        "reference": "E = Pt; 18 × 6 = 108 J",
+        "text": "108 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 108, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "08-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "جسم كتلته 8 كجم يتحرك بسرعة 9 م/ث. احسب مقدار كمية التحرك.",
+        "lang": "ar",
+        "reference": "p = mv; 8 × 9 = 72 kg·m/s",
+        "text": "p = mv\n8 × 9\nالإجابة النهائية: 72 kg·m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 72, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "05-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "A device draws 2 A at 14 V. Calculate its electrical power.",
+        "lang": "en",
+        "reference": "P = VI; 14 × 2 = 28 W",
+        "text": "P = VI\nP = 14 × 2",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 28, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08-01",
+      "kind": "complete",
+      "input": {
+        "question": "A body of mass 7 kg moves at 8 m/s. Find its momentum magnitude.",
+        "lang": "en",
+        "reference": "p = mv; 7 × 8 = 56 kg·m/s",
+        "text": "p = mv\n7 × 8 = 56 kg·m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 56, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "09-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "A heater produces 5 W for 8 seconds. Find the energy released.",
+        "lang": "en",
+        "reference": "E = Pt; 5 × 8 = 40 J",
+        "text": "E = Pt\n5 × 8 = 40 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 40, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "02-01",
+      "kind": "complete",
+      "input": {
+        "question": "A resistor of 6 Ω carries 4 A. Find the voltage across it.",
+        "lang": "en",
+        "reference": "V = RI; 6 × 4 = 24 V",
+        "text": "V = RI\n6 × 4 = 24 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 24, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "06-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "A sample contains 15 mol of a substance with molar mass 3 g/mol. Calculate its mass.",
+        "lang": "en",
+        "reference": "m = nM; 15 × 3 = 45 g",
+        "text": "m = nM\n15 × 3 = 47 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 45, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "10-06",
+      "kind": "partial",
+      "input": {
+        "question": "A wave has frequency 6 Hz and wavelength 9 m. Find its speed.",
+        "lang": "en",
+        "reference": "v = fλ; 6 × 9 = 54 m/s",
+        "text": "v = fλ\nv = 54",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 54, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "08-05",
+      "kind": "partial",
+      "input": {
+        "question": "جسم كتلته 15 كجم يتحرك بسرعة 4 م/ث. احسب مقدار كمية التحرك.",
+        "lang": "ar",
+        "reference": "p = mv; 15 × 4 = 60 kg·m/s",
+        "text": "60 kg·m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 60, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "04-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "A car moves at 9 m/s for 7 s. Find the distance travelled.",
+        "lang": "en",
+        "reference": "d = vt; 9 × 7 = 63 m",
+        "text": "d = vt\n9 × 7 = 65 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 63, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "01-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "عربة كتلتها 9 كجم تتحرك بعجلة 5 م/ث². احسب محصلة القوة.",
+        "lang": "ar",
+        "reference": "F = ma; 9 × 5 = 45 N",
+        "text": "49 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 45, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "09-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "سخان قدرته 7 وات يعمل لمدة 9 ثوانٍ. احسب الطاقة المنطلقة.",
+        "lang": "ar",
+        "reference": "E = Pt; 7 × 9 = 63 J",
+        "text": "E = Pt\n7 × 9 = 65 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 63, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "09-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "A heater produces 9 W for 2 seconds. Find the energy released.",
+        "lang": "en",
+        "reference": "E = Pt; 9 × 2 = 18 J",
+        "text": "E = Pt\nE = 9 × 2",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 18, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "10-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "موجة ترددها 8 هرتز وطولها الموجي 2 متر. احسب سرعتها.",
+        "lang": "ar",
+        "reference": "v = fλ; 8 × 2 = 16 m/s",
+        "text": "v = fλ\n8 × 2 = 16 Hz",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 16, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "09-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "سخان قدرته 11 وات يعمل لمدة 3 ثوانٍ. احسب الطاقة المنطلقة.",
+        "lang": "ar",
+        "reference": "E = Pt; 11 × 3 = 33 J",
+        "text": "E = Pt\n11 × 3\nالإجابة النهائية: 33 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 33, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "02-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "مقاومة قيمتها 5 أوم يمر بها تيار 4 أمبير. احسب فرق الجهد.",
+        "lang": "ar",
+        "reference": "V = RI; 5 × 4 = 20 V",
+        "text": "V = RI\nV = 5 × 4",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 20, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "جسم كتلته 11 كجم يتحرك بسرعة 2 م/ث. احسب مقدار كمية التحرك.",
+        "lang": "ar",
+        "reference": "p = mv; 11 × 2 = 22 kg·m/s",
+        "text": "11 + 2 = 13 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 22, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-05",
+      "kind": "partial",
+      "input": {
+        "question": "A device draws 6 A at 6 V. Calculate its electrical power.",
+        "lang": "en",
+        "reference": "P = VI; 6 × 6 = 36 W",
+        "text": "36 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 36, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "04-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "تتحرك سيارة بسرعة ثابتة 16 م/ث لمدة 2 ثوانٍ. احسب المسافة.",
+        "lang": "ar",
+        "reference": "d = vt; 16 × 2 = 32 m",
+        "text": "16 + 2 = 18 s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 32, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-06",
+      "kind": "partial",
+      "input": {
+        "question": "جهاز يعمل عند جهد 8 فولت ويمر به تيار 7 أمبير. احسب قدرته.",
+        "lang": "ar",
+        "reference": "P = VI; 8 × 7 = 56 W",
+        "text": "P = VI\nP = 56",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 56, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "06-05",
+      "kind": "partial",
+      "input": {
+        "question": "عينة مقدارها 9 مول من مادة كتلتها المولية 8 جم/مول. احسب كتلتها.",
+        "lang": "ar",
+        "reference": "m = nM; 9 × 8 = 72 g",
+        "text": "72 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 72, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "02-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "مقاومة قيمتها 10 أوم يمر بها تيار 6 أمبير. احسب فرق الجهد.",
+        "lang": "ar",
+        "reference": "V = RI; 10 × 6 = 60 V",
+        "text": "10 + 6 = 16 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 60, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "03-06",
+      "kind": "partial",
+      "input": {
+        "question": "قوة ثابتة مقدارها 19 نيوتن تحرك صندوقًا مسافة 3 متر في اتجاهها. احسب الشغل.",
+        "lang": "ar",
+        "reference": "W = Fd; 19 × 3 = 57 J",
+        "text": "W = Fd\nW = 57",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 57, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "01-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "عربة كتلتها 4 كجم تتحرك بعجلة 3 م/ث². احسب محصلة القوة.",
+        "lang": "ar",
+        "reference": "F = ma; 4 × 3 = 12 N",
+        "text": "F = ma\n4 × 3\nالإجابة النهائية: 12 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 12, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "06-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "A sample contains 7 mol of a substance with molar mass 7 g/mol. Calculate its mass.",
+        "lang": "en",
+        "reference": "m = nM; 7 × 7 = 49 g",
+        "text": "53 mol",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 49, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08-06",
+      "kind": "partial",
+      "input": {
+        "question": "A body of mass 17 kg moves at 5 m/s. Find its momentum magnitude.",
+        "lang": "en",
+        "reference": "p = mv; 17 × 5 = 85 kg·m/s",
+        "text": "p = mv\np = 85",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 85, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "10-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "A wave has frequency 10 Hz and wavelength 3 m. Find its speed.",
+        "lang": "en",
+        "reference": "v = fλ; 10 × 3 = 30 m/s",
+        "text": "v = fλ\n10 × 3 = 32 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 30, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "09-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "A heater produces 14 W for 4 seconds. Find the energy released.",
+        "lang": "en",
+        "reference": "E = Pt; 14 × 4 = 56 J",
+        "text": "14 + 4 = 18 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 56, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "A body of mass 13 kg moves at 3 m/s. Find its momentum magnitude.",
+        "lang": "en",
+        "reference": "p = mv; 13 × 3 = 39 kg·m/s",
+        "text": "43 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 39, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "06-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "عينة مقدارها 19 مول من مادة كتلتها المولية 5 جم/مول. احسب كتلتها.",
+        "lang": "ar",
+        "reference": "m = nM; 19 × 5 = 95 g",
+        "text": "m = nM\n19 × 5\nالإجابة النهائية: 95 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 95, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "05-02",
+      "kind": "complete",
+      "input": {
+        "question": "جهاز يعمل عند جهد 17 فولت ويمر به تيار 3 أمبير. احسب قدرته.",
+        "lang": "ar",
+        "reference": "P = VI; 17 × 3 = 51 W",
+        "text": "P = VI; P = 3 * 17 = 51 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 51, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "04-06",
+      "kind": "partial",
+      "input": {
+        "question": "A car moves at 5 m/s for 5 s. Find the distance travelled.",
+        "lang": "en",
+        "reference": "d = vt; 5 × 5 = 25 m",
+        "text": "d = vt\nd = 25",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 25, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "07-06",
+      "kind": "partial",
+      "input": {
+        "question": "يمر تيار شدته 14 أمبير لمدة 3 ثوانٍ. احسب الشحنة المنقولة.",
+        "lang": "ar",
+        "reference": "Q = It; 14 × 3 = 42 C",
+        "text": "Q = It\nQ = 42",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 42, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "03-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "قوة ثابتة مقدارها 15 نيوتن تحرك صندوقًا مسافة 9 متر في اتجاهها. احسب الشغل.",
+        "lang": "ar",
+        "reference": "W = Fd; 15 × 9 = 135 J",
+        "text": "139 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 135, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "07-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "A conductor carries 8 A for 8 seconds. Calculate the charge transferred.",
+        "lang": "en",
+        "reference": "Q = It; 8 × 8 = 64 C",
+        "text": "8 + 8 = 16 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 64, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "A device draws 8 A at 10 V. Calculate its electrical power.",
+        "lang": "en",
+        "reference": "P = VI; 10 × 8 = 80 W",
+        "text": "P = VI\n10 × 8 = 80 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 80, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "10-01",
+      "kind": "complete",
+      "input": {
+        "question": "A wave has frequency 13 Hz and wavelength 4 m. Find its speed.",
+        "lang": "en",
+        "reference": "v = fλ; 13 × 4 = 52 m/s",
+        "text": "v = fλ\n13 × 4 = 52 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 52, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "05-01",
+      "kind": "complete",
+      "input": {
+        "question": "A device draws 2 A at 15 V. Calculate its electrical power.",
+        "lang": "en",
+        "reference": "P = VI; 15 × 2 = 30 W",
+        "text": "P = VI\n15 × 2 = 30 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 30, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "02-02",
+      "kind": "complete",
+      "input": {
+        "question": "A resistor of 8 Ω carries 5 A. Find the voltage across it.",
+        "lang": "en",
+        "reference": "V = RI; 8 × 5 = 40 V",
+        "text": "V = RI; V = 5 * 8 = 40 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 40, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "02-06",
+      "kind": "partial",
+      "input": {
+        "question": "A resistor of 16 Ω carries 9 A. Find the voltage across it.",
+        "lang": "en",
+        "reference": "V = RI; 16 × 9 = 144 V",
+        "text": "V = RI\nV = 144",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 144, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "01-02",
+      "kind": "complete",
+      "input": {
+        "question": "عربة كتلتها 5 كجم تتحرك بعجلة 3 م/ث². احسب محصلة القوة.",
+        "lang": "ar",
+        "reference": "F = ma; 5 × 3 = 15 N",
+        "text": "F = ma; F = 3 * 5 = 15 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 15, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "07-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "يمر تيار شدته 5 أمبير لمدة 7 ثوانٍ. احسب الشحنة المنقولة.",
+        "lang": "ar",
+        "reference": "Q = It; 5 × 7 = 35 C",
+        "text": "Q = It\n5 × 7\nالإجابة النهائية: 35 C",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 35, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "08-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "جسم كتلته 6 كجم يتحرك بسرعة 8 م/ث. احسب مقدار كمية التحرك.",
+        "lang": "ar",
+        "reference": "p = mv; 6 × 8 = 48 kg·m/s",
+        "text": "p = mv\np = 6 × 8",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 48, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "03-05",
+      "kind": "partial",
+      "input": {
+        "question": "A constant force of 17 N moves a box 2 m in the force direction. Find the work done.",
+        "lang": "en",
+        "reference": "W = Fd; 17 × 2 = 34 J",
+        "text": "34 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 34, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-01",
+      "kind": "complete",
+      "input": {
+        "question": "A cart of mass 3 kg accelerates at 2 m/s². Find the net force.",
+        "lang": "en",
+        "reference": "F = ma; 3 × 2 = 6 N",
+        "text": "F = ma\n3 × 2 = 6 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 6, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "06-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "عينة مقدارها 13 مول من مادة كتلتها المولية 2 جم/مول. احسب كتلتها.",
+        "lang": "ar",
+        "reference": "m = nM; 13 × 2 = 26 g",
+        "text": "m = nM\n13 × 2 = 26 mol",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 26, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "04-01",
+      "kind": "complete",
+      "input": {
+        "question": "A car moves at 12 m/s for 8 s. Find the distance travelled.",
+        "lang": "en",
+        "reference": "d = vt; 12 × 8 = 96 m",
+        "text": "d = vt\n12 × 8 = 96 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 96, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "08-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "A body of mass 4 kg moves at 7 m/s. Find its momentum magnitude.",
+        "lang": "en",
+        "reference": "p = mv; 4 × 7 = 28 kg·m/s",
+        "text": "p = mv\n4 × 7 = 30 kg·m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 28, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "08-02",
+      "kind": "complete",
+      "input": {
+        "question": "A body of mass 9 kg moves at 9 m/s. Find its momentum magnitude.",
+        "lang": "en",
+        "reference": "p = mv; 9 × 9 = 81 kg·m/s",
+        "text": "p = mv; p = 9 * 9 = 81 kg·m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 81, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "07-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "A conductor carries 3 A for 6 seconds. Calculate the charge transferred.",
+        "lang": "en",
+        "reference": "Q = It; 3 × 6 = 18 C",
+        "text": "Q = It\nQ = 3 × 6",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 18, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "04-02",
+      "kind": "complete",
+      "input": {
+        "question": "A car moves at 14 m/s for 9 s. Find the distance travelled.",
+        "lang": "en",
+        "reference": "d = vt; 14 × 9 = 126 m",
+        "text": "d = vt; d = 9 * 14 = 126 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 126, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "A cart of mass 15 kg accelerates at 8 m/s². Find the net force.",
+        "lang": "en",
+        "reference": "F = ma; 15 × 8 = 120 N",
+        "text": "F = ma\n15 × 8 = 120 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 120, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "06-02",
+      "kind": "complete",
+      "input": {
+        "question": "A sample contains 3 mol of a substance with molar mass 5 g/mol. Calculate its mass.",
+        "lang": "en",
+        "reference": "m = nM; 3 × 5 = 15 g",
+        "text": "m = nM; m = 5 * 3 = 15 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 15, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "03-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "A constant force of 8 N moves a box 6 m in the force direction. Find the work done.",
+        "lang": "en",
+        "reference": "W = Fd; 8 × 6 = 48 J",
+        "text": "W = Fd\nW = 8 × 6",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 8 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 48, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "06-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "عينة مقدارها 17 مول من مادة كتلتها المولية 4 جم/مول. احسب كتلتها.",
+        "lang": "ar",
+        "reference": "m = nM; 17 × 4 = 68 g",
+        "text": "m = nM\nm = 17 × 4",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 68, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "جهاز يعمل عند جهد 12 فولت ويمر به تيار 9 أمبير. احسب قدرته.",
+        "lang": "ar",
+        "reference": "P = VI; 12 × 9 = 108 W",
+        "text": "P = VI\n12 × 9 = 110 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 108, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "10-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "موجة ترددها 17 هرتز وطولها الموجي 6 متر. احسب سرعتها.",
+        "lang": "ar",
+        "reference": "v = fλ; 17 × 6 = 102 m/s",
+        "text": "17 + 6 = 23 Hz",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 102, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "09-06",
+      "kind": "partial",
+      "input": {
+        "question": "سخان قدرته 3 وات يعمل لمدة 7 ثوانٍ. احسب الطاقة المنطلقة.",
+        "lang": "ar",
+        "reference": "E = Pt; 3 × 7 = 21 J",
+        "text": "E = Pt\nE = 21",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 21, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "04-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "A car moves at 18 m/s for 3 s. Find the distance travelled.",
+        "lang": "en",
+        "reference": "d = vt; 18 × 3 = 54 m",
+        "text": "58 s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 54, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "10-05",
+      "kind": "partial",
+      "input": {
+        "question": "موجة ترددها 4 هرتز وطولها الموجي 8 متر. احسب سرعتها.",
+        "lang": "ar",
+        "reference": "v = fλ; 4 × 8 = 32 m/s",
+        "text": "32 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 32, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "10-02",
+      "kind": "complete",
+      "input": {
+        "question": "A wave has frequency 15 Hz and wavelength 5 m. Find its speed.",
+        "lang": "en",
+        "reference": "v = fλ; 15 × 5 = 75 m/s",
+        "text": "v = fλ; v = 5 * 15 = 75 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 15 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 75, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "07-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "A conductor carries 16 A for 4 seconds. Calculate the charge transferred.",
+        "lang": "en",
+        "reference": "Q = It; 16 × 4 = 64 C",
+        "text": "Q = It\n16 × 4 = 64 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 64, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "04-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "تتحرك سيارة بسرعة ثابتة 13 م/ث لمدة 9 ثوانٍ. احسب المسافة.",
+        "lang": "ar",
+        "reference": "d = vt; 13 × 9 = 117 m",
+        "text": "d = vt\n13 × 9\nالإجابة النهائية: 117 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 117, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "02-05",
+      "kind": "partial",
+      "input": {
+        "question": "مقاومة قيمتها 14 أوم يمر بها تيار 8 أمبير. احسب فرق الجهد.",
+        "lang": "ar",
+        "reference": "V = RI; 14 × 8 = 112 V",
+        "text": "112 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 112, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "عربة كتلتها 17 كجم تتحرك بعجلة 9 م/ث². احسب محصلة القوة.",
+        "lang": "ar",
+        "reference": "F = ma; 17 × 9 = 153 N",
+        "text": "F = ma\n17 × 9 = 155 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 153, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "04-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "تتحرك سيارة بسرعة ثابتة 11 م/ث لمدة 8 ثوانٍ. احسب المسافة.",
+        "lang": "ar",
+        "reference": "d = vt; 11 × 8 = 88 m",
+        "text": "d = vt\nd = 11 × 8",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 88, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "02-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "مقاومة قيمتها 18 أوم يمر بها تيار 2 أمبير. احسب فرق الجهد.",
+        "lang": "ar",
+        "reference": "V = RI; 18 × 2 = 36 V",
+        "text": "V = RI\n18 × 2 = 36 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 36, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "02-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "A resistor of 3 Ω carries 3 A. Find the voltage across it.",
+        "lang": "en",
+        "reference": "V = RI; 3 × 3 = 9 V",
+        "text": "V = RI\n3 × 3 = 11 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 9, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "06-01",
+      "kind": "complete",
+      "input": {
+        "question": "A sample contains 18 mol of a substance with molar mass 4 g/mol. Calculate its mass.",
+        "lang": "en",
+        "reference": "m = nM; 18 × 4 = 72 g",
+        "text": "m = nM\n18 × 4 = 72 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 72, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "10-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "موجة ترددها 12 هرتز وطولها الموجي 4 متر. احسب سرعتها.",
+        "lang": "ar",
+        "reference": "v = fλ; 12 × 4 = 48 m/s",
+        "text": "v = fλ\nv = 12 × 4",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 48, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "05-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "جهاز يعمل عند جهد 16 فولت ويمر به تيار 3 أمبير. احسب قدرته.",
+        "lang": "ar",
+        "reference": "P = VI; 16 × 3 = 48 W",
+        "text": "P = VI\n16 × 3\nالإجابة النهائية: 48 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 48, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "07-05",
+      "kind": "partial",
+      "input": {
+        "question": "A conductor carries 12 A for 2 seconds. Calculate the charge transferred.",
+        "lang": "en",
+        "reference": "Q = It; 12 × 2 = 24 C",
+        "text": "24 C",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 24, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-09",
+      "kind": "unfinished",
+      "input": {
+        "question": "A cart of mass 19 kg accelerates at 2 m/s². Find the net force.",
+        "lang": "en",
+        "reference": "F = ma; 19 × 2 = 38 N",
+        "text": "F = ma\nF = 19 × 2",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 38, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "08-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "جسم كتلته 19 كجم يتحرك بسرعة 6 م/ث. احسب مقدار كمية التحرك.",
+        "lang": "ar",
+        "reference": "p = mv; 19 × 6 = 114 kg·m/s",
+        "text": "p = mv\n19 × 6 = 114 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation p = mv or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 114, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is kg·m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "07-01",
+      "kind": "complete",
+      "input": {
+        "question": "A conductor carries 4 A for 6 seconds. Calculate the charge transferred.",
+        "lang": "en",
+        "reference": "Q = It; 4 × 6 = 24 C",
+        "text": "Q = It\n4 × 6 = 24 C",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 24, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "03-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "A constant force of 4 N moves a box 4 m in the force direction. Find the work done.",
+        "lang": "en",
+        "reference": "W = Fd; 4 × 4 = 16 J",
+        "text": "W = Fd\n4 × 4 = 16 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 16, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "03-02",
+      "kind": "complete",
+      "input": {
+        "question": "قوة ثابتة مقدارها 11 نيوتن تحرك صندوقًا مسافة 7 متر في اتجاهها. احسب الشغل.",
+        "lang": "ar",
+        "reference": "W = Fd; 11 × 7 = 77 J",
+        "text": "W = Fd; W = 7 * 11 = 77 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 77, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "09-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "سخان قدرته 16 وات يعمل لمدة 5 ثوانٍ. احسب الطاقة المنطلقة.",
+        "lang": "ar",
+        "reference": "E = Pt; 16 × 5 = 80 J",
+        "text": "84 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 80, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "10-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "A wave has frequency 19 Hz and wavelength 7 m. Find its speed.",
+        "lang": "en",
+        "reference": "v = fλ; 19 × 7 = 133 m/s",
+        "text": "137 Hz",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 133, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "02-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "مقاومة قيمتها 7 أوم يمر بها تيار 5 أمبير. احسب فرق الجهد.",
+        "lang": "ar",
+        "reference": "V = RI; 7 × 5 = 35 V",
+        "text": "V = RI\n7 × 5\nالإجابة النهائية: 35 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation V = RI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 35, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is V, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "10-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "موجة ترددها 14 هرتز وطولها الموجي 5 متر. احسب سرعتها.",
+        "lang": "ar",
+        "reference": "v = fλ; 14 × 5 = 70 m/s",
+        "text": "v = fλ\n14 × 5\nالإجابة النهائية: 70 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = fλ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 14 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 70, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "03-10",
+      "kind": "Arabic wording",
+      "input": {
+        "question": "قوة ثابتة مقدارها 10 نيوتن تحرك صندوقًا مسافة 7 متر في اتجاهها. احسب الشغل.",
+        "lang": "ar",
+        "reference": "W = Fd; 10 × 7 = 70 J",
+        "text": "W = Fd\n10 × 7\nالإجابة النهائية: 70 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 70, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "07-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "يمر تيار شدته 10 أمبير لمدة 9 ثوانٍ. احسب الشحنة المنقولة.",
+        "lang": "ar",
+        "reference": "Q = It; 10 × 9 = 90 C",
+        "text": "94 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 90, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "07-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "يمر تيار شدته 18 أمبير لمدة 5 ثوانٍ. احسب الشحنة المنقولة.",
+        "lang": "ar",
+        "reference": "Q = It; 18 × 5 = 90 C",
+        "text": "Q = It\n18 × 5 = 92 C",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 90, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "04-05",
+      "kind": "partial",
+      "input": {
+        "question": "تتحرك سيارة بسرعة ثابتة 3 م/ث لمدة 4 ثوانٍ. احسب المسافة.",
+        "lang": "ar",
+        "reference": "d = vt; 3 × 4 = 12 m",
+        "text": "12 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 3 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 12, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "09-01",
+      "kind": "complete",
+      "input": {
+        "question": "A heater produces 10 W for 2 seconds. Find the energy released.",
+        "lang": "en",
+        "reference": "E = Pt; 10 × 2 = 20 J",
+        "text": "E = Pt\n10 × 2 = 20 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 10 × 2 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 20, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "06-06",
+      "kind": "partial",
+      "input": {
+        "question": "A sample contains 11 mol of a substance with molar mass 9 g/mol. Calculate its mass.",
+        "lang": "en",
+        "reference": "m = nM; 11 × 9 = 99 g",
+        "text": "m = nM\nm = 99",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 9 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 99, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "07-02",
+      "kind": "complete",
+      "input": {
+        "question": "يمر تيار شدته 6 أمبير لمدة 7 ثوانٍ. احسب الشحنة المنقولة.",
+        "lang": "ar",
+        "reference": "Q = It; 6 × 7 = 42 C",
+        "text": "Q = It; Q = 7 * 6 = 42 C",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Q = It or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 42, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is C, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "04-07",
+      "kind": "wrong unit",
+      "input": {
+        "question": "تتحرك سيارة بسرعة ثابتة 7 م/ث لمدة 6 ثوانٍ. احسب المسافة.",
+        "lang": "ar",
+        "reference": "d = vt; 7 × 6 = 42 m",
+        "text": "d = vt\n7 × 6 = 42 s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation d = vt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 42, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "03-08",
+      "kind": "arithmetic",
+      "input": {
+        "question": "قوة ثابتة مقدارها 6 نيوتن تحرك صندوقًا مسافة 5 متر في اتجاهها. احسب الشغل.",
+        "lang": "ar",
+        "reference": "W = Fd; 6 × 5 = 30 J",
+        "text": "W = Fd\n6 × 5 = 32 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 6 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 30, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "03-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "A constant force of 13 N moves a box 8 m in the force direction. Find the work done.",
+        "lang": "en",
+        "reference": "W = Fd; 13 × 8 = 104 J",
+        "text": "13 + 8 = 21 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 8 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 104, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "06-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "عينة مقدارها 5 مول من مادة كتلتها المولية 6 جم/مول. احسب كتلتها.",
+        "lang": "ar",
+        "reference": "m = nM; 5 × 6 = 30 g",
+        "text": "5 + 6 = 11 mol",
+        "criteria": [
+          {
+            "label": "State the symbolic relation m = nM or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 5 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 30, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is g, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "01-05",
+      "kind": "partial",
+      "input": {
+        "question": "A cart of mass 11 kg accelerates at 6 m/s². Find the net force.",
+        "lang": "en",
+        "reference": "F = ma; 11 × 6 = 66 N",
+        "text": "66 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 11 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 66, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-03",
+      "kind": "incorrect",
+      "input": {
+        "question": "A cart of mass 7 kg accelerates at 4 m/s². Find the net force.",
+        "lang": "en",
+        "reference": "F = ma; 7 × 4 = 28 N",
+        "text": "7 + 4 = 11 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 7 × 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 28, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "03-01",
+      "kind": "complete",
+      "input": {
+        "question": "A constant force of 9 N moves a box 6 m in the force direction. Find the work done.",
+        "lang": "en",
+        "reference": "W = Fd; 9 × 6 = 54 J",
+        "text": "W = Fd\n9 × 6 = 54 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation W = Fd or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 9 × 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 54, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "01-06",
+      "kind": "partial",
+      "input": {
+        "question": "عربة كتلتها 13 كجم تتحرك بعجلة 7 م/ث². احسب محصلة القوة.",
+        "lang": "ar",
+        "reference": "F = ma; 13 × 7 = 91 N",
+        "text": "F = ma\nF = 91",
+        "criteria": [
+          {
+            "label": "State the symbolic relation F = ma or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 13 × 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 91, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is N, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "09-02",
+      "kind": "complete",
+      "input": {
+        "question": "سخان قدرته 12 وات يعمل لمدة 3 ثوانٍ. احسب الطاقة المنطلقة.",
+        "lang": "ar",
+        "reference": "E = Pt; 12 × 3 = 36 J",
+        "text": "E = Pt; E = 3 * 12 = 36 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E = Pt or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 × 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 36, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "05-04",
+      "kind": "incorrect",
+      "input": {
+        "question": "جهاز يعمل عند جهد 4 فولت ويمر به تيار 5 أمبير. احسب قدرته.",
+        "lang": "ar",
+        "reference": "P = VI; 4 × 5 = 20 W",
+        "text": "24 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = VI or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 4 × 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 20, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is W, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "id": "new-6-3",
+      "input": {
+        "question": "بطارية توفر 21 جول ويفقد منها 5 جول. احسب الطاقة المفيدة.",
+        "lang": "ar",
+        "reference": "E_out = E_in − E_lost; 21 − 5 = 16 J",
+        "text": "E_out = E_in − E_lost\n21 − 5 = 17 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 21 − 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 16, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-4-6",
+      "input": {
+        "question": "How many moles are in 90 g at 6 g/mol?",
+        "lang": "en",
+        "reference": "n = m/M; 90 / 6 = 15 mol",
+        "text": "90 + 6 = 96 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 90 / 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 15, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-3-5",
+      "input": {
+        "question": "Calculate the pressure for 48 N distributed on 4 m².",
+        "lang": "en",
+        "reference": "P = F/A; 48 / 4 = 12 Pa",
+        "text": "P = F/A\n48 / 4",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 48 / 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 12, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-1-2",
+      "input": {
+        "question": "يقطع عدّاء مسافة 20 متر في 4 ثانية. احسب متوسط السرعة.",
+        "lang": "ar",
+        "reference": "v = d/t; 20 / 4 = 5 m/s",
+        "text": "v = d/t\n20 / 4 = 5 s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 20 / 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 5, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-3-2",
+      "input": {
+        "question": "احسب ضغط قوة 54 نيوتن على مساحة 6 متر مربع.",
+        "lang": "ar",
+        "reference": "P = F/A; 54 / 6 = 9 Pa",
+        "text": "P = F/A\n54 / 6 = 9 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 54 / 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 9, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-2-2",
+      "input": {
+        "question": "What is the current through a 5 Ω resistor at 35 V?",
+        "lang": "en",
+        "reference": "I = V/R; 35 / 5 = 7 A",
+        "text": "I = V/R\n35 / 5 = 7 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 35 / 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 7, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-4-4",
+      "input": {
+        "question": "How many moles are in 52 g at 4 g/mol?",
+        "lang": "en",
+        "reference": "n = m/M; 52 / 4 = 13 mol",
+        "text": "13",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 52 / 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 13, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-3-4",
+      "input": {
+        "question": "احسب ضغط قوة 33 نيوتن على مساحة 3 متر مربع.",
+        "lang": "ar",
+        "reference": "P = F/A; 33 / 3 = 11 Pa",
+        "text": "11",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 33 / 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 11, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-1-4",
+      "input": {
+        "question": "يقطع عدّاء مسافة 42 متر في 6 ثانية. احسب متوسط السرعة.",
+        "lang": "ar",
+        "reference": "v = d/t; 42 / 6 = 7 m/s",
+        "text": "7",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 42 / 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 7, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-5-5",
+      "input": {
+        "question": "A car increases speed from 6 m/s to 22 m/s. Find the change in speed.",
+        "lang": "en",
+        "reference": "Δv = v₂ − v₁; 22 − 6 = 16 m/s",
+        "text": "Δv = v₂ − v₁\n22 − 6",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 22 − 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 16, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-6-6",
+      "input": {
+        "question": "A battery supplies 22 J of energy. 3 J are lost. Find the useful energy.",
+        "lang": "en",
+        "reference": "E_out = E_in − E_lost; 22 − 3 = 19 J",
+        "text": "22 + 3 = 25 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 22 − 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 19, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-3-3",
+      "input": {
+        "question": "Calculate the pressure for 70 N distributed on 7 m².",
+        "lang": "en",
+        "reference": "P = F/A; 70 / 7 = 10 Pa",
+        "text": "P = F/A\n70 / 7 = 11 Pa",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 70 / 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 10, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-3-6",
+      "input": {
+        "question": "احسب ضغط قوة 65 نيوتن على مساحة 5 متر مربع.",
+        "lang": "ar",
+        "reference": "P = F/A; 65 / 5 = 13 Pa",
+        "text": "65 + 5 = 70 N",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 65 / 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 13, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-5-4",
+      "input": {
+        "question": "زادت سرعة سيارة من 5 م/ث إلى 20 م/ث. احسب التغير في السرعة.",
+        "lang": "ar",
+        "reference": "Δv = v₂ − v₁; 20 − 5 = 15 m/s",
+        "text": "15",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 20 − 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 15, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-1-5",
+      "input": {
+        "question": "A runner covers 56 m in 7 s. Find average speed.",
+        "lang": "en",
+        "reference": "v = d/t; 56 / 7 = 8 m/s",
+        "text": "v = d/t\n56 / 7",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 56 / 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 8, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-4-1",
+      "input": {
+        "question": "ما عدد مولات عينة كتلتها 60 جرام وكتلتها المولية 6 جرام لكل مول؟",
+        "lang": "ar",
+        "reference": "n = m/M; 60 / 6 = 10 mol",
+        "text": "n = m/M; 60 / 6 = 10 mol",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 60 / 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 10, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    },
+    {
+      "id": "new-4-5",
+      "input": {
+        "question": "ما عدد مولات عينة كتلتها 70 جرام وكتلتها المولية 5 جرام لكل مول؟",
+        "lang": "ar",
+        "reference": "n = m/M; 70 / 5 = 14 mol",
+        "text": "n = m/M\n70 / 5",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 70 / 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 14, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-2-5",
+      "input": {
+        "question": "احسب التيار المار في مقاومة 3 أوم عند جهد 30 فولت.",
+        "lang": "ar",
+        "reference": "I = V/R; 30 / 3 = 10 A",
+        "text": "I = V/R\n30 / 3",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 30 / 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 10, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-1-3",
+      "input": {
+        "question": "A runner covers 30 m in 5 s. Find average speed.",
+        "lang": "en",
+        "reference": "v = d/t; 30 / 5 = 6 m/s",
+        "text": "v = d/t\n30 / 5 = 7 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 30 / 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 6, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-2-4",
+      "input": {
+        "question": "What is the current through a 7 Ω resistor at 63 V?",
+        "lang": "en",
+        "reference": "I = V/R; 63 / 7 = 9 A",
+        "text": "9",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 63 / 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 9, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-2-3",
+      "input": {
+        "question": "احسب التيار المار في مقاومة 6 أوم عند جهد 48 فولت.",
+        "lang": "ar",
+        "reference": "I = V/R; 48 / 6 = 8 A",
+        "text": "I = V/R\n48 / 6 = 9 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 48 / 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 8, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-5-1",
+      "input": {
+        "question": "A car increases speed from 7 m/s to 19 m/s. Find the change in speed.",
+        "lang": "en",
+        "reference": "Δv = v₂ − v₁; 19 − 7 = 12 m/s",
+        "text": "Δv = v₂ − v₁; 19 − 7 = 12 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 − 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 12, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    },
+    {
+      "id": "new-4-2",
+      "input": {
+        "question": "How many moles are in 77 g at 7 g/mol?",
+        "lang": "en",
+        "reference": "n = m/M; 77 / 7 = 11 mol",
+        "text": "n = m/M\n77 / 7 = 11 g",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 77 / 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 11, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-2-6",
+      "input": {
+        "question": "What is the current through a 4 Ω resistor at 44 V?",
+        "lang": "en",
+        "reference": "I = V/R; 44 / 4 = 11 A",
+        "text": "44 + 4 = 48 V",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 44 / 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 11, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-5-3",
+      "input": {
+        "question": "A car increases speed from 4 m/s to 18 m/s. Find the change in speed.",
+        "lang": "en",
+        "reference": "Δv = v₂ − v₁; 18 − 4 = 14 m/s",
+        "text": "Δv = v₂ − v₁\n18 − 4 = 15 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 18 − 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 14, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-6-5",
+      "input": {
+        "question": "بطارية توفر 25 جول ويفقد منها 7 جول. احسب الطاقة المفيدة.",
+        "lang": "ar",
+        "reference": "E_out = E_in − E_lost; 25 − 7 = 18 J",
+        "text": "E_out = E_in − E_lost\n25 − 7",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 25 − 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 18, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "kind": "setup"
+    },
+    {
+      "id": "new-6-4",
+      "input": {
+        "question": "A battery supplies 23 J of energy. 6 J are lost. Find the useful energy.",
+        "lang": "en",
+        "reference": "E_out = E_in − E_lost; 23 − 6 = 17 J",
+        "text": "17",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 23 − 6 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 17, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "kind": "number only"
+    },
+    {
+      "id": "new-6-1",
+      "input": {
+        "question": "بطارية توفر 17 جول ويفقد منها 3 جول. احسب الطاقة المفيدة.",
+        "lang": "ar",
+        "reference": "E_out = E_in − E_lost; 17 − 3 = 14 J",
+        "text": "E_out = E_in − E_lost; 17 − 3 = 14 J",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 17 − 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 14, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    },
+    {
+      "id": "new-6-2",
+      "input": {
+        "question": "A battery supplies 19 J of energy. 4 J are lost. Find the useful energy.",
+        "lang": "en",
+        "reference": "E_out = E_in − E_lost; 19 − 4 = 15 J",
+        "text": "E_out = E_in − E_lost\n19 − 4 = 15 W",
+        "criteria": [
+          {
+            "label": "State the symbolic relation E_out = E_in − E_lost or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 19 − 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 15, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is J, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-3-1",
+      "input": {
+        "question": "Calculate the pressure for 40 N distributed on 5 m².",
+        "lang": "en",
+        "reference": "P = F/A; 40 / 5 = 8 Pa",
+        "text": "P = F/A; 40 / 5 = 8 Pa",
+        "criteria": [
+          {
+            "label": "State the symbolic relation P = F/A or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 40 / 5 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 8, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is Pa, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    },
+    {
+      "id": "new-5-2",
+      "input": {
+        "question": "زادت سرعة سيارة من 3 م/ث إلى 16 م/ث. احسب التغير في السرعة.",
+        "lang": "ar",
+        "reference": "Δv = v₂ − v₁; 16 − 3 = 13 m/s",
+        "text": "Δv = v₂ − v₁\n16 − 3 = 13 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 16 − 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 13, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "kind": "wrong unit"
+    },
+    {
+      "id": "new-4-3",
+      "input": {
+        "question": "ما عدد مولات عينة كتلتها 36 جرام وكتلتها المولية 3 جرام لكل مول؟",
+        "lang": "ar",
+        "reference": "n = m/M; 36 / 3 = 12 mol",
+        "text": "n = m/M\n36 / 3 = 13 mol",
+        "criteria": [
+          {
+            "label": "State the symbolic relation n = m/M or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 36 / 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 12, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is mol, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "kind": "arithmetic"
+    },
+    {
+      "id": "new-1-1",
+      "input": {
+        "question": "A runner covers 12 m in 3 s. Find average speed.",
+        "lang": "en",
+        "reference": "v = d/t; 12 / 3 = 4 m/s",
+        "text": "v = d/t; 12 / 3 = 4 m/s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 12 / 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 4, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    },
+    {
+      "id": "new-1-6",
+      "input": {
+        "question": "يقطع عدّاء مسافة 27 متر في 3 ثانية. احسب متوسط السرعة.",
+        "lang": "ar",
+        "reference": "v = d/t; 27 / 3 = 9 m/s",
+        "text": "27 + 3 = 30 s",
+        "criteria": [
+          {
+            "label": "State the symbolic relation v = d/t or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 27 / 3 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 9, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-5-6",
+      "input": {
+        "question": "زادت سرعة سيارة من 7 م/ث إلى 24 م/ث. احسب التغير في السرعة.",
+        "lang": "ar",
+        "reference": "Δv = v₂ − v₁; 24 − 7 = 17 m/s",
+        "text": "24 + 7 = 31 m",
+        "criteria": [
+          {
+            "label": "State the symbolic relation Δv = v₂ − v₁ or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 24 − 7 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 17, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is m/s, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "incorrect"
+    },
+    {
+      "id": "new-2-1",
+      "input": {
+        "question": "احسب التيار المار في مقاومة 4 أوم عند جهد 24 فولت.",
+        "lang": "ar",
+        "reference": "I = V/R; 24 / 4 = 6 A",
+        "text": "I = V/R; 24 / 4 = 6 A",
+        "criteria": [
+          {
+            "label": "State the symbolic relation I = V/R or an equivalent expression.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Show the numerical substitution 24 / 4 or equivalent, independently of arithmetic.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Final numerical result is 6, ignoring units.",
+            "points": 3,
+            "check": "number"
+          },
+          {
+            "label": "Final unit is A, independently of the value.",
+            "points": 2,
+            "check": "unit"
+          }
+        ]
+      },
+      "expected": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "kind": "complete"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "C8-1",
+      "input": {
+        "question": "عند ضغط غاز مثالي في وعاء مغلق وثبات درجة الحرارة، ماذا يحدث للحجم والضغط وما العلاقة الرياضية بينهما؟",
+        "text": "الحجم يصغر فيزيد الضغط، وحاصل ضربهما لا يتغير: P₁V₁ = P₂V₂.",
+        "lang": "ar",
+        "reference": "الحجم يقل. الضغط يزداد. يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+        "criteria": [
+          {
+            "label": "الحجم يقل.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "الضغط يزداد.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C5-2",
+      "input": {
+        "question": "A wave enters a medium where its speed is lower. What happens to its frequency and wavelength? Give the wave equation.",
+        "text": "The wavelength shrinks. The frequency must decrease as well.",
+        "lang": "en",
+        "reference": "Frequency stays constant. Wavelength decreases. States speed = frequency times wavelength or a rearrangement.",
+        "criteria": [
+          {
+            "label": "Frequency stays constant.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Wavelength decreases.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "States speed = frequency times wavelength or a rearrangement.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "C3-1",
+      "input": {
+        "question": "Explain how a catalyst changes activation energy, reaction rate and the equilibrium constant at fixed temperature.",
+        "text": "It gives a lower barrier path so the reaction speeds up. K stays the same.",
+        "lang": "en",
+        "reference": "Activation energy decreases. The reaction proceeds faster. The equilibrium constant stays unchanged.",
+        "criteria": [
+          {
+            "label": "Activation energy decreases.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "The reaction proceeds faster.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "The equilibrium constant stays unchanged.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C4-3",
+      "input": {
+        "question": "قارن توصيل مصباحين متماثلين على التوازي بمصدر مثالي: ما فرق الجهد على كل فرع؟ وكيف يتوزع التيار؟ وماذا يحدث للآخر إذا انقطع أحد المصباحين؟",
+        "text": "كل واحد ياخد نصف الجهد والتيار يمر كله في فرع واحد ولو انقطع تنطفئ الدائرة كلها.",
+        "lang": "ar",
+        "reference": "فرق الجهد على كل مصباح يساوي جهد المصدر. التيار يتوزع بالتساوي بين الفرعين. يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+        "criteria": [
+          {
+            "label": "فرق الجهد على كل مصباح يساوي جهد المصدر.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "التيار يتوزع بالتساوي بين الفرعين.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C6-2",
+      "input": {
+        "question": "صف حركة مقذوف عند أعلى نقطة من مسار مائل لأعلى دون مقاومة الهواء: المركبة الرأسية للسرعة، المركبة الأفقية، والعجلة.",
+        "text": "المركبة الرأسية تصبح صفر والأفقية ثابتة لكن العجلة تختفي لحظيا.",
+        "lang": "ar",
+        "reference": "مركبة السرعة الرأسية تساوي صفرًا عند القمة. المركبة الأفقية للسرعة تظل ثابتة. العجلة هي عجلة الجاذبية لأسفل.",
+        "criteria": [
+          {
+            "label": "مركبة السرعة الرأسية تساوي صفرًا عند القمة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "المركبة الأفقية للسرعة تظل ثابتة.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "العجلة هي عجلة الجاذبية لأسفل.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "C4-2",
+      "input": {
+        "question": "قارن توصيل مصباحين متماثلين على التوازي بمصدر مثالي: ما فرق الجهد على كل فرع؟ وكيف يتوزع التيار؟ وماذا يحدث للآخر إذا انقطع أحد المصباحين؟",
+        "text": "لكل مصباح نفس جهد المصدر، لكن التيار كله يمر في الأول، وإذا تعطل انطفأ الاثنان.",
+        "lang": "ar",
+        "reference": "فرق الجهد على كل مصباح يساوي جهد المصدر. التيار يتوزع بالتساوي بين الفرعين. يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+        "criteria": [
+          {
+            "label": "فرق الجهد على كل مصباح يساوي جهد المصدر.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "التيار يتوزع بالتساوي بين الفرعين.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C5-1",
+      "input": {
+        "question": "A wave enters a medium where its speed is lower. What happens to its frequency and wavelength? Give the wave equation.",
+        "text": "The source sets the frequency, which is unchanged. Since wavelength equals speed divided by frequency, crests are closer together.",
+        "lang": "en",
+        "reference": "Frequency stays constant. Wavelength decreases. States speed = frequency times wavelength or a rearrangement.",
+        "criteria": [
+          {
+            "label": "Frequency stays constant.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Wavelength decreases.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "States speed = frequency times wavelength or a rearrangement.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C3-2",
+      "input": {
+        "question": "Explain how a catalyst changes activation energy, reaction rate and the equilibrium constant at fixed temperature.",
+        "text": "The rate goes up and the energy barrier comes down, so the equilibrium constant rises too.",
+        "lang": "en",
+        "reference": "Activation energy decreases. The reaction proceeds faster. The equilibrium constant stays unchanged.",
+        "criteria": [
+          {
+            "label": "Activation energy decreases.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "The reaction proceeds faster.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "The equilibrium constant stays unchanged.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "C1-2",
+      "input": {
+        "question": "A puck slides east at 4 m/s with zero net force. Describe its acceleration, speed and direction.",
+        "text": "It continues east, but slows down because the push is gone.",
+        "lang": "en",
+        "reference": "Acceleration is zero. Speed stays constant at its initial value. Motion continues to the east.",
+        "criteria": [
+          {
+            "label": "Acceleration is zero.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Speed stays constant at its initial value.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Motion continues to the east.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "C7-3",
+      "input": {
+        "question": "For f(x) = x² − 4x, find its derivative, the stationary x-coordinate and the type of stationary point.",
+        "text": "My derivative is x − 4, so x = 4 is a maximum.",
+        "lang": "en",
+        "reference": "Derivative is 2x − 4 or equivalent. Stationary point occurs at x = 2. It is a minimum.",
+        "criteria": [
+          {
+            "label": "Derivative is 2x − 4 or equivalent.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Stationary point occurs at x = 2.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "It is a minimum.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1-3",
+      "input": {
+        "question": "A puck slides east at 4 m/s with zero net force. Describe its acceleration, speed and direction.",
+        "text": "It immediately stops and then accelerates to the west.",
+        "lang": "en",
+        "reference": "Acceleration is zero. Speed stays constant at its initial value. Motion continues to the east.",
+        "criteria": [
+          {
+            "label": "Acceleration is zero.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Speed stays constant at its initial value.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Motion continues to the east.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C2-1",
+      "input": {
+        "question": "ما الفرق بين الكتلة والوزن عند نقل جسم من الأرض إلى القمر؟ وضّح السبب.",
+        "text": "نفس كمية المادة ستبقى، أي أن الكتلة لن تتغير. وزنه هيقل لأن جاذبية القمر أضعف من الأرض.",
+        "lang": "ar",
+        "reference": "كتلة الجسم تبقى ثابتة. وزن الجسم يقل. السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+        "criteria": [
+          {
+            "label": "كتلة الجسم تبقى ثابتة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "وزن الجسم يقل.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C2-2",
+      "input": {
+        "question": "ما الفرق بين الكتلة والوزن عند نقل جسم من الأرض إلى القمر؟ وضّح السبب.",
+        "text": "الكتلة ثابتة والوزن كمان ثابت لأنهما حاجة واحدة.",
+        "lang": "ar",
+        "reference": "كتلة الجسم تبقى ثابتة. وزن الجسم يقل. السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+        "criteria": [
+          {
+            "label": "كتلة الجسم تبقى ثابتة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "وزن الجسم يقل.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C6-3",
+      "input": {
+        "question": "صف حركة مقذوف عند أعلى نقطة من مسار مائل لأعلى دون مقاومة الهواء: المركبة الرأسية للسرعة، المركبة الأفقية، والعجلة.",
+        "text": "الرأسية تزداد في القمة والأفقية تتلاشى والعجلة لأعلى.",
+        "lang": "ar",
+        "reference": "مركبة السرعة الرأسية تساوي صفرًا عند القمة. المركبة الأفقية للسرعة تظل ثابتة. العجلة هي عجلة الجاذبية لأسفل.",
+        "criteria": [
+          {
+            "label": "مركبة السرعة الرأسية تساوي صفرًا عند القمة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "المركبة الأفقية للسرعة تظل ثابتة.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "العجلة هي عجلة الجاذبية لأسفل.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C3-3",
+      "input": {
+        "question": "Explain how a catalyst changes activation energy, reaction rate and the equilibrium constant at fixed temperature.",
+        "text": "The catalyst raises the barrier and slows the reaction down. K falls.",
+        "lang": "en",
+        "reference": "Activation energy decreases. The reaction proceeds faster. The equilibrium constant stays unchanged.",
+        "criteria": [
+          {
+            "label": "Activation energy decreases.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "The reaction proceeds faster.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "The equilibrium constant stays unchanged.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C7-1",
+      "input": {
+        "question": "For f(x) = x² − 4x, find its derivative, the stationary x-coordinate and the type of stationary point.",
+        "text": "The slope is twice (x minus two), which vanishes at two. The graph has a minimum there.",
+        "lang": "en",
+        "reference": "Derivative is 2x − 4 or equivalent. Stationary point occurs at x = 2. It is a minimum.",
+        "criteria": [
+          {
+            "label": "Derivative is 2x − 4 or equivalent.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Stationary point occurs at x = 2.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "It is a minimum.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C6-1",
+      "input": {
+        "question": "صف حركة مقذوف عند أعلى نقطة من مسار مائل لأعلى دون مقاومة الهواء: المركبة الرأسية للسرعة، المركبة الأفقية، والعجلة.",
+        "text": "في القمة السرعة الرأسية لحظيا بصفر والأفقية تظل كما كانت، وتظل عجلة الجاذبية متجهة إلى أسفل.",
+        "lang": "ar",
+        "reference": "مركبة السرعة الرأسية تساوي صفرًا عند القمة. المركبة الأفقية للسرعة تظل ثابتة. العجلة هي عجلة الجاذبية لأسفل.",
+        "criteria": [
+          {
+            "label": "مركبة السرعة الرأسية تساوي صفرًا عند القمة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "المركبة الأفقية للسرعة تظل ثابتة.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "العجلة هي عجلة الجاذبية لأسفل.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C7-2",
+      "input": {
+        "question": "For f(x) = x² − 4x, find its derivative, the stationary x-coordinate and the type of stationary point.",
+        "text": "The only stationary point is at x = 2. I think it is a maximum.",
+        "lang": "en",
+        "reference": "Derivative is 2x − 4 or equivalent. Stationary point occurs at x = 2. It is a minimum.",
+        "criteria": [
+          {
+            "label": "Derivative is 2x − 4 or equivalent.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Stationary point occurs at x = 2.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "It is a minimum.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "C5-3",
+      "input": {
+        "question": "A wave enters a medium where its speed is lower. What happens to its frequency and wavelength? Give the wave equation.",
+        "text": "The frequency doubles and the wavelength increases. Speed is frequency plus wavelength.",
+        "lang": "en",
+        "reference": "Frequency stays constant. Wavelength decreases. States speed = frequency times wavelength or a rearrangement.",
+        "criteria": [
+          {
+            "label": "Frequency stays constant.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Wavelength decreases.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "States speed = frequency times wavelength or a rearrangement.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1-1",
+      "input": {
+        "question": "A puck slides east at 4 m/s with zero net force. Describe its acceleration, speed and direction.",
+        "text": "It keeps going east at the same four metres per second. Its velocity does not change, so acceleration is zero.",
+        "lang": "en",
+        "reference": "Acceleration is zero. Speed stays constant at its initial value. Motion continues to the east.",
+        "criteria": [
+          {
+            "label": "Acceleration is zero.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "Speed stays constant at its initial value.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "Motion continues to the east.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C8-3",
+      "input": {
+        "question": "عند ضغط غاز مثالي في وعاء مغلق وثبات درجة الحرارة، ماذا يحدث للحجم والضغط وما العلاقة الرياضية بينهما؟",
+        "text": "الحجم يزيد والضغط ينقص وتبقى النسبة بينهما ثابتة.",
+        "lang": "ar",
+        "reference": "الحجم يقل. الضغط يزداد. يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+        "criteria": [
+          {
+            "label": "الحجم يقل.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "الضغط يزداد.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C4-1",
+      "input": {
+        "question": "قارن توصيل مصباحين متماثلين على التوازي بمصدر مثالي: ما فرق الجهد على كل فرع؟ وكيف يتوزع التيار؟ وماذا يحدث للآخر إذا انقطع أحد المصباحين؟",
+        "text": "كل واحد يأخذ جهد البطارية كله، والتيار بالنصف بينهما. لو واحد اتحرق التاني يفضل منوّر.",
+        "lang": "ar",
+        "reference": "فرق الجهد على كل مصباح يساوي جهد المصدر. التيار يتوزع بالتساوي بين الفرعين. يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+        "criteria": [
+          {
+            "label": "فرق الجهد على كل مصباح يساوي جهد المصدر.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "التيار يتوزع بالتساوي بين الفرعين.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يظل المصباح الآخر مضيئًا عند انقطاع أحدهما.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "C2-3",
+      "input": {
+        "question": "ما الفرق بين الكتلة والوزن عند نقل جسم من الأرض إلى القمر؟ وضّح السبب.",
+        "text": "الكتلة تزيد والوزن يزيد لأن جذب القمر أقوى.",
+        "lang": "ar",
+        "reference": "كتلة الجسم تبقى ثابتة. وزن الجسم يقل. السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+        "criteria": [
+          {
+            "label": "كتلة الجسم تبقى ثابتة.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "وزن الجسم يقل.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "السبب أن عجلة الجاذبية على القمر أقل منها على الأرض.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C8-2",
+      "input": {
+        "question": "عند ضغط غاز مثالي في وعاء مغلق وثبات درجة الحرارة، ماذا يحدث للحجم والضغط وما العلاقة الرياضية بينهما؟",
+        "text": "الضغط هيزيد والحجم هيقل، لكن لا أعرف القانون.",
+        "lang": "ar",
+        "reference": "الحجم يقل. الضغط يزداد. يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+        "criteria": [
+          {
+            "label": "الحجم يقل.",
+            "points": 2,
+            "check": "model"
+          },
+          {
+            "label": "الضغط يزداد.",
+            "points": 3,
+            "check": "model"
+          },
+          {
+            "label": "يذكر أن حاصل ضرب الضغط في الحجم ثابت أو يكتب علاقة مكافئة.",
+            "points": 4,
+            "check": "model"
+          }
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        0
+      ]
+    }
+  ]
+}

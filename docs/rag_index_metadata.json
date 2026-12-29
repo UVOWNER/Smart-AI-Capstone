@@ -1,0 +1,252 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "num_chunks": 54654,
+  "dim": 384,
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "books": [
+    {
+      "subject": "Physics",
+      "book": "Serway College Physics 11th",
+      "path": "D:\\Saeed\\Materials\\Refrences\\Physics\\Serway\\Serway College Physics 11th.pdf",
+      "pages_total": 1050,
+      "pages_indexed": 1050,
+      "chunks": 5795,
+      "avg_chars_per_sample_page": 3576.9,
+      "status": "indexed"
+    },
+    {
+      "subject": "Physics",
+      "book": "Giancoli Physics 7th Ed",
+      "path": "D:\\Saeed\\Materials\\Refrences\\Physics\\Giancoli\\Giancoli - Physics (principles) (7th Ed).pdf",
+      "pages_total": 1079,
+      "pages_indexed": 1079,
+      "chunks": 5901,
+      "avg_chars_per_sample_page": 3363.1,
+      "status": "indexed"
+    },
+    {
+      "subject": "Physics",
+      "book": "Halliday Fundamentals 12th",
+      "path": "D:\\Saeed\\Materials\\Refrences\\Physics\\Haliday\\Halliday 12th edition.pdf",
+      "pages_total": 1533,
+      "pages_indexed": 1533,
+      "chunks": 8530,
+      "avg_chars_per_sample_page": 3435.3,
+      "status": "indexed"
+    },
+    {
+      "subject": "Chemistry",
+      "book": "Zumdahl Chemistry 11th",
+      "path": "D:\\Saeed\\Materials\\Refrences\\Chemistry\\Zumdahl 11th E.pdf",
+      "pages_total": 1218,
+      "pages_indexed": 1218,
+      "chunks": 6366,
+      "avg_chars_per_sample_page": 2897.2,
+      "status": "indexed"
+    },
+    {
+      "subject": "Math",
+      "book": "Stewart Calculus 9th",
+      "path": "D:\\Saeed\\Materials\\Refrences\\Math\\James Stewart Calculus\\James Stewart 9th Edition.pdf",
+      "pages_total": 1421,
+      "pages_indexed": 1421,
+      "chunks": 6031,
+      "avg_chars_per_sample_page": 2699.2,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Physics",
+      "book": "STEM LO: Physics (G10-G12)",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Physics.pdf",
+      "pages_total": 37,
+      "pages_indexed": 37,
+      "chunks": 100,
+      "avg_chars_per_sample_page": 1830.7,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Physics",
+      "book": "STEM LO: Physics (G12 2021)",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Physics (G12) (2021).pdf",
+      "pages_total": 7,
+      "pages_indexed": 7,
+      "chunks": 15,
+      "avg_chars_per_sample_page": 1309.7,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Physics",
+      "book": "STEM LO: Physics Inventory",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Physics LOs and Inventory.pdf",
+      "pages_total": 16,
+      "pages_indexed": 16,
+      "chunks": 22,
+      "avg_chars_per_sample_page": 860.7,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Chemistry",
+      "book": "STEM LO: Chemistry",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Chemistry.pdf",
+      "pages_total": 44,
+      "pages_indexed": 44,
+      "chunks": 127,
+      "avg_chars_per_sample_page": 1927.8,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Biology",
+      "book": "STEM LO: Biology",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Biology.pdf",
+      "pages_total": 43,
+      "pages_indexed": 43,
+      "chunks": 123,
+      "avg_chars_per_sample_page": 1764.6,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Math",
+      "book": "STEM LO: Mathematics",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Mathematics.pdf",
+      "pages_total": 44,
+      "pages_indexed": 44,
+      "chunks": 95,
+      "avg_chars_per_sample_page": 1487.8,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Math",
+      "book": "STEM LO: Math Inventory",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Mathematics LOs and Inventory.pdf",
+      "pages_total": 13,
+      "pages_indexed": 13,
+      "chunks": 15,
+      "avg_chars_per_sample_page": 665.5,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Mechanics",
+      "book": "STEM LO: Mechanics",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Mechanics.pdf",
+      "pages_total": 18,
+      "pages_indexed": 18,
+      "chunks": 43,
+      "avg_chars_per_sample_page": 1534.1,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Earth Science",
+      "book": "STEM LO: Earth Science",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Earth Science.pdf",
+      "pages_total": 33,
+      "pages_indexed": 33,
+      "chunks": 116,
+      "avg_chars_per_sample_page": 2391.4,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - CS",
+      "book": "STEM LO: Computer Science",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Computer Science.pdf",
+      "pages_total": 14,
+      "pages_indexed": 14,
+      "chunks": 36,
+      "avg_chars_per_sample_page": 1574.9,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Statistics",
+      "book": "STEM LO: Statistics",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Statistics.pdf",
+      "pages_total": 7,
+      "pages_indexed": 7,
+      "chunks": 15,
+      "avg_chars_per_sample_page": 1424.7,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Arabic",
+      "book": "STEM LO: Arabic (G12)",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Arabic (G12) (2020).pdf",
+      "pages": 2,
+      "status": "skipped_no_text",
+      "avg_chars": 0.0
+    },
+    {
+      "subject": "STEM LO - English",
+      "book": "STEM LO: English",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\English.pdf",
+      "pages_total": 45,
+      "pages_indexed": 45,
+      "chunks": 116,
+      "avg_chars_per_sample_page": 1652.8,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - General",
+      "book": "STEM G12 Inventory (2022-2024)",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\STEM G12 Inventory (2022-2024).pdf",
+      "pages_total": 9,
+      "pages_indexed": 9,
+      "chunks": 22,
+      "avg_chars_per_sample_page": 1622.8,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - General",
+      "book": "Topical Outlines of STEM Courses",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Topical Outlines of STEM Courses.pdf",
+      "pages_total": 7,
+      "pages_indexed": 7,
+      "chunks": 22,
+      "avg_chars_per_sample_page": 2187.0,
+      "status": "indexed"
+    },
+    {
+      "subject": "STEM LO - Capstone",
+      "book": "STEM LO: Capstone",
+      "path": "D:\\Saeed\\Materials\\learning outcomes\\Capstone.pdf",
+      "pages_total": 26,
+      "pages_indexed": 26,
+      "chunks": 96,
+      "avg_chars_per_sample_page": 2565.5,
+      "status": "indexed"
+    },
+    {
+      "subject": "Mechanics",
+      "book": "Hibbeler Engineering Mechanics 14th",
+      "path": "D:\\smart-study-ai\\extra_refs\\Engineering Mechanics 14th.pdf",
+      "pages_total": 1469,
+      "pages_indexed": 1469,
+      "chunks": 3628,
+      "avg_chars_per_sample_page": 1160.4,
+      "status": "indexed"
+    },
+    {
+      "subject": "Physics",
+      "book": "Serway Physics for Scientists 10th",
+      "path": "D:\\smart-study-ai\\extra_refs\\Physics_serway 10th.pdf",
+      "pages_total": 1370,
+      "pages_indexed": 1370,
+      "chunks": 7420,
+      "avg_chars_per_sample_page": 3711.2,
+      "status": "indexed"
+    },
+    {
+      "subject": "Biology",
+      "book": "Campbell Biology, 12th Edition",
+      "path": "D:\\Materials\\Refrences\\Biology\\Campbell Biology, 12th Edition by Lisa A. Urry, Micheal L. Cain, Steven A. Wasserman, Peter V. Minorsky, Rebecca B. Orr, Neil A. Campbell (z-lib.org).pdf",
+      "pages_total": 1493,
+      "pages_indexed": 1493,
+      "chunks": 10020,
+      "avg_chars_per_sample_page": 4272.3,
+      "status": "indexed",
+      "pdf_sha256": "fbb2ba9fcf2438e6dfd9ea2e85ab3c3020cdcb04ebfef930f55f7001418a9541",
+      "pages_with_passages": 1491,
+      "page_numbering": "PDF, 1-based",
+      "embed_seconds": 250.44
+    }
+  ],
+  "embed_seconds": 5782.3
+}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { API } from "./api";
+import Showcase from "./Showcase";
 import Grade from "./Grade";
 import History from "./History";
 import TurnerPanel from "./TurnerPanel";
@@ -63,7 +64,7 @@ const Icons = {
 
 export default function App() {
   const [role, setRole] = useState("teacher"); // "teacher" | "student"
-  const [teacherTab, setTeacherTab] = useState("grade"); // "grade" | "history" | "quiz" | "hardware" | "benchmarks"
+  const [teacherTab, setTeacherTab] = useState("studio"); // "grade" | "history" | "quiz" | "hardware" | "benchmarks"
   const [studentTab, setStudentTab] = useState("ask"); // "ask" | "scan" | "quiz"
   const [stamp, setStamp] = useState(0);
   const [askIncoming, setAskIncoming] = useState(null);
@@ -95,36 +96,18 @@ export default function App() {
     fetch(`${API}/api/rag/health`).then(r => r.json()).then(d => {
       setHealth(d);
       if (d?.engine) setEngine(d.engine);
-    }).catch(() => {});
+    }).catch(() => {setHealth(null);setEngine(null);});
   };
 
   useEffect(() => {
     refreshStatus();
   }, []);
 
-  // Auto-poll every 3s until RAG index (44,634 passages) finishes loading on boot
+  // Auto-poll every 3s until the local index finishes loading on boot.
   useEffect(() => {
-    if (health?.rag_loaded) return;
-    const id = setInterval(refreshStatus, 3000);
+    const id = setInterval(refreshStatus, health?.rag_loaded ? 15000 : 3000);
     return () => clearInterval(id);
   }, [health?.rag_loaded]);
-
-  const switchEngine = async nextProfile => {
-    setSwitchingEngine(true);
-    try {
-      const r = await fetch(`${API}/api/engine`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile: nextProfile }),
-      });
-      if (r.ok) {
-        const d = await r.json();
-        setEngine(d);
-      }
-    } finally {
-      setSwitchingEngine(false);
-    }
-  };
 
   const toggleThinkMode = async () => {
     setSwitchingEngine(true);
@@ -155,14 +138,11 @@ export default function App() {
     { id: "t-history", group: "Teacher Portal", label: "Submissions & Analytics", hint: "Teacher", keywords: "grades csv history", run: () => { setRole("teacher"); setTeacherTab("history"); } },
     { id: "t-quiz", group: "Teacher Portal", label: "Curriculum Quiz Builder", hint: "Teacher", keywords: "mcq exam test", run: () => { setRole("teacher"); setTeacherTab("quiz"); } },
     { id: "t-hw", group: "Teacher Portal", label: "Hardware & Sensor Calibration", hint: "ESP32 / Pico", keywords: "turner servo motor calibration", run: () => { setRole("teacher"); setTeacherTab("hardware"); } },
-    { id: "t-bench", group: "Teacher Portal", label: "Benchmarks & Live Judge Demo", hint: "9 Charts", keywords: "accuracy graphs exhibition demo quality", run: () => { setRole("teacher"); setTeacherTab("benchmarks"); } },
+    { id: "t-bench", group: "Teacher Portal", label: "Test results", hint: "Trials", keywords: "accuracy graphs exhibition demo quality", run: () => { setRole("teacher"); setTeacherTab("benchmarks"); } },
     { id: "s-ask", group: "Student Portal", label: "Ask the Textbook (Hybrid STEM Tutor)", hint: "Student", keywords: "rag physics math arabic katex", run: () => { setRole("student"); setStudentTab("ask"); } },
     { id: "s-scan", group: "Student Portal", label: "Scan Handwritten Notes & Graphs", hint: "Student", keywords: "chartqa ocr photo", run: () => { setRole("student"); setStudentTab("scan"); } },
     { id: "s-quiz", group: "Student Portal", label: "Self-Quiz Practice", hint: "Student", keywords: "practice learning", run: () => { setRole("student"); setStudentTab("quiz"); } },
-    { id: "e-edge", group: "Inference Engine", label: "Edge-First Hybrid (100% GPU 9B+4B+Nuqta → Cloud)", hint: "Default", keywords: "offline gpu rtx hybrid nuqta 9b", run: () => switchEngine("edge_primary") },
-    { id: "e-fast", group: "Inference Engine", label: "Edge Fast (100% GPU • Qwen3.5 4B 0.87s + Nuqta 4B)", hint: "0.87s OCR", keywords: "fast 4b qwen3.5 nuqta", run: () => switchEngine("edge_fast") },
-    { id: "e-only", group: "Inference Engine", label: "100% Offline Edge Only (Zero Cloud • 9B+4B+Nuqta)", hint: "Zero Net", keywords: "strict offline nuqta 9b local only", run: () => switchEngine("edge_only") },
-    { id: "e-cloud", group: "Inference Engine", label: "Cloud Precision (4-Key → Best Local Backup)", hint: "Max Acc", keywords: "cloud precision arabic", run: () => switchEngine("cloud_primary") },
+    { id: "t-studio", group: "Teacher Portal", label: "Live grading workbench", hint: "Exhibition", run: () => { setRole("teacher"); setTeacherTab("studio"); } },
     { id: "e-think", group: "Inference Engine", label: `${engine?.think_mode ? "Disable" : "Enable"} Deep Thinking Mode (Qwen3.5 Chain-of-Thought)`, hint: engine?.think_mode ? "ON" : "OFF", keywords: "think deep reasoning cot 9b", run: () => toggleThinkMode() },
     { id: "theme", group: "Appearance", label: `Switch to ${theme === "dark" ? "Alabaster Light" : "Obsidian Dark"} Theme`, hint: "UI", keywords: "dark light mode", run: () => setTheme(t => (t === "dark" ? "light" : "dark")) },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -179,13 +159,13 @@ export default function App() {
             <div>
               <h1 className="brand-title">
                 Smart Study AI
-                <span className="badge badge-info" style={{ fontSize: 10, padding: "1px 7px" }}>EDGE HYBRID</span>
+                <span className="badge badge-info" style={{ fontSize: 10, padding: "1px 7px" }}>EXHIBITION</span>
               </h1>
               <div className="brand-sub">
                 <span className={`status-dot ${health?.rag_loaded ? "" : "offline"}`} />
                 {health?.rag_loaded
-                  ? `${health.num_chunks.toLocaleString()} curriculum passages • ${(health.books || []).length} STEM sources`
-                  : "Edge Vision + Hybrid STEM RAG Platform"}
+                  ? `${health.num_chunks.toLocaleString()} passages · ${health.search_ready ? (health.books || []).length+' STEM sources' : 'Search warming up'}`
+                  : "Connecting to the local service…"}
               </div>
             </div>
           </div>
@@ -218,18 +198,7 @@ export default function App() {
               <span className="kbd-chip">Ctrl K</span>
             </button>
 
-            <select
-              className="select-compact"
-              title="Inference Engine Mode"
-              disabled={switchingEngine}
-              value={engine?.profile || "edge_primary"}
-              onChange={e => switchEngine(e.target.value)}
-            >
-              <option value="edge_primary">Edge-First Hybrid (100% GPU 9B+4B+Nuqta → Cloud)</option>
-              <option value="edge_fast">Edge Fast (100% GPU • Qwen3.5 4B 0.87s)</option>
-              <option value="edge_only">100% Offline Edge Only (Zero Cloud • 9B+4B+Nuqta)</option>
-              <option value="cloud_primary">Cloud Precision (4-Key → Local Backup)</option>
-            </select>
+            <span className={`badge ${health?.engine?.local_online?'badge-ok':'badge-warn'}`}>{health?.engine?.local_online?'Local AI':'AI unavailable'}</span>
 
             <button
               type="button"
@@ -237,9 +206,9 @@ export default function App() {
               style={{ height: 32, padding: "0 11px", fontWeight: 700, whiteSpace: "nowrap" }}
               disabled={switchingEngine}
               onClick={toggleThinkMode}
-              title="Experimental Deep Thinking Mode (slower; can help standalone multi-step physics derivations, while Fast Mode is default and scored higher on full ChartQA and AR RAG benchmarks)"
+              title="Toggle slower reasoning on textbook questions. Rubric grading always uses fast mode."
             >
-              {engine?.think_mode ? "Deep Think (Exp): ON" : "Deep Think (Exp): OFF"}
+              {engine?.think_mode ? "Tutor: deep" : "Tutor: fast"}
             </button>
 
             <button
@@ -258,20 +227,21 @@ export default function App() {
       <main className="main-wrap">
         {isTeacher ? (
           <nav className="nav-pills" aria-label="Teacher sections">
+            <button className={`nav-pill ${teacherTab === 'studio' ? 'active' : ''}`} onClick={()=>setTeacherTab('studio')}>{Icons.teacher} Live grading</button>
             <button className={`nav-pill ${teacherTab === "grade" ? "active" : ""}`} onClick={() => setTeacherTab("grade")}>
-              {Icons.scan} Smart Scanner &amp; Grading
+              {Icons.scan} Scanner &amp; Grading
             </button>
             <button className={`nav-pill ${teacherTab === "history" ? "active" : ""}`} onClick={() => setTeacherTab("history")}>
-              {Icons.chart} Submissions &amp; Analytics
+              {Icons.chart} Submissions
             </button>
             <button className={`nav-pill ${teacherTab === "quiz" ? "active" : ""}`} onClick={() => setTeacherTab("quiz")}>
               {Icons.quiz} Quiz Builder
             </button>
             <button className={`nav-pill ${teacherTab === "hardware" ? "active" : ""}`} onClick={() => setTeacherTab("hardware")}>
-              {Icons.cpu} Hardware &amp; Calibration
+              {Icons.cpu} Hardware
             </button>
             <button className={`nav-pill ${teacherTab === "benchmarks" ? "active" : ""}`} onClick={() => setTeacherTab("benchmarks")}>
-              {Icons.gauge} Benchmarks &amp; Live Demo
+              {Icons.gauge} Test results
             </button>
           </nav>
         ) : (
@@ -288,10 +258,13 @@ export default function App() {
           </nav>
         )}
 
+        <div hidden={!isTeacher || teacherTab !== 'studio'}>
+              <Showcase health={health} go={where=>{if(where==='ask'){setRole('student');setStudentTab('ask');}else setTeacherTab(where);}}/>
+        </div>
         {isTeacher && (
           <>
             <div hidden={teacherTab !== "grade"}>
-              <Grade mode="teacher" onSaved={() => setStamp(s => s + 1)} onAskTextbook={handleAskFromPhoto} />
+              <Grade active={teacherTab==="grade"} mode="teacher" onSaved={() => setStamp(s => s + 1)} onAskTextbook={handleAskFromPhoto} />
             </div>
             <div hidden={teacherTab !== "history"}>
               <History active={isTeacher && teacherTab === "history"} stamp={stamp} />
@@ -314,7 +287,7 @@ export default function App() {
               <AskBook active={!isTeacher && studentTab === "ask"} incoming={askIncoming} />
             </div>
             <div hidden={studentTab !== "scan"}>
-              <Grade mode="student" onAskTextbook={handleAskFromPhoto} />
+              <Grade active={studentTab==="scan"} mode="student" onAskTextbook={handleAskFromPhoto} />
             </div>
             <div hidden={studentTab !== "quiz"}>
               <QuizGen role="student" />
@@ -327,7 +300,7 @@ export default function App() {
         <div className="footer-inner">
           <span>Smart Study AI • Egypt STEM Grade 12 Capstone (Pathway B — Educational Environment)</span>
           <span style={{ fontFamily: "var(--mono)", fontSize: 11 }}>
-            100% Offline KaTeX • Edge-First GPU + 4-Key Cloud Failover • Press Ctrl+K for Quick Jump
+            Local inference · Ctrl+K for quick navigation
           </span>
         </div>
       </footer>

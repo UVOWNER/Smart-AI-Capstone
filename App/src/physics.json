@@ -1,0 +1,54 @@
+[
+  {
+    "law": "F = ma", "setup": "2 × 3", "value": "6", "unit": "N",
+    "en": {
+      "topic": "Net force",
+      "question": "A 2 kg cart accelerates at 3 m/s². Calculate the net force acting on it.",
+      "note": "The question asks for the net force. No separate friction force is given or needed."
+    },
+    "ar": {
+      "topic": "محصلة القوى",
+      "question": "تتحرك عربة كتلتها ٢ كجم بعجلة مقدارها ٣ أمتار لكل ثانية مربعة. احسب مقدار محصلة القوى المؤثرة عليها.",
+      "note": "المطلوب هو محصلة القوى، لذلك لا نحتاج إلى معرفة قوة الاحتكاك وحدها."
+    }
+  },
+  {
+    "law": "V = IR", "setup": "2 × 6", "value": "12", "unit": "V",
+    "en": {
+      "topic": "Voltage",
+      "question": "A current of 2 A flows through a 6 Ω resistor. Calculate the voltage across it.",
+      "note": "Either order of multiplication is valid. The potential difference is measured in volts."
+    },
+    "ar": {
+      "topic": "فرق الجهد",
+      "question": "يمر تيار شدته ٢ أمبير في مقاومة مقدارها ٦ أوم. احسب فرق الجهد بين طرفي المقاومة.",
+      "note": "يصح تبديل ترتيب العاملين في الضرب. يقاس فرق الجهد بوحدة الفولت."
+    }
+  },
+  {
+    "law": "f = v / λ", "setup": "12 / 0.80", "value": "15", "unit": "Hz",
+    "en": {
+      "topic": "Waves",
+      "question": "A wave travels along a rope at 12 m/s. Two successive crests are 0.80 m apart. What is the frequency of the wave?",
+      "note": "The distance between successive crests is one wavelength. Accept v = fλ with the correct rearrangement."
+    },
+    "ar": {
+      "topic": "الموجات",
+      "question": "تنتشر موجة في حبل بسرعة ١٢ مترًا في الثانية. إذا كانت المسافة بين قمتين متتاليتين ٠٫٨٠ متر، فما تردد الموجة؟",
+      "note": "المسافة بين قمتين متتاليتين تساوي طولًا موجيًا واحدًا. يُقبل أي ترتيب صحيح للقانون."
+    }
+  },
+  {
+    "law": "|ε| = N |ΔΦ| / Δt", "setup": "200 × (0.005 − 0.001) / 0.040", "value": "20", "unit": "V",
+    "en": {
+      "topic": "Induction",
+      "question": "The magnetic flux through each turn of a 200-turn coil falls uniformly from 5 mWb to 1 mWb in 40 ms. Find the magnitude of the induced emf.",
+      "note": "Use the change in flux per turn. Both milli- prefixes cancel in 200 × (5 − 1) / 40. The requested magnitude is positive."
+    },
+    "ar": {
+      "topic": "الحث الكهرومغناطيسي",
+      "question": "يتناقص الفيض المغناطيسي عبر كل لفة في ملف عدد لفاته ٢٠٠ بانتظام من ٥ إلى ١ مللي ويبر خلال ٤٠ مللي ثانية. احسب مقدار القوة الدافعة الكهربية المستحثة.",
+      "note": "نحسب مقدار التغير في الفيض لكل لفة. يمكن اختصار عامل التحويل من المللي في البسط والمقام، والمقدار المطلوب موجب."
+    }
+  }
+]

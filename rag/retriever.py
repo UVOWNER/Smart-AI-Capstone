@@ -90,14 +90,14 @@ class HybridRetriever:
     def _get_model(self):
         if self.model is None:
             from sentence_transformers import SentenceTransformer
-            self.model = SentenceTransformer(MODEL_NAME, device=self._embed_device())
+            self.model = SentenceTransformer(MODEL_NAME, device=self._embed_device(), local_files_only=True)
         return self.model
 
     def _get_reranker(self):
         if self.reranker is None and not self.reranker_failed:
             try:
                 from sentence_transformers import CrossEncoder
-                self.reranker = CrossEncoder(RERANKER_NAME, device=self._embed_device())
+                self.reranker = CrossEncoder(RERANKER_NAME, device=self._embed_device(), local_files_only=True)
             except Exception as e:
                 print(f"[reranker] unavailable ({e}); falling back to RRF order", flush=True)
                 self.reranker_failed = True

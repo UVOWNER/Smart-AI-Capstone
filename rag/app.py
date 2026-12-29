@@ -39,12 +39,24 @@ from .scanner import detect_quad_fast, scan_document_bytes
 app = FastAPI(title="Smart Study AI Service", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=['http://127.0.0.1:3011','http://localhost:3011'],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+from .marking import mark
+from .ai_engine import last_inference
+app.post('/mark')(mark)
 retriever = HybridRetriever()
+_search_ready = False
+
+@app.get('/ready')
+def ready():
+    global _search_ready
+    hits = retriever.search('Newton second law net force and acceleration',top_k=2)
+    _search_ready = bool(hits)
+    return {'retrieved':len(hits), 'reranker':retriever.reranker is not None}
+
 
 NOT_FOUND_EN = "I could not find this information in the provided textbook references."
 NOT_FOUND_AR = "لم أتمكن من إيجاد هذه المعلومة في المراجع والكتب المتاحة."
@@ -79,6 +91,11 @@ def _to_english_search_query(query: str) -> str:
             think=False,
         )
         en = en.strip()
+        digits = str.maketrans('٠١٢٣٤٥٦٧٨٩٫', '0123456789.')
+        def numbers(text):
+            return sorted(re.findall(r'\d+(?:\.\d+)?', text.translate(digits)))
+        if numbers(en) != numbers(query):
+            return query.translate(digits)
         return en if en else query
     except Exception:
         return query
@@ -98,6 +115,7 @@ def health() -> dict[str, Any]:
     return {
         "ok": True,
         "rag_loaded": retriever.loaded,
+        "search_ready": _search_ready,
         "num_chunks": len(retriever.chunks),
         "ai_provider": get_provider(),
         "engine": eng,
@@ -122,6 +140,8 @@ def engine_status() -> dict[str, Any]:
 def engine_switch(req: EngineProfileRequest) -> dict[str, Any]:
     try:
         if req.profile is not None:
+            if os.getenv('EXHIBITION') == '1' and req.profile != 'edge_only':
+                raise ValueError('This exhibition build runs locally.')
             set_engine_profile(req.profile)
         if req.think is not None:
             set_think_mode(req.think)
@@ -133,7 +153,7 @@ def engine_switch(req: EngineProfileRequest) -> dict[str, Any]:
 def _format_passages(hits: list[dict[str, Any]]) -> str:
     blocks = []
     for i, h in enumerate(hits, 1):
-        blocks.append(f"[{i}] ({h['book']}, p. {h['page']})\n{h['text']}")
+        blocks.append(f"[{i}] ({h['book']}, PDF p. {h['page']})\n{h['text']}")
     return "\n\n".join(blocks)
 
 
@@ -144,7 +164,7 @@ def _sources_list(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "book": h["book"],
             "subject": h.get("subject", ""),
             "page": h["page"],
-            "snippet": h["text"][:240] + ("..." if len(h["text"]) > 240 else ""),
+            "snippet": h["text"][:700] + ("..." if len(h["text"]) > 700 else ""),
             "dense_score": h["dense_score"],
             "bm25_score": h["bm25_score"],
             "rrf_score": h["rrf_score"],
@@ -158,12 +178,14 @@ class AskRequest(BaseModel):
     question: str
     lang: str = "en"
     top_k: int = 7
-    allow_general_fallback: bool = True
+    allow_general_fallback: bool = False
     think: Optional[bool] = None
 
 
 @app.post("/ask")
 def ask(req: AskRequest) -> dict[str, Any]:
+    if os.getenv('EXHIBITION') and not _search_ready:
+        raise HTTPException(503, 'Textbook search is still warming up. Grading is available now.')
     q = _clean_stem_text(req.question.strip())
     if not q:
         raise HTTPException(status_code=400, detail="Question is empty")
@@ -177,7 +199,8 @@ def ask(req: AskRequest) -> dict[str, Any]:
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=str(e))
 
-    passages = _format_passages(hits)
+    # Keep the question and labels in the 4096 token reasoning context.
+    passages = _format_passages([{**h, 'text':h['text'][:700]} for h in hits])
     not_found = NOT_FOUND_AR if lang == "ar" else NOT_FOUND_EN
     lang_instr = "Arabic" if lang == "ar" else "English"
 
@@ -212,10 +235,17 @@ def ask(req: AskRequest) -> dict[str, Any]:
             pass
 
     q_block = f"{q}\n(English translation: {work_q})" if work_q != q else q
-    prompt = f"""You are a curriculum-grounded STEM textbook tutor (Physics, Chemistry, Mathematics, Mechanics).
+    biology_guidance = ''
+    if hits and hits[0].get('subject') == 'Biology':
+        biology_guidance = (
+            '\n- For biology, answer the exact question in 2–4 short sentences unless more detail is requested. '
+            'Use only facts explicitly supported by the provided excerpts. Cite each claim with the most relevant '
+            'passage. Omit extra examples, numbers, and mechanisms unless specifically asked for.'
+        )
+    prompt = f"""You are a curriculum-grounded STEM textbook tutor (Physics, Chemistry, Biology, Mathematics, Mechanics).
 Answer the student's question grounded in the numbered textbook passages below (and the verified Python math calculation when provided).
 Rules:
-- Cite relevant textbook passages inline using [1], [2], etc. matching the passage numbers.
+- Cite relevant textbook passages inline using [1], [2], etc. matching the passage numbers.{biology_guidance}
 - If the question is a multi-step STEM calculation whose core subject/laws appear in the passages (e.g., Newton's laws, kinematics, work/energy, stoichiometry, calculus), solve ALL parts of the student's problem completely — you may combine the retrieved textbook laws with standard fundamental STEM definitions/kinematic relations (such as v = v0 + a*t, KE = 1/2*m*v^2, W = F*d, unit conversions) and the <python_math_verification> output, citing the retrieved passages [1], [2].
 - Do NOT invent non-STEM facts or fabricate citations.
 - If the question's topic itself is NOT about the STEM concepts covered in the passages (for example: sports, history, movies, geography, literature, foreign-language grammar, or software syntax not in the passages), reply EXACTLY with:
@@ -238,6 +268,10 @@ Rules:
     total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     abstained = (NOT_FOUND_EN.lower() in answer.lower()) or (NOT_FOUND_AR in answer)
 
+    refs = [int(n) for n in re.findall(r'\[(\d+)\]',answer)]
+    bad_refs = [n for n in refs if n < 1 or n > len(hits)]
+    if not req.allow_general_fallback and (not refs or bad_refs):
+        abstained, answer = True, not_found
     # Out-of-Scope Warning + Helpful General AI Model Fallback:
     # Preserves 100% OOS detection (abstained=True, out_of_scope=True, sources=[]) while still answering
     # helpfully from general model knowledge under an explicit non-curriculum warning banner.
@@ -246,7 +280,7 @@ Rules:
     general_answer: Optional[str] = None
     if abstained:
         pal_result = None
-        oos_warning = OOS_WARNING_AR if lang == "ar" else OOS_WARNING_EN
+        oos_warning = (OOS_WARNING_AR if lang == "ar" else OOS_WARNING_EN) if req.allow_general_fallback else not_found
         if req.allow_general_fallback:
             try:
                 gen_prompt = (
@@ -261,9 +295,9 @@ Rules:
                 general_answer = None
     elif pal_result:
         note = (
-            f"\n\n*(تحقق حاسبة Python Math الآمنة — PAL: `{pal_result}`)*"
+            f"\n\n*(ناتج الحاسبة — PAL: `{pal_result}`)*"
             if lang == "ar"
-            else f"\n\n*(Verified via Sandboxed Python Math Solver — PAL: `{pal_result}`)*"
+            else f"\n\n*(Calculator output — PAL: `{pal_result}`)*"
         )
         answer = answer.rstrip() + note
         total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -271,6 +305,8 @@ Rules:
     return {
         "answer": answer,
         "abstained": abstained,
+        "route": last_inference(),
+        "citation_ids": [] if abstained else sorted(set(refs)-set(bad_refs)),
         "out_of_scope": abstained,
         "out_of_scope_warning": oos_warning,
         "general_answer": general_answer,
@@ -306,7 +342,9 @@ def grade(req: GradeRequest) -> dict[str, Any]:
     t0 = time.perf_counter()
 
     hits: list[dict[str, Any]] = []
-    if retriever.loaded:
+    if os.getenv('EXHIBITION') and not _search_ready and not req.reference.strip():
+        raise HTTPException(503,'Wait for textbook search or supply a reference answer.')
+    if retriever.loaded and (_search_ready or not os.getenv('EXHIBITION')):
         query = clean_q + " " + text[:300]
         if query.strip():
             hits = retriever.search(_to_english_search_query(query.strip()), top_k=max(1, min(8, req.top_k)))
@@ -361,9 +399,7 @@ Rules:
     }
 
     try:
-        # Best-of-breed local grading:
-        # - With Rubric: qwen3.5:4b (95.00% Acc / 95.08% F1 in 4.00s, zero VRAM swap after 0.87s EN OCR!)
-        # - Textbooks Only (no rubric): qwen3.5:9b-stem (83.33% Acc / 91.67% Prec, 100% GPU + optional Deep Thinking!)
+        # This holistic grading route is separate from the per-criterion workbench.
         grade_model = None
         if get_provider() != "cloud":
             if req.reference.strip():
@@ -376,6 +412,7 @@ Rules:
         raise HTTPException(status_code=502, detail=f"Grading error: {e}")
 
     score = max(0.0, min(max_s, float(result.get("score", 0.0))))
+    result["route"] = last_inference()
     result["score"] = score
     result["feedback"] = str(result.get("feedback", ""))
     result["strengths"] = list(result.get("strengths") or [])
@@ -399,6 +436,8 @@ class QuizRequest(BaseModel):
 
 @app.post("/quiz")
 def generate_quiz(req: QuizRequest) -> dict[str, Any]:
+    if os.getenv('EXHIBITION') and not _search_ready:
+        raise HTTPException(503,'Textbook search is still warming up. Please retry shortly.')
     topic = req.topic.strip()
     if not topic:
         raise HTTPException(status_code=400, detail="Topic is empty")
@@ -420,6 +459,7 @@ Rules:
 - Every question, answer, and explanation MUST come strictly from the provided passages (no outside facts).
 - Write questions, options, and explanations in {lang_instr} (keep scientific symbols and formulas accurate).
 - Each question must have exactly 4 options labeled A, B, C, D and one unambiguously correct option letter.
+- Ask a focused question about ONE variable, formula or fact. Use short, mutually exclusive options. Check that each distractor is false. Never offer two equivalent phrasings or rearrangements of the correct statement. Keep the explanation under 35 words.
 - Set `source_ref` to the passage number [1]..[{len(hits)}] that justifies the answer.
 
 <topic>
@@ -437,6 +477,7 @@ Rules:
             "properties": {
                 "questions": {
                     "type": "ARRAY",
+                    "minItems": n_q, "maxItems": n_q,
                     "items": {
                         "type": "OBJECT",
                         "properties": {
@@ -445,7 +486,7 @@ Rules:
                             "B": {"type": "STRING"},
                             "C": {"type": "STRING"},
                             "D": {"type": "STRING"},
-                            "correct_letter": {"type": "STRING"},
+                            "correct_letter": {"type": "STRING", "enum":list('ABCD')},
                             "explanation": {"type": "STRING"},
                             "source_ref": {"type": "INTEGER"},
                         },
@@ -459,8 +500,11 @@ Rules:
     }
 
     try:
-        raw, infer_ms, from_cache = run_inference([{"text": prompt}], schema)
+        raw, infer_ms, from_cache = run_inference([{"text": prompt}], schema,think=False)
         parsed = parse_json_safe(raw)
+        items=parsed.get('questions',[])
+        if len(items)!=n_q or any(len({q[k].strip().casefold() for k in 'ABCD'})!=4 or q['correct_letter'] not in list('ABCD') or q['source_ref'] not in range(1,len(hits)+1) for q in items):
+            raise ValueError('Incomplete choices or missing passage. Retry with a narrower topic.')
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Quiz generation error: {e}")
 
@@ -544,11 +588,11 @@ async def scan(
 
 
 @app.post("/chart")
-async def extract_chart(
+def extract_chart(
     image: UploadFile = File(...),
     question: Optional[str] = Form(None),
 ) -> dict[str, Any]:
-    data = await image.read()
+    data = image.file.read()
     if not data:
         raise HTTPException(status_code=400, detail="Empty image")
     mime = image.content_type if (image.content_type or "").startswith("image/") else "image/jpeg"
@@ -559,8 +603,11 @@ async def extract_chart(
         else ""
     )
     prompt = (
-        "Analyze the chart, graph, or plot in this image carefully and extract its structured data. "
-        "Read axis labels, units, legends, and data values accurately (express numerical ratios as decimals when applicable)." + q_part
+        "Read the chart title, labels, units and legend. Briefly explain the overall trend. "
+        "Report up to three series. For each, supply AT MOST six clearly labeled sample points "
+        "in one text string: x=y; x=y; x=y. Include the first and last readable points. "
+        "Keep the original units and percent signs. Do not infer unlabeled values. "
+        "If unreadable leave the samples blank. For a non-chart set chart_type to 'unknown' and series to []." + q_part
     )
     schema: dict[str, Any] = {
         "responseMimeType": "application/json",
@@ -571,43 +618,41 @@ async def extract_chart(
                 "title": {"type": "STRING"},
                 "x_axis": {"type": "STRING"},
                 "y_axis": {"type": "STRING"},
+                "trend_summary": {"type": "STRING"},
                 "series": {
                     "type": "ARRAY",
+                    "maxItems":3,
                     "items": {
                         "type": "OBJECT",
                         "properties": {
                             "name": {"type": "STRING"},
-                            "points": {
-                                "type": "ARRAY",
-                                "items": {
-                                    "type": "OBJECT",
-                                    "properties": {
-                                        "x": {"type": "STRING"},
-                                        "y": {"type": "STRING"},
-                                    },
-                                    "required": ["x", "y"],
-                                },
-                            },
+                            "samples": {"type":"STRING"},
                         },
-                        "required": ["name", "points"],
+                        "required": ["name", "samples"],
                     },
                 },
-                "trend_summary": {"type": "STRING"},
                 "answer": {"type": "STRING"},
             },
             "required": ["chart_type", "title", "x_axis", "y_axis", "series", "trend_summary"],
         },
-        "maxOutputTokens": 2048,
+        "maxOutputTokens": 750,
     }
 
     t0 = time.perf_counter()
     try:
-        # On Edge GPU, qwen3.5:4b runs 100% GPU (3.2 GB) and scores 85.00% on ChartQA in 3.31s (eval/eval_chart.py --edge)
+        if q_part:schema['responseSchema']['required'].append('answer')
         chart_model = None
         if get_provider() != "cloud":
             chart_model = os.getenv("OLLAMA_CHART_MODEL", "qwen3.5:4b")
-        raw, infer_ms, from_cache = run_inference([image_part(data, mime), {"text": prompt}], schema, model=chart_model)
+        raw, infer_ms, from_cache = run_inference([image_part(data, mime), {"text": prompt}], schema, model=chart_model,think=False)
         parsed = parse_json_safe(raw)
+        for series in parsed.get('series',[]):
+            points=[]
+            for pair in series.pop('samples','').split(';')[:6]:
+                x,sep,y=pair.partition('=')
+                if sep and x.strip() and y.strip():points.append({'x':x.strip(),'y':y.strip()})
+            series['points']=points
+        parsed['sample_only']=True
         if not parsed.get("trend_summary") and parsed.get("answer"):
             parsed["trend_summary"] = parsed["answer"]
     except Exception as e:
@@ -620,9 +665,9 @@ async def extract_chart(
 
 
 @app.post("/ocr-arabic-local")
-async def ocr_arabic_local(image: UploadFile = File(...)) -> dict[str, Any]:
+def ocr_arabic_local(image: UploadFile = File(...)) -> dict[str, Any]:
     """Dedicated Local Edge GPU Arabic OCR (Nuqta-Arabic-OCR-4B 100% GPU -> Qari-OCR 2B fallback)."""
-    data = await image.read()
+    data = image.file.read()
     if not data:
         raise HTTPException(status_code=400, detail="Empty image")
     from .arabic_ocr import is_downloaded, is_nuqta_available, recognize_arabic_auto
@@ -633,3 +678,23 @@ async def ocr_arabic_local(image: UploadFile = File(...)) -> dict[str, Any]:
         return {"text": text, "latency_ms": ms, "engine": engine_id}
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Local Arabic OCR error: {e}")
+
+
+@app.post("/grade-mcq-sheet")
+def grade_mcq_sheet_endpoint(
+    images: list[UploadFile] = File(...),
+    answer_key: str = Form(""),
+    lang: str = Form("en"),
+) -> dict[str, Any]:
+    """Detect handwritten pen marks on printed MCQ sheets and self-solve (or check optional key)."""
+    blobs = [f.file.read() for f in images]
+    blobs = [b for b in blobs if b]
+    if not blobs:
+        raise HTTPException(status_code=400, detail="No page images uploaded")
+    from .mcq_sheet import grade_mcq_sheet
+    try:
+        return grade_mcq_sheet(blobs, answer_key_raw=answer_key, lang="ar" if lang == "ar" else "en")
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"MCQ sheet grading error: {e}")

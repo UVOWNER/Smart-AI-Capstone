@@ -1,0 +1,171 @@
+﻿id,category,language,question,reference,response,expected,observed,key,awards,methods,exact,seconds,error
+02-04,incorrect,en,A resistor of 12 Ω carries 7 A. Find the voltage across it.,V = RI; 12 × 7 = 84 V,88 A,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,15.844,
+05-03,incorrect,en,A device draws 4 A at 19 V. Calculate its electrical power.,P = VI; 19 × 4 = 76 W,19 + 4 = 23 V,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,25.375,
+09-05,partial,en,A heater produces 18 W for 6 seconds. Find the energy released.,E = Pt; 18 × 6 = 108 J,108 J,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,12.343,
+08-10,Arabic wording,ar,جسم كتلته 8 كجم يتحرك بسرعة 9 م/ث. احسب مقدار كمية التحرك.,p = mv; 8 × 9 = 72 kg·m/s,"p = mv
+8 × 9
+الإجابة النهائية: 72 kg·m/s",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.141,
+05-09,unfinished,en,A device draws 2 A at 14 V. Calculate its electrical power.,P = VI; 14 × 2 = 28 W,"P = VI
+P = 14 × 2",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.281,
+08-01,complete,en,A body of mass 7 kg moves at 8 m/s. Find its momentum magnitude.,p = mv; 7 × 8 = 56 kg·m/s,"p = mv
+7 × 8 = 56 kg·m/s",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.156,
+09-07,wrong unit,en,A heater produces 5 W for 8 seconds. Find the energy released.,E = Pt; 5 × 8 = 40 J,"E = Pt
+5 × 8 = 40 W",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.813,
+02-01,complete,en,A resistor of 6 Ω carries 4 A. Find the voltage across it.,V = RI; 6 × 4 = 24 V,"V = RI
+6 × 4 = 24 V",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.25,
+06-08,arithmetic,en,A sample contains 15 mol of a substance with molar mass 3 g/mol. Calculate its mass.,m = nM; 15 × 3 = 45 g,"m = nM
+15 × 3 = 47 g",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,2.516,
+10-06,partial,en,A wave has frequency 6 Hz and wavelength 9 m. Find its speed.,v = fλ; 6 × 9 = 54 m/s,"v = fλ
+v = 54",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,2.218,
+08-05,partial,ar,جسم كتلته 15 كجم يتحرك بسرعة 4 م/ث. احسب مقدار كمية التحرك.,p = mv; 15 × 4 = 60 kg·m/s,60 kg·m/s,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,15.375,
+04-08,arithmetic,en,A car moves at 9 m/s for 7 s. Find the distance travelled.,d = vt; 9 × 7 = 63 m,"d = vt
+9 × 7 = 65 m",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,12.188,
+01-04,incorrect,ar,عربة كتلتها 9 كجم تتحرك بعجلة 5 م/ث². احسب محصلة القوة.,F = ma; 9 × 5 = 45 N,49 J,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,15.89,
+09-08,arithmetic,ar,سخان قدرته 7 وات يعمل لمدة 9 ثوانٍ. احسب الطاقة المنطلقة.,E = Pt; 7 × 9 = 63 J,"E = Pt
+7 × 9 = 65 J",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,12.532,
+09-09,unfinished,en,A heater produces 9 W for 2 seconds. Find the energy released.,E = Pt; 9 × 2 = 18 J,"E = Pt
+E = 9 × 2",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.39,
+10-07,wrong unit,ar,موجة ترددها 8 هرتز وطولها الموجي 2 متر. احسب سرعتها.,v = fλ; 8 × 2 = 16 m/s,"v = fλ
+8 × 2 = 16 Hz",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.625,
+09-10,Arabic wording,ar,سخان قدرته 11 وات يعمل لمدة 3 ثوانٍ. احسب الطاقة المنطلقة.,E = Pt; 11 × 3 = 33 J,"E = Pt
+11 × 3
+الإجابة النهائية: 33 J",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.313,
+02-09,unfinished,ar,مقاومة قيمتها 5 أوم يمر بها تيار 4 أمبير. احسب فرق الجهد.,V = RI; 5 × 4 = 20 V,"V = RI
+V = 5 × 4",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.625,
+08-03,incorrect,ar,جسم كتلته 11 كجم يتحرك بسرعة 2 م/ث. احسب مقدار كمية التحرك.,p = mv; 11 × 2 = 22 kg·m/s,11 + 2 = 13 J,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,17.984,
+05-05,partial,en,A device draws 6 A at 6 V. Calculate its electrical power.,P = VI; 6 × 6 = 36 W,36 W,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,67.297,
+04-03,incorrect,ar,تتحرك سيارة بسرعة ثابتة 16 م/ث لمدة 2 ثوانٍ. احسب المسافة.,d = vt; 16 × 2 = 32 m,16 + 2 = 18 s,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,25.25,
+05-06,partial,ar,جهاز يعمل عند جهد 8 فولت ويمر به تيار 7 أمبير. احسب قدرته.,P = VI; 8 × 7 = 56 W,"P = VI
+P = 56",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,11.875,
+06-05,partial,ar,عينة مقدارها 9 مول من مادة كتلتها المولية 8 جم/مول. احسب كتلتها.,m = nM; 9 × 8 = 72 g,72 g,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,2.359,
+02-03,incorrect,ar,مقاومة قيمتها 10 أوم يمر بها تيار 6 أمبير. احسب فرق الجهد.,V = RI; 10 × 6 = 60 V,10 + 6 = 16 A,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,15.219,
+03-06,partial,ar,قوة ثابتة مقدارها 19 نيوتن تحرك صندوقًا مسافة 3 متر في اتجاهها. احسب الشغل.,W = Fd; 19 × 3 = 57 J,"W = Fd
+W = 57",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,12.187,
+01-10,Arabic wording,ar,عربة كتلتها 4 كجم تتحرك بعجلة 3 م/ث². احسب محصلة القوة.,F = ma; 4 × 3 = 12 N,"F = ma
+4 × 3
+الإجابة النهائية: 12 N",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.172,
+06-04,incorrect,en,A sample contains 7 mol of a substance with molar mass 7 g/mol. Calculate its mass.,m = nM; 7 × 7 = 49 g,53 mol,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,15.047,
+08-06,partial,en,A body of mass 17 kg moves at 5 m/s. Find its momentum magnitude.,p = mv; 17 × 5 = 85 kg·m/s,"p = mv
+p = 85",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,12.156,
+10-08,arithmetic,en,A wave has frequency 10 Hz and wavelength 3 m. Find its speed.,v = fλ; 10 × 3 = 30 m/s,"v = fλ
+10 × 3 = 32 m/s",7,5,"[3, 2, 0, 2]","[3, 2, 0, 0]",model / model / model / model,False,2.5,
+09-03,incorrect,en,A heater produces 14 W for 4 seconds. Find the energy released.,E = Pt; 14 × 4 = 56 J,14 + 4 = 18 W,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,15.422,
+08-04,incorrect,en,A body of mass 13 kg moves at 3 m/s. Find its momentum magnitude.,p = mv; 13 × 3 = 39 kg·m/s,43 J,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,50.797,
+06-10,Arabic wording,ar,عينة مقدارها 19 مول من مادة كتلتها المولية 5 جم/مول. احسب كتلتها.,m = nM; 19 × 5 = 95 g,"m = nM
+19 × 5
+الإجابة النهائية: 95 g",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,25.328,
+05-02,complete,ar,جهاز يعمل عند جهد 17 فولت ويمر به تيار 3 أمبير. احسب قدرته.,P = VI; 17 × 3 = 51 W,P = VI; P = 3 * 17 = 51 W,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.235,
+04-06,partial,en,A car moves at 5 m/s for 5 s. Find the distance travelled.,d = vt; 5 × 5 = 25 m,"d = vt
+d = 25",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,2.25,
+07-06,partial,ar,يمر تيار شدته 14 أمبير لمدة 3 ثوانٍ. احسب الشحنة المنقولة.,Q = It; 14 × 3 = 42 C,"Q = It
+Q = 42",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,2.421,
+03-04,incorrect,ar,قوة ثابتة مقدارها 15 نيوتن تحرك صندوقًا مسافة 9 متر في اتجاهها. احسب الشغل.,W = Fd; 15 × 9 = 135 J,139 N,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,17.157,
+07-03,incorrect,en,A conductor carries 8 A for 8 seconds. Calculate the charge transferred.,Q = It; 8 × 8 = 64 C,8 + 8 = 16 A,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,24.828,
+05-07,wrong unit,en,A device draws 8 A at 10 V. Calculate its electrical power.,P = VI; 10 × 8 = 80 W,"P = VI
+10 × 8 = 80 V",8,8,"[3, 2, 3, 0]","[3, 2, 3, 0]",model / model / model / model,True,12.109,
+10-01,complete,en,A wave has frequency 13 Hz and wavelength 4 m. Find its speed.,v = fλ; 13 × 4 = 52 m/s,"v = fλ
+13 × 4 = 52 m/s",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.266,
+05-01,complete,en,A device draws 2 A at 15 V. Calculate its electrical power.,P = VI; 15 × 2 = 30 W,"P = VI
+15 × 2 = 30 W",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.203,
+02-02,complete,en,A resistor of 8 Ω carries 5 A. Find the voltage across it.,V = RI; 8 × 5 = 40 V,V = RI; V = 5 * 8 = 40 V,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.156,
+02-06,partial,en,A resistor of 16 Ω carries 9 A. Find the voltage across it.,V = RI; 16 × 9 = 144 V,"V = RI
+V = 144",6,3,"[3, 0, 3, 0]","[3, 0, 0, 0]",model / model / model / model,False,2.172,
+01-02,complete,ar,عربة كتلتها 5 كجم تتحرك بعجلة 3 م/ث². احسب محصلة القوة.,F = ma; 5 × 3 = 15 N,F = ma; F = 3 * 5 = 15 N,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.188,
+07-10,Arabic wording,ar,يمر تيار شدته 5 أمبير لمدة 7 ثوانٍ. احسب الشحنة المنقولة.,Q = It; 5 × 7 = 35 C,"Q = It
+5 × 7
+الإجابة النهائية: 35 C",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.265,
+08-09,unfinished,ar,جسم كتلته 6 كجم يتحرك بسرعة 8 م/ث. احسب مقدار كمية التحرك.,p = mv; 6 × 8 = 48 kg·m/s,"p = mv
+p = 6 × 8",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.406,
+03-05,partial,en,A constant force of 17 N moves a box 2 m in the force direction. Find the work done.,W = Fd; 17 × 2 = 34 J,34 J,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,2.235,
+01-01,complete,en,A cart of mass 3 kg accelerates at 2 m/s². Find the net force.,F = ma; 3 × 2 = 6 N,"F = ma
+3 × 2 = 6 N",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.187,
+06-07,wrong unit,ar,عينة مقدارها 13 مول من مادة كتلتها المولية 2 جم/مول. احسب كتلتها.,m = nM; 13 × 2 = 26 g,"m = nM
+13 × 2 = 26 mol",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.641,
+04-01,complete,en,A car moves at 12 m/s for 8 s. Find the distance travelled.,d = vt; 12 × 8 = 96 m,"d = vt
+12 × 8 = 96 m",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.078,
+08-08,arithmetic,en,A body of mass 4 kg moves at 7 m/s. Find its momentum magnitude.,p = mv; 4 × 7 = 28 kg·m/s,"p = mv
+4 × 7 = 30 kg·m/s",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,2.25,
+08-02,complete,en,A body of mass 9 kg moves at 9 m/s. Find its momentum magnitude.,p = mv; 9 × 9 = 81 kg·m/s,p = mv; p = 9 * 9 = 81 kg·m/s,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.156,
+07-09,unfinished,en,A conductor carries 3 A for 6 seconds. Calculate the charge transferred.,Q = It; 3 × 6 = 18 C,"Q = It
+Q = 3 × 6",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.25,
+04-02,complete,en,A car moves at 14 m/s for 9 s. Find the distance travelled.,d = vt; 14 × 9 = 126 m,d = vt; d = 9 * 14 = 126 m,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.219,
+01-07,wrong unit,en,A cart of mass 15 kg accelerates at 8 m/s². Find the net force.,F = ma; 15 × 8 = 120 N,"F = ma
+15 × 8 = 120 J",8,8,"[3, 2, 3, 0]","[3, 2, 3, 0]",model / model / model / model,True,2.313,
+06-02,complete,en,A sample contains 3 mol of a substance with molar mass 5 g/mol. Calculate its mass.,m = nM; 3 × 5 = 15 g,m = nM; m = 5 * 3 = 15 g,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.156,
+03-09,unfinished,en,A constant force of 8 N moves a box 6 m in the force direction. Find the work done.,W = Fd; 8 × 6 = 48 J,"W = Fd
+W = 8 × 6",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.265,
+06-09,unfinished,ar,عينة مقدارها 17 مول من مادة كتلتها المولية 4 جم/مول. احسب كتلتها.,m = nM; 17 × 4 = 68 g,"m = nM
+m = 17 × 4",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.329,
+05-08,arithmetic,ar,جهاز يعمل عند جهد 12 فولت ويمر به تيار 9 أمبير. احسب قدرته.,P = VI; 12 × 9 = 108 W,"P = VI
+12 × 9 = 110 W",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,2.671,
+10-03,incorrect,ar,موجة ترددها 17 هرتز وطولها الموجي 6 متر. احسب سرعتها.,v = fλ; 17 × 6 = 102 m/s,17 + 6 = 23 Hz,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,34.766,
+09-06,partial,ar,سخان قدرته 3 وات يعمل لمدة 7 ثوانٍ. احسب الطاقة المنطلقة.,E = Pt; 3 × 7 = 21 J,"E = Pt
+E = 21",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,27.25,
+04-04,incorrect,en,A car moves at 18 m/s for 3 s. Find the distance travelled.,d = vt; 18 × 3 = 54 m,58 s,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,37.515,
+10-05,partial,ar,موجة ترددها 4 هرتز وطولها الموجي 8 متر. احسب سرعتها.,v = fλ; 4 × 8 = 32 m/s,32 m/s,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,32.954,
+10-02,complete,en,A wave has frequency 15 Hz and wavelength 5 m. Find its speed.,v = fλ; 15 × 5 = 75 m/s,v = fλ; v = 5 * 15 = 75 m/s,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.188,
+07-07,wrong unit,en,A conductor carries 16 A for 4 seconds. Calculate the charge transferred.,Q = It; 16 × 4 = 64 C,"Q = It
+16 × 4 = 64 A",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.609,
+04-10,Arabic wording,ar,تتحرك سيارة بسرعة ثابتة 13 م/ث لمدة 9 ثوانٍ. احسب المسافة.,d = vt; 13 × 9 = 117 m,"d = vt
+13 × 9
+الإجابة النهائية: 117 m",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.188,
+02-05,partial,ar,مقاومة قيمتها 14 أوم يمر بها تيار 8 أمبير. احسب فرق الجهد.,V = RI; 14 × 8 = 112 V,112 V,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,2.625,
+01-08,arithmetic,ar,عربة كتلتها 17 كجم تتحرك بعجلة 9 م/ث². احسب محصلة القوة.,F = ma; 17 × 9 = 153 N,"F = ma
+17 × 9 = 155 N",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,2.625,
+04-09,unfinished,ar,تتحرك سيارة بسرعة ثابتة 11 م/ث لمدة 8 ثوانٍ. احسب المسافة.,d = vt; 11 × 8 = 88 m,"d = vt
+d = 11 × 8",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,2.39,
+02-07,wrong unit,ar,مقاومة قيمتها 18 أوم يمر بها تيار 2 أمبير. احسب فرق الجهد.,V = RI; 18 × 2 = 36 V,"V = RI
+18 × 2 = 36 A",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.891,
+02-08,arithmetic,en,A resistor of 3 Ω carries 3 A. Find the voltage across it.,V = RI; 3 × 3 = 9 V,"V = RI
+3 × 3 = 11 V",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,2.328,
+06-01,complete,en,A sample contains 18 mol of a substance with molar mass 4 g/mol. Calculate its mass.,m = nM; 18 × 4 = 72 g,"m = nM
+18 × 4 = 72 g",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.266,
+10-09,unfinished,ar,موجة ترددها 12 هرتز وطولها الموجي 4 متر. احسب سرعتها.,v = fλ; 12 × 4 = 48 m/s,"v = fλ
+v = 12 × 4",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,3.25,
+05-10,Arabic wording,ar,جهاز يعمل عند جهد 16 فولت ويمر به تيار 3 أمبير. احسب قدرته.,P = VI; 16 × 3 = 48 W,"P = VI
+16 × 3
+الإجابة النهائية: 48 W",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.234,
+07-05,partial,en,A conductor carries 12 A for 2 seconds. Calculate the charge transferred.,Q = It; 12 × 2 = 24 C,24 C,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,39.266,
+01-09,unfinished,en,A cart of mass 19 kg accelerates at 2 m/s². Find the net force.,F = ma; 19 × 2 = 38 N,"F = ma
+F = 19 × 2",5,5,"[3, 2, 0, 0]","[3, 2, 0, 0]",model / model / model / model,True,29.063,
+08-07,wrong unit,ar,جسم كتلته 19 كجم يتحرك بسرعة 6 م/ث. احسب مقدار كمية التحرك.,p = mv; 19 × 6 = 114 kg·m/s,"p = mv
+19 × 6 = 114 J",8,8,"[3, 2, 3, 0]","[3, 2, 3, 0]",model / model / model / model,True,2.469,
+07-01,complete,en,A conductor carries 4 A for 6 seconds. Calculate the charge transferred.,Q = It; 4 × 6 = 24 C,"Q = It
+4 × 6 = 24 C",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.25,
+03-07,wrong unit,en,A constant force of 4 N moves a box 4 m in the force direction. Find the work done.,W = Fd; 4 × 4 = 16 J,"W = Fd
+4 × 4 = 16 N",8,8,"[3, 2, 3, 0]","[3, 2, 3, 0]",model / model / model / model,True,2.328,
+03-02,complete,ar,قوة ثابتة مقدارها 11 نيوتن تحرك صندوقًا مسافة 7 متر في اتجاهها. احسب الشغل.,W = Fd; 11 × 7 = 77 J,W = Fd; W = 7 * 11 = 77 J,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.265,
+09-04,incorrect,ar,سخان قدرته 16 وات يعمل لمدة 5 ثوانٍ. احسب الطاقة المنطلقة.,E = Pt; 16 × 5 = 80 J,84 W,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,36.813,
+10-04,incorrect,en,A wave has frequency 19 Hz and wavelength 7 m. Find its speed.,v = fλ; 19 × 7 = 133 m/s,137 Hz,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,67.297,
+02-10,Arabic wording,ar,مقاومة قيمتها 7 أوم يمر بها تيار 5 أمبير. احسب فرق الجهد.,V = RI; 7 × 5 = 35 V,"V = RI
+7 × 5
+الإجابة النهائية: 35 V",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,29.219,
+10-10,Arabic wording,ar,موجة ترددها 14 هرتز وطولها الموجي 5 متر. احسب سرعتها.,v = fλ; 14 × 5 = 70 m/s,"v = fλ
+14 × 5
+الإجابة النهائية: 70 m/s",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.203,
+03-10,Arabic wording,ar,قوة ثابتة مقدارها 10 نيوتن تحرك صندوقًا مسافة 7 متر في اتجاهها. احسب الشغل.,W = Fd; 10 × 7 = 70 J,"W = Fd
+10 × 7
+الإجابة النهائية: 70 J",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,4.047,
+07-04,incorrect,ar,يمر تيار شدته 10 أمبير لمدة 9 ثوانٍ. احسب الشحنة المنقولة.,Q = It; 10 × 9 = 90 C,94 A,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,39.015,
+07-08,arithmetic,ar,يمر تيار شدته 18 أمبير لمدة 5 ثوانٍ. احسب الشحنة المنقولة.,Q = It; 18 × 5 = 90 C,"Q = It
+18 × 5 = 92 C",7,7,"[3, 2, 0, 2]","[3, 2, 0, 2]",model / model / model / model,True,32.344,
+04-05,partial,ar,تتحرك سيارة بسرعة ثابتة 3 م/ث لمدة 4 ثوانٍ. احسب المسافة.,d = vt; 3 × 4 = 12 m,12 m,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,3.734,
+09-01,complete,en,A heater produces 10 W for 2 seconds. Find the energy released.,E = Pt; 10 × 2 = 20 J,"E = Pt
+10 × 2 = 20 J",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.282,
+06-06,partial,en,A sample contains 11 mol of a substance with molar mass 9 g/mol. Calculate its mass.,m = nM; 11 × 9 = 99 g,"m = nM
+m = 99",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,2.265,
+07-02,complete,ar,يمر تيار شدته 6 أمبير لمدة 7 ثوانٍ. احسب الشحنة المنقولة.,Q = It; 6 × 7 = 42 C,Q = It; Q = 7 * 6 = 42 C,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.313,
+04-07,wrong unit,ar,تتحرك سيارة بسرعة ثابتة 7 م/ث لمدة 6 ثوانٍ. احسب المسافة.,d = vt; 7 × 6 = 42 m,"d = vt
+7 × 6 = 42 s",8,5,"[3, 2, 3, 0]","[3, 2, 0, 0]",model / model / model / model,False,2.594,
+03-08,arithmetic,ar,قوة ثابتة مقدارها 6 نيوتن تحرك صندوقًا مسافة 5 متر في اتجاهها. احسب الشغل.,W = Fd; 6 × 5 = 30 J,"W = Fd
+6 × 5 = 32 J",7,5,"[3, 2, 0, 2]","[3, 2, 0, 0]",model / model / model / model,False,2.25,
+03-03,incorrect,en,A constant force of 13 N moves a box 8 m in the force direction. Find the work done.,W = Fd; 13 × 8 = 104 J,13 + 8 = 21 N,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,34.953,
+06-03,incorrect,ar,عينة مقدارها 5 مول من مادة كتلتها المولية 6 جم/مول. احسب كتلتها.,m = nM; 5 × 6 = 30 g,5 + 6 = 11 mol,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,66.219,
+01-05,partial,en,A cart of mass 11 kg accelerates at 6 m/s². Find the net force.,F = ma; 11 × 6 = 66 N,66 N,5,5,"[0, 0, 3, 2]","[0, 0, 3, 2]",model / model / model / model,True,65.437,
+01-03,incorrect,en,A cart of mass 7 kg accelerates at 4 m/s². Find the net force.,F = ma; 7 × 4 = 28 N,7 + 4 = 11 J,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,50.985,
+03-01,complete,en,A constant force of 9 N moves a box 6 m in the force direction. Find the work done.,W = Fd; 9 × 6 = 54 J,"W = Fd
+9 × 6 = 54 J",10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,11.172,
+01-06,partial,ar,عربة كتلتها 13 كجم تتحرك بعجلة 7 م/ث². احسب محصلة القوة.,F = ma; 13 × 7 = 91 N,"F = ma
+F = 91",6,6,"[3, 0, 3, 0]","[3, 0, 3, 0]",model / model / model / model,True,2.578,
+09-02,complete,ar,سخان قدرته 12 وات يعمل لمدة 3 ثوانٍ. احسب الطاقة المنطلقة.,E = Pt; 12 × 3 = 36 J,E = Pt; E = 3 * 12 = 36 J,10,10,"[3, 2, 3, 2]","[3, 2, 3, 2]",model / model / model / model,True,2.328,
+05-04,incorrect,ar,جهاز يعمل عند جهد 4 فولت ويمر به تيار 5 أمبير. احسب قدرته.,P = VI; 4 × 5 = 20 W,24 V,0,0,"[0, 0, 0, 0]","[0, 0, 0, 0]",model / model / model / model,True,14.109,

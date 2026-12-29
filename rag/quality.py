@@ -97,7 +97,15 @@ def analyze_quality_bgr(bgr: np.ndarray) -> dict[str, Any]:
     mean_brightness = float(roi.mean())
     p10, p90 = float(np.percentile(roi, 10)), float(np.percentile(roi, 90))
     is_too_dark = mean_brightness < 65.0
-    is_too_bright = mean_brightness > 242.0
+    # A white sheet with dark strokes is often a clean scan.
+    dark_strokes = float(np.mean(roi < 150))
+    is_too_bright = mean_brightness > 242.0 and dark_strokes < 0.002
+    is_blank = is_blank or (is_too_bright and dark_strokes < 0.0003)
+    if mean_brightness > 242 and ink_ratio < .025:
+        # Reject rows of isolated dots from ruled sheets, while keeping connected pen strokes.
+        _, _, stats, _ = cv2.connectedComponentsWithStats((roi < 150).astype(np.uint8))
+        if not np.any(stats[1:, cv2.CC_STAT_AREA] >= 12):
+            is_blank = True
     has_harsh_shadow = (p90 - p10) > 110.0 and p10 < 105.0 and p90 > 185.0
 
     # 4. Sideways text check

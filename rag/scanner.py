@@ -22,14 +22,21 @@ from .quality import analyze_quality_bgr, apply_exif_orientation, detect_text_si
 
 def _order_points(pts: np.ndarray) -> np.ndarray:
     """Return corners ordered as [top-left, top-right, bottom-right, bottom-left]."""
-    rect = np.zeros((4, 2), dtype="float32")
-    s = pts.sum(axis=1)
-    rect[0] = pts[np.argmin(s)]
-    rect[2] = pts[np.argmax(s)]
-    diff = np.diff(pts, axis=1)
-    rect[1] = pts[np.argmin(diff)]
-    rect[3] = pts[np.argmax(diff)]
-    return rect
+    points = np.float32(pts).reshape(4, 2)
+    radial = points - points.mean(axis=0)
+    ring = points[np.argsort(np.arctan2(radial[:, 1], radial[:, 0]))]
+    return np.roll(ring, -np.argmin(ring.sum(axis=1)), axis=0)
+
+
+def _valid_quad(rect: np.ndarray) -> bool:
+    if not np.isfinite(rect).all() or not cv2.isContourConvex(rect):
+        return False
+    edges = np.roll(rect, -1, axis=0) - rect
+    sides = np.linalg.norm(edges, axis=1)
+    if min(sides) < 2 or min(sides / np.roll(sides, 2)) < .4:
+        return False
+    cosines = np.sum(edges * np.roll(edges, 1, axis=0), axis=1) / (sides * np.roll(sides, 1))
+    return bool(max(abs(cosines)) <= .87)
 
 
 def _four_point_transform(image: np.ndarray, pts: np.ndarray) -> np.ndarray:
@@ -124,6 +131,8 @@ def _unpad_and_validate(
     pts[:, 0] = np.clip(pts[:, 0], 0, small_w - 1)
     pts[:, 1] = np.clip(pts[:, 1], 0, small_h - 1)
     rect = _order_points(pts)
+    if not _valid_quad(rect):
+        return None
     (tl, tr, br, bl) = rect
     out_w = max(np.linalg.norm(br - bl), np.linalg.norm(tr - tl)) / scale
     out_h = max(np.linalg.norm(tr - br), np.linalg.norm(tl - bl)) / scale
@@ -265,6 +274,7 @@ def detect_quad_fast(image_bytes: bytes, min_area_ratio: float = 0.14) -> dict[s
     h, w = orig.shape[:2]
     quad, method = _detect_quad(orig, max_dim=480.0, min_area_ratio=min_area_ratio)
     quality = analyze_quality_bgr(orig)
+    recovered = False
 
     corners_norm = None
     if quad is not None:
@@ -275,6 +285,7 @@ def detect_quad_fast(image_bytes: bytes, min_area_ratio: float = 0.14) -> dict[s
         "found": quad is not None,
         "method": method,
         "corners_norm": corners_norm,
+        "recovered": recovered,
         "input_size": [w, h],
         "quality": quality,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -298,6 +309,9 @@ def scan_document_bytes(
 
     if corners_norm and len(corners_norm) == 4:
         quad = np.array([[float(pt[0]) * w, float(pt[1]) * h] for pt in corners_norm], dtype="float32")
+        if (not _valid_quad(_order_points(quad)) or np.any(quad < 0) or np.any(quad > [w, h])
+                or min(np.linalg.norm(np.roll(_order_points(quad),1,axis=0)-_order_points(quad),axis=1)) < 120):
+            raise ValueError('Adjust the four corners to form a larger, unbroken page.')
         method = "manual_quad"
     else:
         quad, method = _detect_quad(orig, max_dim=800.0, min_area_ratio=min_area_ratio)
@@ -327,9 +341,22 @@ def scan_document_bytes(
         auto_rotated_90 = True
 
     quality = analyze_quality_bgr(out)
+    recovered = False
+    if found and not quality['ok'] and method != 'manual_quad':
+        before = analyze_quality_bgr(orig)
+        if before['ok']:
+            out, quality = orig, before
+            found, recovered, auto_rotated_90 = False, True, False
+            corners, corners_n, method = None, None, 'original_recovered'
+            quality['warnings'].append('Crop rejected. Review the original frame.')
 
     if enhance and enhance_mode != "original":
-        out = _remove_shadows_and_enhance(out, mode=enhance_mode)
+        candidate = _remove_shadows_and_enhance(out, mode=enhance_mode)
+        if quality['ok'] and not analyze_quality_bgr(cv2.cvtColor(candidate, cv2.COLOR_GRAY2BGR) if candidate.ndim == 2 else candidate)['ok']:
+            enhance = False
+            quality['warnings'].append('Original contrast retained to preserve detail.')
+        else:
+            out = candidate
 
     ok, buf = cv2.imencode(".jpg", out, [int(cv2.IMWRITE_JPEG_QUALITY), jpeg_quality])
     if not ok:
@@ -343,6 +370,7 @@ def scan_document_bytes(
         "corners_norm": corners_n,
         "exif_rotated": exif_rotated,
         "auto_rotated_90": auto_rotated_90,
+        "recovered": recovered,
         "input_size": [w, h],
         "output_size": [int(out.shape[1]), int(out.shape[0])],
         "enhanced": enhance and enhance_mode != "original",

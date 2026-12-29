@@ -10,9 +10,9 @@ const FIELDS = [
   ["arm_return_ms", "Arm return time (ms)", 200, 5000],
 ];
 
-async function call(path, method = "GET", body) {
+async function call(path, method = "GET", body, signal) {
   const r = await fetch(`${API}${path}`, {
-    method,
+    method, signal, cache: 'no-store',
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -24,30 +24,81 @@ async function call(path, method = "GET", body) {
 export default function TurnerPanel({ active }) {
   const [status, setStatus] = useState(null);
   const [online, setOnline] = useState(null);
+  const [issue, setIssue] = useState('');
   const [cfg, setCfg] = useState(null);
   const [angle, setAngle] = useState(90);
   const [ms, setMs] = useState(500);
   const [working, setWorking] = useState("");
   const [msg, setMsg] = useState({ text: "", ok: true });
+  const [camLive, setCamLive] = useState(false);
+  const [camUrl, setCamUrl] = useState("");
+  const [camFrame, setCamFrame] = useState(null);
+  const [camErr, setCamErr] = useState("");
+  const [camRot, setCamRot] = useState(180);
   const edited = useRef(false);
 
   useEffect(() => {
+    if (!active) { setCamLive(false); return; }
+    fetch(`${API}/api/cam/status`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => { if (d.cam_url) setCamUrl(d.cam_url); })
+      .catch(() => {});
+  }, [active]);
+
+  useEffect(() => {
+    if (!active || !camLive) return;
+    let stop = false, last = null;
+    const ctrl = new AbortController();
+    setCamErr("");
+    (async () => {
+      while (!stop) {
+        try {
+          const r = await fetch(`${API}/preview?rotate=${camRot}`, { cache: "no-store", signal: ctrl.signal });
+          if (r.status === 200) {
+            const u = URL.createObjectURL(await r.blob());
+            if (stop) { URL.revokeObjectURL(u); break; }
+            setCamFrame(u);
+            setCamErr("");
+            if (last) URL.revokeObjectURL(last);
+            last = u;
+          } else if (r.status !== 204) {
+            const d = await r.json().catch(() => ({}));
+            if (!stop) {
+              if (d.cam_url) setCamUrl(d.cam_url);
+              setCamErr(d.error || `ESP32-CAM preview failed (HTTP ${r.status}).`);
+            }
+          }
+        } catch (e) {
+          if (!stop && e.name !== "AbortError") setCamErr("Cannot contact local exhibition server.");
+        }
+        await new Promise(r2 => setTimeout(r2, 800));
+      }
+    })();
+    return () => { stop = true; ctrl.abort(); if (last) URL.revokeObjectURL(last); setCamFrame(null); };
+  }, [active, camLive, camRot]);
+
+  useEffect(() => {
     if (!active) return;
-    let stop = false;
+    const controller = new AbortController();
+    let id;
     const tick = async () => {
       try {
-        const s = await call("/api/turner/status");
-        if (stop) return;
+        const s = await call("/api/turner/status", 'GET', undefined, controller.signal);
+        if (controller.signal.aborted) return;
+        if (!s.ok || !s.ip) throw new Error('Invalid Pico status. Check the exhibition server.');
         setStatus(s);
         setOnline(true);
-        if (!edited.current) setCfg(s.config);
-      } catch {
-        if (!stop) setOnline(false);
+        if (!s.config || !edited.current) setCfg(s.config);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        setIssue(err.message === 'Failed to fetch' ? 'Cannot contact the exhibition server. Check START_EXHIBITION.bat.' : err.message);
+        setOnline(false);
+        setStatus(null);
       }
+      if (!controller.signal.aborted) id = setTimeout(tick, 2500);
     };
     tick();
-    const id = setInterval(tick, 2000);
-    return () => { stop = true; clearInterval(id); };
+    return () => { controller.abort(); clearTimeout(id); };
   }, [active]);
 
   const act = async (label, fn) => {
@@ -61,11 +112,11 @@ export default function TurnerPanel({ active }) {
   const turn = () =>
     act("turn", async () => {
       const d = await call("/turn", "POST");
-      return d.state === "stopped" ? "Stopped. Arm returned to rest." : `Page turned (${d.turns} total).`;
+      return d.state === "stopped" ? "Controller reports stopped. Check the arm." : `Cycle complete (${d.turns} total). Check the page.`;
     });
   const stop = () =>
     call("/api/turner/stop", "POST")
-      .then(() => setMsg({ text: "Emergency stop sent.", ok: true }))
+      .then(() => setMsg({ text: "Stop request acknowledged. The arm may still return to rest. Verify motion has stopped.", ok: true }))
       .catch(e => setMsg({ text: e.message, ok: false }));
   const moveServo = () => act("servo", async () => (await call("/api/turner/servo", "POST", { angle }), `Servo moved to ${angle}°.`));
   const runMotor = () => act("motor", async () => (await call("/api/turner/motor", "POST", { ms }), `Motor ran for ${ms} ms.`));
@@ -85,7 +136,7 @@ export default function TurnerPanel({ active }) {
       return "Calibration reset to factory defaults.";
     });
 
-  const busy = !!working || !!status?.busy;
+  const busy = !!working || !!status?.busy || !!status?.auto;
   const off = online !== true;
 
   return (
@@ -94,18 +145,19 @@ export default function TurnerPanel({ active }) {
         <div className="row-between">
           <div>
             <h2 className="card-title">IoT Hardware — Raspberry Pi Pico 2 W &amp; ESP32-CAM</h2>
-            <p className="card-sub">Wireless page-turning actuator control, live telemetry, and persistent calibration settings (Zero Arduino boards).</p>
+            <p className="card-sub">Wireless page turner and camera checks. Use a physical power cut-off for emergencies.</p>
           </div>
           {online === null && <span className="badge badge-info">Checking Pico...</span>}
-          {online === false && <span className="badge badge-err">Pico Offline</span>}
+          {online === false && <span className="badge badge-err">Pico connection failed</span>}
           {online && status && (
-            <span className="badge badge-ok">Online • {status.ip} • {status.turns} turns</span>
+            <span className="badge badge-ok">Online • {status.ip} • {status.turns} cycles • {status.auto ? 'Automatic' : status.busy ? 'Busy' : 'Idle'}</span>
           )}
         </div>
 
         {online === false && (
-          <div className="alert alert-warn">
-            Raspberry Pi Pico 2 W is currently unreachable. Connect it to the same Wi-Fi hotspot and verify <code>TURN_URL</code> in <code>server/.env</code>.
+          <div className="alert alert-warn" role="status">
+            <b>{issue}</b><br />
+            Disconnect servo and motor power before restarting the Pico. Run <code>CONNECT_PICO.bat</code> in the exhibition folder and enter the address shown after <code>Turner IP:</code>. This panel retries automatically.
           </div>
         )}
 
@@ -113,9 +165,41 @@ export default function TurnerPanel({ active }) {
           <button className="btn btn-primary" onClick={turn} disabled={off || busy}>
             {working === "turn" ? "Turning page..." : "Turn One Page"}
           </button>
-          <button className="btn btn-danger" onClick={stop} disabled={off}>Emergency STOP</button>
+          <button className="btn btn-danger" onClick={stop} disabled={off}>Request stop</button>
         </div>
         {msg.text && <div className={`alert ${msg.ok ? "alert-ok" : "alert-err"}`}>{msg.text}</div>}
+      </div>
+
+      <div className="card">
+        <div className="row-between">
+          <div>
+            <h3 className="card-title">ESP32-CAM Live Preview</h3>
+            <p className="card-sub">
+              Configured address: <code>{camUrl || "server/.env"}</code> · Run <code>CONNECT_CAM.bat</code> to auto-find or update the camera IP without restarting.
+            </p>
+          </div>
+          {camLive && !camErr && camFrame && <span className="badge badge-ok">Live</span>}
+          {camLive && camErr && <span className="badge badge-err">Camera unreachable</span>}
+        </div>
+        <div className="row-wrap mt-8">
+          <button className={`btn btn-sm ${camLive ? "btn-danger" : "btn-primary"}`} onClick={() => setCamLive(v => !v)}>
+            {camLive ? "Stop Live Preview" : "Start Live Preview"}
+          </button>
+          <select className="select-compact" value={camRot} onChange={e => setCamRot(Number(e.target.value))}>
+            <option value={0}>Rotate 0°</option>
+            <option value={90}>Rotate 90°</option>
+            <option value={180}>Rotate 180°</option>
+            <option value={270}>Rotate 270°</option>
+          </select>
+        </div>
+        {camErr && <div className="alert alert-warn mt-8">{camErr}</div>}
+        {camLive && (
+          <div className="mt-8">
+            {camFrame
+              ? <img src={camFrame} alt="ESP32-CAM live preview" style={{ maxWidth: "100%", maxHeight: 420, borderRadius: 8, border: "1px solid var(--border)" }} />
+              : !camErr && <p className="card-sub">Connecting to ESP32-CAM...</p>}
+          </div>
+        )}
       </div>
 
       <div className="grid-2">
@@ -136,27 +220,27 @@ export default function TurnerPanel({ active }) {
           <div className="mt-16">
             <label className="field-label">DC Feeder Motor Pulse (ms)</label>
             <div className="row-wrap">
-              <input className="input" type="number" min="1" max="10000" step="100" value={ms} style={{ width: 110 }}
-                onChange={e => setMs(Math.max(1, Math.min(10000, Number(e.target.value) || 1)))} />
+              <input className="input" type="number" min="1" max="3000" step="1" value={ms} style={{ width: 110 }}
+                onChange={e => setMs(Math.max(1, Math.min(3000, Number(e.target.value) || 1)))} />
               <button className="btn btn-sm" onClick={runMotor} disabled={off || busy}>Pulse Motor</button>
             </div>
           </div>
         </div>
 
         <div className="card">
-          <h3 className="card-title">Optical Sensor Calibration Specs</h3>
-          <p className="card-sub">Documented thresholds verified across 45 real pages (100% accuracy in 11.3 ms):</p>
+          <h3 className="card-title">Image quality thresholds</h3>
+          <p className="card-sub">Software checks on the central region. For the 15 clear photos and 30 generated controls, see Test results. Calibrate the mounted camera separately.</p>
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, lineHeight: 1.7 }}>
             <li><b>Focus / Blur Sensor (Laplacian Variance):</b> Sharp pages ≥ 55.0; Blurry rejected &lt; 55.0.</li>
             <li><b>Blank Page Sensor (Adaptive Ink Ratio):</b> Rejects empty/blank pages with ink density &lt; 0.6%.</li>
-            <li><b>Exposure Sensor (Mean Brightness):</b> Flags under-exposed (&lt; 65) or washed-out (&gt; 242) frames.</li>
-            <li><b>CamScanner Quad Calibration:</b> Chroma-weighted LAB/HSV segmentation + Canny 2-pass (100% detection, n=30, 173 ms).</li>
+            <li><b>Exposure:</b> Mean below 65, or above 242 with less than 0.2% dark pixels. Sparse bright sheets also need connected strokes.</li>
+            <li><b>Page outline:</b> Detection checks four distinct convex corners. Check the crop visually before OCR.</li>
           </ul>
         </div>
       </div>
 
       <div className="card">
-        <h3 className="card-title">Persistent Pico Calibration Parameters</h3>
+          <h3 className="card-title">Pico timing and angles</h3>
         {cfg ? (
           <>
             <div className="grid-3 mt-8">
@@ -177,7 +261,7 @@ export default function TurnerPanel({ active }) {
             </div>
           </>
         ) : (
-          <p className="card-sub" style={{ marginBottom: 0 }}>Calibration settings load automatically when Raspberry Pi Pico 2 W comes online.</p>
+          <p className="card-sub" style={{ marginBottom: 0 }}>{online ? 'This firmware sets timing and angles in main.py. It does not support saving settings from the browser.' : 'Connect the Pico to see which settings its firmware supports.'}</p>
         )}
       </div>
     </div>

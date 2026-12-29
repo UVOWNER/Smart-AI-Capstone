@@ -12,7 +12,7 @@ const TOPIC_PRESETS = [
 export default function QuizGen({ role = "student" }) {
   const [topic, setTopic] = useState("");
   const [lang, setLang] = useState("en");
-  const [count, setCount] = useState(3);
+  const [count, setCount] = useState(1);
   const [busy, setBusy] = useState(false);
   const [quiz, setQuiz] = useState(null);
   const [answers, setAnswers] = useState({});
@@ -51,13 +51,13 @@ export default function QuizGen({ role = "student" }) {
       <div className="card">
         <h2 className="card-title">{isTeacher ? "Curriculum Quiz Builder" : "Self-Quiz Practice"}</h2>
         <p className="card-sub">
-          Generates exam-grade multiple-choice questions strictly grounded in your indexed STEM textbooks and Learning Outcomes.
+          Draft practice questions from textbook passages. Check that only one option is correct before using a question for assessment.
         </p>
 
         <div className="row-wrap" style={{ marginBottom: 12 }}>
           <span style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 600 }}>Quick topics:</span>
           {TOPIC_PRESETS.map(p => (
-            <button key={p} type="button" className="chip-btn" onClick={() => { setTopic(p); generate(null, p); }}>
+            <button key={p} type="button" className="chip-btn" disabled={busy} onClick={() => { setTopic(p); generate(null, p); }}>
               {p}
             </button>
           ))}
@@ -65,12 +65,12 @@ export default function QuizGen({ role = "student" }) {
 
         <form onSubmit={generate}>
           <div className="row-wrap" style={{ marginBottom: 10 }}>
-            <select className="select-compact" value={lang} onChange={e => setLang(e.target.value)}>
+            <select className="select-compact" disabled={busy} value={lang} onChange={e => {setQuiz(null);setLang(e.target.value);}}>
               <option value="en">Language: English</option>
               <option value="ar">Language: Arabic</option>
             </select>
-            <select className="select-compact" value={count} onChange={e => setCount(Number(e.target.value))}>
-              {[2, 3, 4, 5].map(n => <option key={n} value={n}>{n} Questions</option>)}
+            <select className="select-compact" disabled={busy} value={count} onChange={e => {setQuiz(null);setCount(Number(e.target.value));}}>
+              {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n} {n===1?'Question':'Questions'}</option>)}
             </select>
           </div>
 
@@ -81,7 +81,7 @@ export default function QuizGen({ role = "student" }) {
               dir="auto"
               placeholder="Enter any STEM topic or Learning Outcome (e.g., PH.3.01, Work-Energy Theorem)..."
               value={topic}
-              onChange={e => setTopic(e.target.value)}
+              disabled={busy} onChange={e => {setQuiz(null);setTopic(e.target.value);}}
             />
             <button className={`btn ${isTeacher ? "btn-primary" : "btn-emerald"}`} type="submit" disabled={busy || !topic.trim()}>
               {busy ? "Generating..." : "Generate Quiz"}

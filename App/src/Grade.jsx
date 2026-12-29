@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { API } from "./api";
 import ImageEditor from "./ImageEditor";
 import WebcamPanel from "./WebcamPanel";
+import PhoneBridgePanel from "./PhoneBridgePanel";
 import MathText from "./MathText";
 import { pdfToBlobs } from "./pdfPages";
 
@@ -18,7 +19,7 @@ async function postJson(url, body) {
   return d;
 }
 
-export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
+export default function Grade({ active, mode = "teacher", onSaved, onAskTextbook }) {
   const isStudent = mode === "student";
 
   const [students, setStudents] = useState([]);
@@ -32,11 +33,25 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   const [editing, setEditing] = useState(null);
   const [live, setLive] = useState(false);
   const [liveUrl, setLiveUrl] = useState(null);
+  const [liveError, setLiveError] = useState("");
+  const [camUrl, setCamUrl] = useState("");
   const [text, setText] = useState("");
   const [ocrEngine, setOcrEngine] = useState("");
-  const [ai, setAi] = useState(null);
-  const [final, setFinal] = useState({ score: 0, feedback: "" });
+  const [mcqResult, setMcqResult] = useState(null);
+  const [mcqKey, setMcqKey] = useState("");
+  const [evaluation, setAi] = useState(null);
   const [reviewed, setReviewed] = useState(false);
+  const pageKey=JSON.stringify(pages.map(p=>[p.id,p.url]));
+  const inputKey=JSON.stringify([studentId,assignmentId,text,lang,pageKey]);
+  const currentKey=useRef(inputKey);
+  const [gradedKey,setGradedKey]=useState(null);
+  const ai=gradedKey===inputKey?evaluation:null;
+  useEffect(()=>{
+    currentKey.current=inputKey;
+    setGradedKey(null); setAi(null); setReviewed(false);
+  },[inputKey]);
+  useEffect(()=>{setOcrEngine('');setText('');setMcqResult(null);},[pageKey]);
+  const [final, setFinal] = useState({ score: 0, feedback: "" });
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState("");
   const [source, setSource] = useState("web"); // "web" (live hover), "phone", "esp"
@@ -78,6 +93,8 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   };
 
   const scanAll = async () => {
+    if(pages.length+scanCount>MAX_PAGES) return setStatus(`Limit: ${MAX_PAGES} pages. Reduce the batch size.`);
+    if(!autoCrop) return setStatus('Enable automatic scanning for quality checks before turning pages.');
     setLive(false);
     setScanning(true);
     stopScan.current = false;
@@ -85,7 +102,8 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
       for (let i = 0; i < scanCount; i++) {
         if (stopScan.current) break;
         setStatus(`Capturing page ${i + 1} of ${scanCount}...`);
-        await addPage(await captureOne());
+        const good = await addPage(await captureOne());
+        if(!good) throw new Error('Batch paused. Check the last photo before advancing.');
         if (i < scanCount - 1 && !stopScan.current) {
           setStatus(`Turning to page ${i + 2}...`);
           const r = await fetch(`${API}/turn`, { method: "POST" });
@@ -95,7 +113,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
           await new Promise(r2 => setTimeout(r2, 1500));
         }
       }
-      setStatus(stopScan.current ? "Stopped." : "Batch scan complete. Review pages, then transcribe.");
+      setStatus(stopScan.current ? "Batch cancelled. Check motor status." : "Batch scan complete. Review pages, then transcribe.");
     } catch (e) {
       setStatus(e.message);
     } finally {
@@ -103,10 +121,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
     }
   };
 
-  const stopScanning = () => {
-    stopScan.current = true;
-    fetch(`${API}/api/turner/stop`, { method: "POST" }).catch(() => {});
-  };
+  const stopScanning = () => stopMotors();
 
   const runTurnerAction = async (label, path, body) => {
     setMotorBusy(true);
@@ -127,11 +142,18 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
     }
   };
 
-  const stopMotors = () => {
+  const stopMotors = async () => {
     stopScan.current = true;
-    fetch(`${API}/api/turner/stop`, { method: "POST" })
-      .then(() => setMotorMsg({ text: "Stop sent.", ok: true }))
-      .catch(e => setMotorMsg({ text: e.message, ok: false }));
+    try {
+      const res=await fetch(`${API}/api/turner/stop`,{method:'POST',signal:AbortSignal.timeout(6500)});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok || data.ok!==true) throw new Error('Stop request not acknowledged. Use the physical cut-off.');
+      const message='Stop request acknowledged. The arm may still return to rest. Verify the mechanism and use the physical cut-off if needed.';
+      setMotorMsg({text:message,ok:false});setStatus(message);
+    } catch(e) {
+      const message='Stop unconfirmed. Check hardware immediately. '+e.message;
+      setMotorMsg({text:message,ok:false});setStatus(message);
+    }
   };
 
   useEffect(() => {
@@ -141,25 +163,44 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   }, [isStudent]);
 
   useEffect(() => {
-    if (!live) return;
+    if (!active || source !== "esp") return;
+    fetch(`${API}/api/cam/status`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => { if (d.cam_url) setCamUrl(d.cam_url); })
+      .catch(() => {});
+  }, [active, source]);
+
+  useEffect(() => {
+    if (!active || !live) { setLiveError(""); return; }
     let stop = false, last = null;
+    const ctrl = new AbortController();
+    setLiveError("");
     (async () => {
       while (!stop) {
         try {
-          const r = await fetch(`${API}/preview?rotate=${rotate}`, { cache: "no-store" });
+          const r = await fetch(`${API}/preview?rotate=${rotate}`, { cache: "no-store", signal: ctrl.signal });
           if (r.status === 200) {
             const u = URL.createObjectURL(await r.blob());
             if (stop) { URL.revokeObjectURL(u); break; }
             setLiveUrl(u);
+            setLiveError("");
             if (last) URL.revokeObjectURL(last);
             last = u;
+          } else if (r.status !== 204) {
+            const d = await r.json().catch(() => ({}));
+            if (!stop) {
+              if (d.cam_url) setCamUrl(d.cam_url);
+              setLiveError(d.error || `ESP32-CAM preview failed (HTTP ${r.status}).`);
+            }
           }
-        } catch {}
+        } catch (e) {
+          if (!stop && e.name !== "AbortError") setLiveError("Cannot reach local exhibition server for preview.");
+        }
         await new Promise(r2 => setTimeout(r2, 800));
       }
     })();
-    return () => { stop = true; if (last) URL.revokeObjectURL(last); setLiveUrl(null); };
-  }, [live, rotate]);
+    return () => { stop = true; ctrl.abort(); if (last) URL.revokeObjectURL(last); setLiveUrl(null); };
+  }, [active,live,rotate]);
 
   const addStudent = async () => {
     if (!newStudent.trim()) return;
@@ -201,6 +242,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
       method,
       autoRot,
       ms,
+      recovered: !!meta.recovered,
       warnings: meta.quality?.warnings || [],
       quality: meta.quality || null,
       cornersNorm: meta.corners_norm || null,
@@ -209,9 +251,10 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   };
 
   const addPage = async (blob, { skipScan = false } = {}) => {
+    if(pages.length >= MAX_PAGES) {setStatus(`Limit: ${MAX_PAGES} pages.`);return false;}
     const id = rnd();
     if (!autoCrop || skipScan) {
-      setPages(p => [
+      setPages(p => p.length>=MAX_PAGES ? p : [
         ...p,
         {
           id, blob, url: URL.createObjectURL(blob),
@@ -227,7 +270,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
       const scanned = await runAutoScan(blob);
       const rotTag = scanned.autoRot ? " • auto-rotated 90°" : "";
       const filterTag = scanned.mode === "color" ? "Magic Color" : scanned.mode === "bw" ? "Crisp B&W" : "Original";
-      setPages(p => [
+      setPages(p => p.length>=MAX_PAGES ? p : [
         ...p,
         {
           id,
@@ -247,8 +290,9 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
         },
       ]);
       setStatus("");
+      return scanned.quality?.ok && !scanned.recovered && scanned.found;
     } catch {
-      setPages(p => [
+      setPages(p => p.length>=MAX_PAGES ? p : [
         ...p,
         {
           id, blob, url: URL.createObjectURL(blob),
@@ -364,7 +408,44 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
     finally { setBusy(""); }
   };
 
+  const gradeMcqSheet = async () => {
+    if (!pages.length || busy) return;
+    setBusy("mcq"); setStatus("Reading handwritten marks (4B) & solving each MCQ locally (9B)..."); setMcqResult(null);
+    try {
+      const fd = new FormData();
+      pages.forEach((p, i) => fd.append("images", p.origBlob || p.blob, `page${i + 1}.jpg`));
+      fd.append("answer_key", mcqKey.trim());
+      fd.append("lang", lang);
+      const res = await fetch(`${API}/api/grade-mcq-sheet`, { method: "POST", body: fd });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.detail || d.error || `Error ${res.status}`);
+      setMcqResult(d);
+      const summary = (d.items || []).map(it =>
+        `Q${it.q}: Student marked ${it.student_choice} | Correct: ${it.correct_choice} (${it.is_correct ? "Correct" : "Wrong"})\n  ${it.question}\n  ${it.explanation || ""}`
+      ).join("\n\n");
+      setText(summary);
+      setOcrEngine(`MCQ Vision (${d.vision_model})${d.solver_model ? ` + ${d.solver_model}` : " + Key"}`);
+      setStatus("");
+    } catch (e) { setStatus(e.message); }
+    finally { setBusy(""); }
+  };
+
+  const updateMcqItem = (idx, patch) => {
+    setMcqResult(prev => {
+      if (!prev) return prev;
+      const items = prev.items.map((it, i) => {
+        if (i !== idx) return it;
+        const next = { ...it, ...patch };
+        next.is_correct = ["A","B","C","D"].includes(next.student_choice) && next.student_choice === next.correct_choice;
+        return next;
+      });
+      const score = items.filter(it => it.is_correct).length;
+      return { ...prev, items, score, pct: Math.round((1000 * score) / Math.max(1, items.length)) / 10 };
+    });
+  };
+
   const readText = async () => {
+    if (pages.some(p=>!p.quality?.ok) && !window.confirm('One or more photos failed quality checks or are unverified. Read them anyway?')) return;
     setBusy("ocr"); setStatus(""); setAi(null);
     try {
       const fd = new FormData();
@@ -372,6 +453,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
       fd.append("lang", lang);
       const res = await fetch(`${API}/api/ocr`, { method: "POST", body: fd });
       const d = await res.json();
+      if(currentKey.current!==inputKey) return setStatus('The input changed. Please read it again.');
       setText(d.text || "");
       setOcrEngine(d.engine || "");
       if (!d.text) setStatus(d.error ?? "No text detected");
@@ -388,6 +470,8 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
         reference: assignment.reference,
         maxScore: assignment.maxScore,
       });
+      if(currentKey.current!==inputKey) return setStatus('Input changed. Grade the revised answer again.');
+      setGradedKey(inputKey);
       setAi(d);
       setFinal({ score: d.score, feedback: d.feedback });
       setReviewed(false);
@@ -396,6 +480,8 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
   };
 
   const saveResult = async () => {
+    if(!ai || currentKey.current!==gradedKey) return setStatus('Grade this submission before saving.');
+    if(final.score==='' || +final.score < 0 || +final.score>ai.max_score) return setStatus('Check the final score.');
     setBusy("save"); setStatus("");
     try {
       const fd = new FormData();
@@ -507,7 +593,7 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
           </button>
           <button className={`btn btn-sm ${source === "phone" ? "btn-primary" : "btn-ghost"}`}
             onClick={() => { setLive(false); setSource("phone"); }}>
-            Phone Camera (Wi-Fi)
+            Phone Instant Scan
           </button>
           {!isStudent && (
             <button className={`btn btn-sm ${source === "esp" ? "btn-primary" : "btn-ghost"}`}
@@ -540,17 +626,17 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
         </div>
 
         {/* Active Camera Input */}
-        {source === "web" && <WebcamPanel ref={webcamRef} onCapture={addPage} />}
+        {active && source === "web" && <WebcamPanel ref={webcamRef} onCapture={addPage} />}
 
         {source === "phone" && (
-          <div className="mt-12" style={{ padding: 18, border: "2px dashed var(--border-strong)", borderRadius: 12, textAlign: "center" }}>
-            <label className="btn btn-primary" style={{ cursor: "pointer" }}>
-              Open Phone Rear Camera
-              <input type="file" accept="image/*" capture="environment" multiple style={{ display: "none" }}
-                onChange={e => { addFiles([...e.target.files]); e.target.value = ""; }} />
-            </label>
-            <div style={{ fontSize: 12.5, color: "var(--text-muted)", marginTop: 8 }}>
-              Works directly over LAN Wi-Fi (no HTTPS needed). Open your laptop IP on port 3001 from your phone.
+          <div>
+            <PhoneBridgePanel active={active && source === "phone"} onPhoto={blob => addPage(blob)} />
+            <div className="mt-8" style={{ textAlign: "center" }}>
+              <label className="btn btn-ghost btn-sm" style={{ cursor: "pointer" }}>
+                Or choose a saved photo from this laptop
+                <input type="file" accept="image/*" capture="environment" multiple style={{ display: "none" }}
+                  onChange={e => { addFiles([...e.target.files]); e.target.value = ""; }} />
+              </label>
             </div>
           </div>
         )}
@@ -571,9 +657,15 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
               <label style={{ fontSize: 13 }}><input type="checkbox" checked={maxQuality} onChange={e => setMaxQuality(e.target.checked)} /> UXGA Max</label>
               <label style={{ fontSize: 13 }}><input type="checkbox" checked={flash} onChange={e => setFlash(e.target.checked)} /> Flash LED</label>
             </div>
+            {camUrl && (
+              <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 6 }}>
+                Camera address: <code>{camUrl}</code> · Run <code>CONNECT_CAM.bat</code> to auto-find or change IP.
+              </div>
+            )}
             {live && (
               <div className="mt-8">
-                {liveUrl ? <img src={liveUrl} alt="ESP32 preview" style={{ maxWidth: "100%", borderRadius: 8 }} /> : <p>Waiting for ESP32-CAM...</p>}
+                {liveError && <div className="alert alert-warn" style={{ marginBottom: 8 }}>{liveError}</div>}
+                {liveUrl ? <img src={liveUrl} alt="ESP32 preview" style={{ maxWidth: "100%", borderRadius: 8 }} /> : (!liveError && <p>Connecting to ESP32-CAM...</p>)}
               </div>
             )}
           </div>
@@ -596,12 +688,12 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
                     ? <button className="btn btn-primary btn-sm" onClick={scanAll}>Start Auto-Scan</button>
                     : <button className="btn btn-danger btn-sm" onClick={stopScanning}>Stop</button>}
                   <button className="btn btn-sm" onClick={() => runTurnerAction("Page turn", "/turn")} disabled={motorBusy || scanning}>Turn 1 page</button>
-                  <button className="btn btn-danger btn-sm" onClick={stopMotors}>E-STOP</button>
+                  <button className="btn btn-danger btn-sm" onClick={stopMotors}>Request stop</button>
                 </div>
                 <div className="row-wrap mt-8" style={{ fontSize: 13 }}>
                   <label>Motor (ms):
-                    <input className="input" type="number" min="1" max="10000" step="100" value={motorMs} style={{ width: 84, marginLeft: 6, display: "inline-block" }}
-                      onChange={e => setMotorMs(Math.max(1, Math.min(10000, Number(e.target.value) || 1)))} />
+                    <input className="input" type="number" min="1" max="3000" step="1" value={motorMs} style={{ width: 84, marginLeft: 6, display: "inline-block" }}
+                      onChange={e => setMotorMs(Math.max(1, Math.min(3000, Number(e.target.value) || 1)))} />
                   </label>
                   <button className="btn btn-sm" onClick={() => runTurnerAction(`Motor ${motorMs}ms`, "/api/turner/motor", { ms: motorMs })} disabled={motorBusy || scanning}>Run</button>
                   <label style={{ marginLeft: 8 }}>Servo: <b>{servoDeg}°</b>
@@ -677,9 +769,10 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
                 <div style={{ fontSize: 13, marginTop: 6 }}>
                   <b>X-axis:</b> {p.chart.x_axis} &nbsp;|&nbsp; <b>Y-axis:</b> {p.chart.y_axis}
                 </div>
-                <div style={{ fontSize: 13.5, marginTop: 6 }}><b>Trend:</b> {p.chart.trend_summary}</div>
+                <div style={{ fontSize: 13.5, marginTop: 6 }}><b>Suggested trend:</b> {p.chart.trend_summary}</div>
+                <p className="card-sub">Check the labels, years and sample values against the source graph. The reader may infer missing labels incorrectly.</p>
                 <details style={{ marginTop: 8, fontSize: 12 }}>
-                  <summary style={{ cursor: "pointer", color: "var(--primary)", fontWeight: 600 }}>Inspect Structured Data (JSON)</summary>
+                  <summary style={{ cursor: "pointer", color: "var(--primary)", fontWeight: 600 }}>Inspect sampled points · check against the image</summary>
                   <pre style={{ whiteSpace: "pre-wrap", fontSize: 11.5, maxHeight: 220, overflow: "auto", background: "var(--surface-alt)", padding: 10, borderRadius: 8 }}>
                     {JSON.stringify(p.chart, null, 2)}
                   </pre>
@@ -700,6 +793,10 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
           <button className="btn btn-primary" onClick={readText} disabled={!pages.length || !!busy}>
             {busy === "ocr" ? "Reading handwriting..." : "1. Read Handwriting (OCR)"}
           </button>
+          <button className="btn btn-emerald" onClick={gradeMcqSheet} disabled={!pages.length || !!busy}
+            title="Detect pen-marked MCQ choices (slash/circle/X) and solve automatically without needing an answer key">
+            {busy === "mcq" ? "Reading marks & solving MCQs..." : "Grade MCQ Sheet (Auto-Read & Solve)"}
+          </button>
           {!isStudent && (
             <button className="btn btn-emerald" onClick={evaluate} disabled={!text.trim() || !ready || !!busy}>
               {busy === "eval" ? "Grading against textbooks..." : "2. Evaluate Answer"}
@@ -717,7 +814,17 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
           <div className="alert alert-warn">Select a student and an assignment in Step 1 to run automated grading.</div>
         )}
 
-        {(busy === "ocr" || busy === "eval") && (
+        <div className="mt-8" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <input
+            className="input"
+            style={{ flex: 1, minWidth: 220, fontSize: 12.5, padding: "6px 10px" }}
+            value={mcqKey}
+            onChange={e => setMcqKey(e.target.value)}
+            placeholder="Optional MCQ Answer Key (leave blank for AI to solve on its own — e.g. 1A 2A 3C 4D...)"
+          />
+        </div>
+
+        {(busy === "ocr" || busy === "eval" || busy === "mcq") && (
           <div className="skeleton-stack">
             <div className="skeleton-line" style={{ width: "84%" }} />
             <div className="skeleton-line" style={{ width: "68%" }} />
@@ -738,16 +845,74 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
           <div className={`alert ${status.startsWith("Saved") ? "alert-ok" : "alert-warn"}`}>{status}</div>
         )}
 
+        {mcqResult && (
+          <div className="card mt-16" style={{ background: "var(--surface-alt)", marginBottom: 0 }}>
+            <div className="row-between" style={{ marginBottom: 10 }}>
+              <div className="row-wrap">
+                <h3 style={{ margin: 0, color: "var(--text-strong)" }}>
+                  MCQ Sheet Score: {mcqResult.score} / {mcqResult.total} ({mcqResult.pct}%)
+                </h3>
+                <span className={`badge ${mcqResult.mode === "answer_key" ? "badge-ok" : "badge-info"}`}>
+                  {mcqResult.mode === "answer_key" ? "Checked vs Teacher Key" : "AI Self-Solved (No Answer Key)"}
+                </span>
+              </div>
+              {mcqResult.latency_ms && <span className="badge badge-info">{(mcqResult.latency_ms / 1000).toFixed(1)} s</span>}
+            </div>
+
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--border)", textAlign: "left", color: "var(--text-muted)" }}>
+                    <th style={{ padding: "6px 8px" }}>#</th>
+                    <th style={{ padding: "6px 8px" }}>Question &amp; Derivation</th>
+                    <th style={{ padding: "6px 8px", textAlign: "center" }}>Marked</th>
+                    <th style={{ padding: "6px 8px", textAlign: "center" }}>Correct</th>
+                    <th style={{ padding: "6px 8px", textAlign: "center" }}>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(mcqResult.items || []).map((it, idx) => (
+                    <tr key={it.q} style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td style={{ padding: "8px", fontWeight: 700, verticalAlign: "top" }}>{it.q}</td>
+                      <td style={{ padding: "8px", verticalAlign: "top" }}>
+                        <div style={{ fontWeight: 600, color: "var(--text-strong)" }}>{it.question}</div>
+                        {it.explanation && (
+                          <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 3 }}>{it.explanation}</div>
+                        )}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "center", verticalAlign: "top" }}>
+                        <select className="select-compact" value={it.student_choice} onChange={e => updateMcqItem(idx, { student_choice: e.target.value })}>
+                          {["A","B","C","D","NONE"].map(opt => <option key={opt} value={opt}>{opt === "NONE" ? "—" : opt}</option>)}
+                        </select>
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "center", verticalAlign: "top" }}>
+                        <select className="select-compact" value={it.correct_choice} onChange={e => updateMcqItem(idx, { correct_choice: e.target.value })}>
+                          {["A","B","C","D","NONE"].map(opt => <option key={opt} value={opt}>{opt === "NONE" ? "?" : opt}</option>)}
+                        </select>
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "center", verticalAlign: "top" }}>
+                        <span className={`badge ${it.is_correct ? "badge-ok" : "badge-err"}`}>
+                          {it.is_correct ? "✓ Correct" : "✗ Wrong"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {ai && !isStudent && (
           <div className="card mt-16" style={{ background: "var(--surface-alt)", marginBottom: 0 }}>
             <div className="row-between">
               <div className="row-wrap">
                 <h3 style={{ margin: 0, color: "var(--text-strong)" }}>AI Grade: {ai.score} / {ai.max_score}</h3>
                 <span className={`badge ${ai.rag ? "badge-ok" : "badge-warn"}`}>
-                  {ai.rag ? "Curriculum-Grounded (Hybrid RAG)" : "Direct Rubric Evaluation"}
+                  {ai.rag ? "Textbook retrieval enabled" : "Direct Rubric Evaluation"}
                 </span>
                 {ai.think_mode && <span className="badge badge-info">Deep Thinking</span>}
-                {ai.pal_verified && <span className="badge badge-ok">PAL Verified</span>}
+                {ai.pal_verified && <span className="badge badge-ok">Calculator output</span>}
               </div>
               {ai.latency_ms && <span className="badge badge-info">{Math.round(ai.latency_ms)} ms</span>}
             </div>
@@ -780,11 +945,11 @@ export default function Grade({ mode = "teacher", onSaved, onAskTextbook }) {
             {ai.sources?.length > 0 && (
               <details style={{ marginTop: 10, fontSize: 13 }}>
                 <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--primary)" }}>
-                  Textbook citations used ({ai.sources.length})
+                  Retrieved textbook passages ({ai.sources.length})
                 </summary>
                 <ul style={{ paddingLeft: 18, marginTop: 6 }}>
                   {ai.sources.map(s => (
-                    <li key={s.ref}><b>[{s.ref}] {s.book}</b> — p. {s.page}</li>
+                    <li key={s.ref}><b>[{s.ref}] {s.book}</b> — PDF p. {s.page}</li>
                   ))}
                 </ul>
               </details>

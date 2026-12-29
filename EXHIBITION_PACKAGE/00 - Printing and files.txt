@@ -1,0 +1,21 @@
+SMART STUDY AI  |  19-310  |  STEM GHARBIYA
+
+01  Presentation: 14 slides. Use the PowerPoint file or its PDF export.
+02  Visitor brochure: single A4 sheet, editable PowerPoint and print PDF.
+03  Methods and results: five A4 pages with the three explanation errors.
+04  Team demonstration and fallback: two pages. Rehearse before presenting.
+05  Camera procedure, calibration sheet and integration log. Print the camera
+    sheet twice to separate initial measurements from verification.
+06  Arabic judge questions: two pages for rehearsal.
+07  Display results update: place beside any older printed project display.
+
+Practice: three image inputs, a camera target (print at actual size) and an
+optional blank answer sheet. Print the answer sheet before the live test.
+Graphs: labelled PNG figures for presentations and printed displays.
+Evidence: fixed, constructed grading cases, expected rubrics and observed scores;
+de-identified numerical counts for handwriting, scanner and quality checks.
+
+The materials archive does not include application binaries, credentials,
+student records, handwriting images, books or the runtime environment.
+Launch the application separately on the exhibition laptop. Use the version
+in D:\Smart-Study-AI-EXHIBITION and follow guide 04.

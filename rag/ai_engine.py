@@ -143,7 +143,7 @@ def _installed_local_models(force: bool = False) -> set[str]:
             return names
     except Exception:
         pass
-    return _installed_local_cache[1]
+    return set()
 
 
 def _normalize_profile(raw: str) -> str:
@@ -224,7 +224,7 @@ def get_engine_status() -> dict[str, Any]:
     labels = {
         "edge_primary": "Edge-First Hybrid (100% GPU 9B+4B+Nuqta → Cloud Backup)",
         "edge_fast": "Edge Fast (100% GPU • Qwen3.5 4B 0.87s + Nuqta 4B)",
-        "edge_only": "100% Offline Edge Only (Zero Cloud • 9B+4B+Nuqta)",
+        "edge_only": "Local only • 9B + 4B + Nuqta",
         "cloud_primary": f"Cloud High-Precision ({n_keys}-Key → Best Local Backup)",
     }
     is_cloud = prof == "cloud_primary"
@@ -639,6 +639,13 @@ def _call_cloud_pool(
     raise last_err
 
 
+from contextvars import ContextVar
+
+_route = ContextVar('inference_route', default=None)
+
+def last_inference():
+    return _route.get()
+
 def run_inference(
     parts: list[dict[str, Any]],
     generation_config: Optional[dict[str, Any]] = None,
@@ -655,6 +662,9 @@ def run_inference(
     cfg = {"temperature": 0, **(generation_config or {})}
     if provider != "cloud" and m.startswith("qwen3"):
         cfg = {**cfg, "_think": "1" if eff_think else "0", "_ctx": os.getenv("OLLAMA_NUM_CTX", "8192")}
+    _route.set({'provider':'cloud' if provider=='cloud' else 'local', 'model':m, 'fallback':False})
+    if os.getenv('EXHIBITION') == '1':
+        use_cache = False
     ckey = _cache_key(provider, m, parts, cfg)
     cpath = CACHE_DIR / f"{ckey}.json"
 
@@ -677,6 +687,7 @@ def run_inference(
                 cloud_m = os.getenv("CLOUD_MODEL", DEFAULT_CLOUD_MODEL).strip()
                 print(f"[ai_engine] Local Edge GPU unavailable ({local_err}); failing over to Cloud Backup ({cloud_m})", flush=True)
                 text, latency_ms = _call_cloud_pool(parts, cfg, cloud_m, timeout=timeout)
+                _route.set({"provider":"cloud", "model":"cloud", "fallback":True})
                 return text, latency_ms, False
             raise
 
@@ -693,6 +704,7 @@ def run_inference(
         if os.getenv("AUTO_FALLBACK_LOCAL", "1").strip() != "0" and _installed_local_models():
             fb_model = _pick_local_model(has_image=has_image)
             print(f"[ai_engine] Cloud keys unavailable ({cloud_err}); failing over to Local Edge GPU ({fb_model})", flush=True)
+            _route.set({"provider":"local", "model":fb_model, "fallback":True})
             text, latency_ms = _call_local_gpu(parts, cfg, fb_model, timeout=max(timeout, 180), think=eff_think)
             return text, latency_ms, False
         raise

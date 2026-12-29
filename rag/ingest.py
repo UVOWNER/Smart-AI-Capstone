@@ -18,7 +18,7 @@ os.environ.setdefault("HF_HOME", str(ROOT / "cache" / "hf"))
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", str(ROOT / "cache" / "hf" / "st"))
 
-import fitz  # PyMuPDF
+import pymupdf as fitz
 import numpy as np
 
 REF_ROOT = Path(r"D:\Saeed\Materials\Refrences")
@@ -95,6 +95,7 @@ def chunk_page(text: str, chunk_size: int = CHUNK_CHARS, overlap: int = CHUNK_OV
 def extract_chunks(
     books: list[tuple[str, str, Path]],
     max_pages_per_book: int | None = None,
+    *, dehyphenate: bool = False,
 ) -> tuple[list[dict], list[dict]]:
     all_chunks: list[dict] = []
     book_stats: list[dict] = []
@@ -122,8 +123,9 @@ def extract_chunks(
 
         limit = min(total_pages, max_pages_per_book) if max_pages_per_book else total_pages
         book_chunks = 0
+        flags = fitz.TEXTFLAGS_TEXT | (fitz.TEXT_DEHYPHENATE if dehyphenate else 0)
         for pno in range(limit):
-            raw = doc[pno].get_text("text")
+            raw = doc[pno].get_text("text", flags=flags)
             txt = clean_text(raw)
             if len(txt) < MIN_CHUNK_CHARS:
                 continue
